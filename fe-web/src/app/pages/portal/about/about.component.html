@@ -1,0 +1,127 @@
+<!-- HERO BANNER -->
+<section class="about-hero">
+  <div class="hero-orb"></div>
+  <div class="hero-grid"></div>
+  <div portalReveal class="container about-hero-content">
+    <span class="section-badge hero-badge">Giới thiệu</span>
+    <h1 class="about-hero-title">Về chúng tôi</h1>
+    <p class="about-hero-sub">
+      {{ 'AI DocGen' }} — nền tảng AI tự động hóa tài liệu kỹ thuật,
+      giúp lập trình viên tập trung vào những gì quan trọng nhất.
+    </p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" fill="none">
+      <path d="M0 30C360 60 720 0 1440 30V60H0V30Z" fill="#f8fafc"/>
+    </svg>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section portalReveal class="section bg-light-section">
+  <div class="container">
+    <div class="row gy-4 align-items-center">
+      <div class="col-md-6">
+        <span class="section-badge">Sứ mệnh</span>
+        <h2 class="section-title">Tự động hoá để con người sáng tạo hơn</h2>
+        <p class="body-text">
+          Chúng tôi tin rằng lập trình viên nên dành thời gian cho việc giải quyết vấn đề, không phải viết tài liệu.
+          AI DocGen ra đời để lấp đầy khoảng trống đó — phân tích mã nguồn, hiểu cấu trúc và tự động tạo
+          ra tài liệu kỹ thuật chuẩn mực.
+        </p>
+        <p class="body-text">
+          Mỗi dòng code đều có câu chuyện của nó. Nhiệm vụ của chúng tôi là kể câu chuyện đó một cách
+          rõ ràng và nhất quán cho toàn bộ nhóm phát triển.
+        </p>
+      </div>
+      <div class="col-md-6">
+        <div class="vision-card">
+          <div class="vision-icon">
+            <app-fontawesome name="eye" style="font-size:2rem;color:#1a73e8"></app-fontawesome>
+          </div>
+          <h3>Tầm nhìn</h3>
+          <p>Trở thành nền tảng tài liệu kỹ thuật AI hàng đầu tại Việt Nam, giúp mọi dự án phần mềm
+          có tài liệu chất lượng cao, dễ dàng bảo trì và mở rộng.</p>
+          <div class="vision-stats">
+            <div class="vs-item">
+              <span class="vs-val">10K+</span>
+              <span class="vs-lbl">Tài liệu tạo ra</span>
+            </div>
+            <div class="vs-item">
+              <span class="vs-val">500+</span>
+              <span class="vs-lbl">Dự án</span>
+            </div>
+            <div class="vs-item">
+              <span class="vs-val">99%</span>
+              <span class="vs-lbl">Độ chính xác</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section">
+  <div class="container">
+    <div portalReveal class="section-header">
+      <span class="section-badge">Giá trị cốt lõi</span>
+      <h2 class="section-title">Những gì chúng tôi cam kết</h2>
+    </div>
+    <div class="values-grid">
+      <div *ngFor="let v of values; let i = index" portalReveal class="value-card" [style.--reveal-delay]="(i * 0.1) + 's'">
+        <div class="value-icon-wrap">
+          <app-fontawesome [name]="v.icon" style="font-size:1.4rem;color:#1a73e8"></app-fontawesome>
+        </div>
+        <h4 class="value-title">{{ v.title }}</h4>
+        <p class="value-desc">{{ v.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section bg-light-section">
+  <div class="container">
+    <div portalReveal class="section-header">
+      <span class="section-badge">Công nghệ</span>
+      <h2 class="section-title">Được xây dựng trên nền tảng hiện đại</h2>
+      <p class="section-subtitle">Tổ hợp công nghệ tiên tiến đảm bảo hiệu năng, bảo mật và khả năng mở rộng</p>
+    </div>
+    <div class="tech-grid">
+      <div *ngFor="let t of techStack; let i = index" portalReveal class="tech-card" [style.--reveal-delay]="(i * 0.08) + 's'">
+        <div class="tech-icon">
+          <app-fontawesome [name]="t.icon" style="font-size:1.6rem;color:#1a73e8"></app-fontawesome>
+        </div>
+        <h5 class="tech-name">{{ t.name }}</h5>
+        <p class="tech-desc">{{ t.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY INFO -->
+<section class="section" *ngIf="config.Name">
+  <div class="container">
+    <div portalReveal class="company-card">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-8">
+          <h3 class="company-name">{{ config.Name }}</h3>
+          <p class="company-detail" *ngIf="config.Address">
+            <app-fontawesome name="location-dot" class="me-2" style="margin-right:8px;color:#1a73e8"></app-fontawesome>{{ config.Address }}
+          </p>
+          <p class="company-detail">
+            <app-fontawesome name="layer-group" class="me-2" style="margin-right:8px;color:#1a73e8"></app-fontawesome>Nền tảng: AI Documentation Generator
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a routerLink="/portal/contact" class="btn-contact">
+            <app-fontawesome name="envelope" class="me-2" style="margin-right:6px"></app-fontawesome>
+            Liên hệ với chúng tôi
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

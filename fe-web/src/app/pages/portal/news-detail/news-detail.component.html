@@ -1,0 +1,96 @@
+<div class="detail-loading" *ngIf="loading">
+  <app-fontawesome name="spinner" style="font-size: 2.5rem; color: #1a73e8; animation: spin 1s linear infinite"></app-fontawesome>
+  <p>Đang tải bài viết...</p>
+</div>
+
+<div class="detail-not-found" *ngIf="notFound">
+  <app-fontawesome name="file-circle-xmark" style="font-size: 3rem; color: #cbd5e1"></app-fontawesome>
+  <h3>Không tìm thấy bài viết</h3>
+  <button class="btn-back" (click)="backToList()">
+    <app-fontawesome name="arrow-left" style="margin-right: 6px"></app-fontawesome>
+    Quay lại danh sách
+  </button>
+</div>
+
+<ng-container *ngIf="!loading && news">
+  <section class="detail-hero">
+    <div class="hero-orb"></div>
+    <div class="container detail-hero-content">
+      <button class="btn-back-hero" (click)="backToList()">
+        <app-fontawesome name="arrow-left" class="me-1" style="margin-right: 6px"></app-fontawesome>
+        Tin tức
+      </button>
+      <div class="detail-meta">
+        <span class="news-category-tag" *ngIf="news.MasterData?.Name">{{ news.MasterData.Name }}</span>
+        <span class="meta-sep" *ngIf="news.MasterData?.Name">·</span>
+        <app-fontawesome name="calendar-days" class="detail-meta-icon icon-calendar"></app-fontawesome>
+        <span>{{ news.ActiveAt | date:'dd/MM/yyyy' }}</span>
+        <span class="meta-sep">·</span>
+        <app-fontawesome name="user" class="detail-meta-icon icon-author"></app-fontawesome>
+        <span>{{ news.Author || 'Admin' }}</span>
+        <span class="meta-sep" *ngIf="news.View">·</span>
+        <app-fontawesome name="eye" class="detail-meta-icon icon-view" *ngIf="news.View"></app-fontawesome>
+        <span *ngIf="news.View">{{ news.View }} lượt xem</span>
+      </div>
+      <h1 class="detail-title">{{ news.Title }}</h1>
+      <p class="detail-desc" *ngIf="news.Description">{{ news.Description }}</p>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" fill="none">
+        <path d="M0 30C360 60 720 0 1440 30V60H0V30Z" fill="#f8fafc" />
+      </svg>
+    </div>
+  </section>
+
+  <div class="detail-body bg-light-section">
+    <div class="container py-5">
+      <div class="row gy-4">
+        <div class="col-lg-8">
+          <div class="article-card">
+            <div class="article-content">
+              <quill-view-html [content]="news.Content || ''" theme="snow"></quill-view-html>
+            </div>
+
+            <div class="article-footer">
+              <span class="share-label">
+                <app-fontawesome name="share-nodes" class="me-2" style="margin-right: 6px"></app-fontawesome>
+                Chia sẻ:
+              </span>
+              <button class="share-btn" type="button" title="Chia sẻ bài viết" (click)="shareArticle()">
+                <app-fontawesome name="link"></app-fontawesome>
+              </button>
+              <span class="share-feedback" *ngIf="shareMessage">{{ shareMessage }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="sidebar-card" *ngIf="relatedNews.length > 0">
+            <h5 class="sidebar-title">
+              <app-fontawesome name="newspaper" class="me-1" style="margin-right: 8px; color: #1a73e8"></app-fontawesome>
+              Bài viết liên quan
+            </h5>
+            <div *ngFor="let r of relatedNews" class="related-card" (click)="openRelated(r.Id)">
+              <div class="related-thumb-wrap">
+                <img class="related-thumb" [src]="r.thumbnail" [alt]="r.Title" loading="lazy" />
+              </div>
+              <span class="news-category-tag sm" *ngIf="r.MasterData?.Name">{{ r.MasterData.Name }}</span>
+              <h6 class="related-title">{{ r.Title }}</h6>
+              <div class="related-meta">
+                <app-fontawesome name="calendar-days" class="me-1" style="margin-right: 4px; font-size: 0.7rem"></app-fontawesome>
+                {{ r.ActiveAt | date:'dd/MM/yyyy' }}
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card mt-3">
+            <button class="btn-back-full" (click)="backToList()">
+              <app-fontawesome name="arrow-left" class="me-1" style="margin-right: 8px"></app-fontawesome>
+              Xem tất cả tin tức
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>

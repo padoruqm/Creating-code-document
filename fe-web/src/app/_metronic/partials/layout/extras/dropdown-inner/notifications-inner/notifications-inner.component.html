@@ -1,0 +1,102 @@
+<!-- Header -->
+<div class="d-flex flex-column bgi-no-repeat rounded-top px-9 py-7"
+     [style.background]="'linear-gradient(135deg, #1e3a5f 0%, #0d6efd 100%)'">
+  <div class="d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-3">
+      <app-fontawesome name="bell" class="text-white fs-4"></app-fontawesome>
+      <h4 class="text-white fw-bold mb-0">Thông báo</h4>
+      <span *ngIf="isAuthenticated && notifState.hasUnread()"
+            class="badge badge-danger">
+        {{ notifState.badgeLabel() }} chưa đọc
+      </span>
+    </div>
+    <!-- Đánh dấu tất cả đã đọc -->
+    <button *ngIf="isAuthenticated && notifState.hasUnread()"
+            class="btn btn-sm btn-link text-white opacity-75 p-0 text-decoration-none"
+            (click)="markAllAsRead()"
+            title="Đánh dấu tất cả đã đọc">
+      <app-fontawesome name="check-double" class="me-1"></app-fontawesome>
+      <span class="fs-8">Đọc tất cả</span>
+    </button>
+  </div>
+</div>
+
+<!-- Nội dung danh sách -->
+<div class="scroll-y" style="max-height: 380px; overflow-y: auto;">
+
+  <!-- Chưa đăng nhập -->
+  <div *ngIf="!isAuthenticated"
+       class="d-flex flex-column align-items-center py-12 text-center px-6">
+    <app-fontawesome name="lock" class="fs-1 text-muted mb-3"></app-fontawesome>
+    <span class="text-muted fs-7 mb-3">Vui lòng đăng nhập để xem thông báo</span>
+    <a routerLink="/auth/login"
+       class="btn btn-sm btn-primary">
+      Đăng nhập
+    </a>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isAuthenticated && notifState.isLoading()"
+       class="d-flex justify-content-center align-items-center py-10">
+    <nz-spin nzSimple></nz-spin>
+  </div>
+
+  <!-- Empty -->
+  <div *ngIf="isAuthenticated && !notifState.isLoading() && notifState.notifications().length === 0"
+       class="d-flex flex-column align-items-center py-12 text-center">
+    <app-fontawesome name="bell-slash" class="fs-1 text-muted mb-3"></app-fontawesome>
+    <span class="text-muted fs-7">Không có thông báo mới</span>
+  </div>
+
+  <!-- Danh sách thông báo (chỉ hiện khi đăng nhập) -->
+  <ng-container *ngIf="isAuthenticated && !notifState.isLoading()">
+    <div *ngFor="let n of notifState.notifications()"
+         class="d-flex align-items-start px-6 py-4 border-bottom notification-item"
+         [class.bg-light-primary]="!n.IsRead"
+         (click)="onClickNotification(n)"
+         style="cursor: pointer; transition: background 0.15s;">
+
+      <!-- Dot chưa đọc -->
+      <div class="me-3 mt-1 flex-shrink-0">
+        <span class="bullet bullet-dot bg-primary"
+              style="width: 8px; height: 8px; display: inline-block; border-radius: 50%;"></span>
+      </div>
+
+      <!-- Nội dung -->
+      <div class="flex-grow-1 overflow-hidden">
+        <div class="d-flex align-items-center justify-content-between mb-1">
+          <span class="fw-bolder fs-7 text-gray-800 text-truncate"
+                style="max-width: 220px;">
+            {{ n.Title || 'Thông báo' }}
+          </span>
+          <span class="text-muted fs-8 flex-shrink-0 ms-2">
+            {{ timeAgo(n.CreatedAt) }}
+          </span>
+        </div>
+        <p class="text-muted fs-7 mb-0 text-truncate" style="max-width: 280px;">
+          {{ n.Content || '' }}
+        </p>
+        <span *ngIf="n.Module"
+              class="badge badge-light-primary mt-1 fs-9">
+          {{ n.Module }}
+        </span>
+      </div>
+
+    </div>
+  </ng-container>
+
+</div>
+
+<!-- Footer -->
+<div class="py-3 px-6 border-top d-flex justify-content-between align-items-center">
+  <span class="text-muted fs-8" *ngIf="isAuthenticated">
+    {{ notifState.unreadCount() }} thông báo chưa đọc
+  </span>
+  <span class="text-muted fs-8" *ngIf="!isAuthenticated"></span>
+  <a *ngIf="isAuthenticated"
+     routerLink="/manage/system/notification"
+     class="btn btn-sm btn-link text-primary p-0 text-decoration-none fs-7">
+    Xem tất cả
+    <app-fontawesome name="angle-right" class="ms-1"></app-fontawesome>
+  </a>
+</div>

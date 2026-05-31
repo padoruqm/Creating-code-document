@@ -1,0 +1,29 @@
+.accordion-item {
+  overflow: hidden;
+
+  .accordion-button {
+    background: transparent;
+    box-shadow: none;
+    padding: 1rem 1.25rem;
+
+    &:not(.collapsed) {
+      color: var(--bs-primary);
+      background: var(--bs-light-primary, #f1faff);
+    }
+
+    &::after {
+      display: none; // ẩn mũi tên mặc định của Bootstrap, dùng icon riêng
+    }
+  }
+
+  .accordion-collapse {
+    display: none;
+    &.show {
+      display: block;
+    }
+  }
+}
+
+.card {
+  border-radius: 1rem;
+}

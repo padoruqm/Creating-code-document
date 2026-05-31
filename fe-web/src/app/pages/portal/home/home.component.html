@@ -1,0 +1,333 @@
+<section class="hero-section">
+  <div class="hero-image-overlay"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-marquee" *ngIf="marqueeText">
+    <div class="hero-marquee__track">
+      <span class="hero-marquee__text">{{ marqueeText }}</span>
+      <span class="hero-marquee__text" aria-hidden="true">{{ marqueeText }}</span>
+    </div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      AI-Powered · Tự động hoá tài liệu kỹ thuật
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-title-line hero-title-line-primary">Tạo tài liệu kỹ thuật</span>
+      <span class="hero-title-line hero-title-line-accent">
+        <span class="hero-gradient">thông minh & tức thì</span>
+      </span>
+    </h1>
+    <p class="hero-subtitle">
+      Phân tích mã nguồn Python tự động, sinh tài liệu chuẩn mực bằng AI, tiết kiệm hàng giờ làm việc thủ công.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-hero-primary" (click)="goToApp()">
+        Bắt đầu miễn phí
+        <app-fontawesome name="arrow-right" style="margin-left: 8px"></app-fontawesome>
+      </button>
+      <a routerLink="/portal/about" class="btn-hero-outline">Tìm hiểu thêm</a>
+    </div>
+    <div class="hero-stats">
+      <div *ngFor="let s of stats" class="hero-stat">
+        <span class="stat-val">{{ s.displayValue }}</span>
+        <span class="stat-lbl">{{ s.label }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" fill="none">
+      <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0V40Z" fill="#f8fafc" />
+    </svg>
+  </div>
+</section>
+
+<section portalReveal class="section banner-section scroll-reveal">
+  <div class="container">
+    <div class="banner-carousel reveal-child">
+      <div class="banner-track" [style.transform]="'translateX(-' + bannerIndex * 100 + '%)'">
+        <div *ngFor="let b of banners" class="banner-slide">
+          <img class="banner-image" [src]="b.image" [alt]="b.imageAlt" loading="lazy" />
+          <div class="banner-overlay"></div>
+          <div class="banner-content">
+            <span class="banner-tag">{{ b.tag }}</span>
+            <h3 class="banner-title">{{ b.title }}</h3>
+            <p class="banner-desc">{{ b.desc }}</p>
+            <button class="btn-banner d-flex justify-content-center align-items-center" (click)="goToApp()">
+              {{ b.cta }}
+              <app-fontawesome name="arrow-right" class="ms-1" style="margin-left: 6px; font-size: 0.8rem"></app-fontawesome>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="banner-btn banner-btn-prev" (click)="prevBanner()" aria-label="Trước">
+        <app-fontawesome name="chevron-left"></app-fontawesome>
+      </button>
+      <button class="banner-btn banner-btn-next" (click)="nextBanner()" aria-label="Tiếp">
+        <app-fontawesome name="chevron-right"></app-fontawesome>
+      </button>
+
+      <div class="banner-dots">
+        <button
+          *ngFor="let b of banners; let i = index"
+          class="dot"
+          [class.active]="i === bannerIndex"
+          (click)="bannerIndex = i"
+          [attr.aria-label]="'Slide ' + (i + 1)"
+        ></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section portalReveal class="section features-section scroll-reveal">
+  <div class="container">
+    <div class="section-header reveal-child">
+      <span class="section-badge">Tính năng</span>
+      <h2 class="section-title">Tất cả trong một nền tảng</h2>
+      <p class="section-subtitle">
+        Bộ công cụ AI hoàn chỉnh để tự động hoá quy trình tài liệu kỹ thuật của bạn
+      </p>
+    </div>
+    <div class="features-grid">
+      <div *ngFor="let f of features; let i = index" class="feature-card reveal-child" [style.--reveal-delay]="(i * 0.1) + 's'">
+        <div class="feature-icon-wrap">
+          <img [src]="f.icon" [alt]="f.title" width="44" height="44" loading="lazy" />
+        </div>
+        <h3 class="feature-title">{{ f.title }}</h3>
+        <p class="feature-desc">{{ f.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section portalReveal class="section steps-section scroll-reveal">
+  <div class="container">
+    <div class="section-header reveal-child">
+      <span class="section-badge">Quy trình</span>
+      <h2 class="section-title">Chỉ 3 bước đơn giản</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-item reveal-child" style="--reveal-delay: 0s">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <app-fontawesome name="upload" style="font-size: 1.5rem; color: #1a73e8"></app-fontawesome>
+        </div>
+        <h4 class="step-title">Upload mã nguồn</h4>
+        <p class="step-desc">Tải lên file Python hoặc kết nối repository GitHub của bạn</p>
+      </div>
+      <div class="step-connector">
+        <app-fontawesome name="chevron-right" style="font-size: 1.2rem; color: #cbd5e1"></app-fontawesome>
+      </div>
+      <div class="step-item reveal-child" style="--reveal-delay: 0.12s">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <app-fontawesome name="brain" style="font-size: 1.5rem; color: #1a73e8"></app-fontawesome>
+        </div>
+        <h4 class="step-title">AI phân tích</h4>
+        <p class="step-desc">Hệ thống AI đọc hiểu toàn bộ cấu trúc và logic của mã nguồn</p>
+      </div>
+      <div class="step-connector">
+        <app-fontawesome name="chevron-right" style="font-size: 1.2rem; color: #cbd5e1"></app-fontawesome>
+      </div>
+      <div class="step-item reveal-child" style="--reveal-delay: 0.24s">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <app-fontawesome name="file-lines" style="font-size: 1.5rem; color: #1a73e8"></app-fontawesome>
+        </div>
+        <h4 class="step-title">Nhận tài liệu</h4>
+        <p class="step-desc">Tải về tài liệu hoàn chỉnh theo chuẩn Markdown, PDF, HTML</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section portalReveal class="section news-section scroll-reveal" *ngIf="latestNews.length > 0">
+  <div class="container">
+    <div class="section-header-row reveal-child">
+      <div>
+        <span class="section-badge">Tin tức</span>
+        <h2 class="section-title mb-0">Cập nhật mới nhất</h2>
+      </div>
+      <a routerLink="/portal/news" class="btn-view-all">
+        Xem tất cả
+        <app-fontawesome name="arrow-right" style="margin-left: 6px; font-size: 0.8rem"></app-fontawesome>
+      </a>
+    </div>
+    <div class="news-grid">
+      <a
+        *ngFor="let n of latestNews; let i = index"
+        [routerLink]="['/portal/news', n.Id]"
+        class="news-card reveal-child"
+        [class.news-card-featured]="i === 0"
+        [style.--reveal-delay]="(i * 0.1) + 's'"
+      >
+        <div class="news-card-thumb-wrap">
+          <span class="news-typical-badge" *ngIf="n.IsTypical">Nổi bật</span>
+          <img class="news-card-thumb" [src]="n.thumbnail" [alt]="n.Title" loading="lazy" />
+        </div>
+        <div class="news-card-body">
+          <span class="news-category-tag" *ngIf="n.MasterData?.Name">{{ n.MasterData.Name }}</span>
+          <h4 class="news-title">{{ n.Title }}</h4>
+          <p class="news-desc">{{ n.excerpt }}</p>
+        </div>
+        <div class="news-card-footer">
+          <span class="news-author">
+            <app-fontawesome name="user-circle" style="margin-right: 4px; font-size: 0.8rem"></app-fontawesome>
+            {{ n.Author || 'Admin' }}
+          </span>
+          <span class="news-date">
+            <app-fontawesome name="calendar-days" style="margin-right: 4px; font-size: 0.8rem"></app-fontawesome>
+            {{ n.ActiveAt | date:'dd/MM/yyyy' }}
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section portalReveal class="section feedback-section scroll-reveal">
+  <div class="container">
+    <div class="section-header-row reveal-child">
+      <div>
+        <span class="section-badge">Phản hồi</span>
+        <h2 class="section-title mb-0">Người dùng nói gì về nền tảng</h2>
+        <p class="section-subtitle section-subtitle--left">
+          Một số chia sẻ từ người dùng đã trải nghiệm hệ thống và gửi phản hồi thực tế.
+        </p>
+      </div>
+      <a routerLink="/portal/feedback" class="btn-view-all">
+        Xem tất cả
+        <app-fontawesome name="arrow-right" style="margin-left: 6px; font-size: 0.8rem"></app-fontawesome>
+      </a>
+    </div>
+
+    <div class="feedback-layout">
+      <div class="feedback-showcase reveal-child">
+        <div class="feedback-grid" *ngIf="portalFeedbacks.length > 0; else emptyFeedbacks">
+          <article class="feedback-card" *ngFor="let item of portalFeedbacks">
+            <div class="feedback-card__head">
+              <div class="feedback-card__avatar">
+                {{ (item.IsAnonymous ? 'A' : (item.FullName || item.Email || 'K')).charAt(0) | uppercase }}
+              </div>
+              <div class="feedback-card__meta">
+                <h3>{{ item.IsAnonymous ? 'Người dùng ẩn danh' : (item.FullName || item.Email || 'Khách') }}</h3>
+                <p>{{ item.Type?.Name || 'Đánh giá người dùng' }}</p>
+              </div>
+              <div class="feedback-card__stars" [attr.aria-label]="'Đánh giá ' + item.Star + ' sao'">
+                <app-fontawesome
+                  *ngFor="let star of starOptions"
+                  [name]="'star'"
+                  [style.color]="star <= item.Star ? '#f59e0b' : '#cbd5e1'"
+                ></app-fontawesome>
+              </div>
+            </div>
+            <p class="feedback-card__content">{{ item.Content }}</p>
+          </article>
+        </div>
+
+        <ng-template #emptyFeedbacks>
+          <div class="feedback-empty">
+            <img class="feedback-empty__image" src="assets/media/logos/empty.png" alt="Chưa có phản hồi" loading="lazy" />
+            Chưa có phản hồi được hiển thị. Hãy là người đầu tiên chia sẻ trải nghiệm của bạn.
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="feedback-form-panel reveal-child" style="--reveal-delay: 0.14s">
+        <div class="feedback-form-panel__inner" *ngIf="!feedbackSuccess; else feedbackSuccessState">
+          <span class="feedback-form-panel__kicker">Gửi phản hồi</span>
+          <h3>Đánh giá nhanh trải nghiệm của bạn</h3>
+          <p>Chia sẻ nhận xét để chúng tôi cải thiện sản phẩm và chọn những phản hồi phù hợp để hiển thị trên portal.</p>
+
+          <div class="feedback-error" *ngIf="feedbackError">{{ feedbackError }}</div>
+
+          <div class="feedback-form-grid">
+            <div class="feedback-field">
+              <label>Họ và tên</label>
+              <input type="text" [(ngModel)]="feedbackForm.FullName" (ngModelChange)="resetFeedbackState()" placeholder="Nguyễn Văn A" />
+            </div>
+            <div class="feedback-field">
+              <label>Email</label>
+              <input type="email" [(ngModel)]="feedbackForm.Email" (ngModelChange)="resetFeedbackState()" placeholder="email@example.com" />
+            </div>
+            <div class="feedback-field feedback-field--full">
+              <label>Loại phản hồi</label>
+              <nz-select
+                class="feedback-select"
+                [(ngModel)]="feedbackForm.TypeId"
+                nzPlaceHolder="Chọn loại phản hồi"
+                [nzAllowClear]="true"
+                (ngModelChange)="onFeedbackTypeChange($event)"
+              >
+                <nz-option *ngFor="let item of feedbackTypes" [nzValue]="item.Id" [nzLabel]="item.Name"></nz-option>
+              </nz-select>
+            </div>
+            <div class="feedback-field feedback-field--full">
+              <label>Đánh giá</label>
+              <nz-rate
+                class="feedback-rate"
+                [(ngModel)]="feedbackForm.Star"
+                [nzCount]="5"
+                (ngModelChange)="resetFeedbackState()"
+              ></nz-rate>
+            </div>
+            <div class="feedback-field feedback-field--full">
+              <label>Nội dung</label>
+              <textarea
+                rows="5"
+                [(ngModel)]="feedbackForm.Content"
+                (ngModelChange)="resetFeedbackState()"
+                placeholder="Trải nghiệm nào khiến bạn hài lòng hoặc cần cải thiện?"
+              ></textarea>
+            </div>
+            <div class="feedback-checks">
+              <label class="feedback-check">
+                <input type="checkbox" [(ngModel)]="feedbackForm.IsRecommend" (ngModelChange)="resetFeedbackState()" />
+                <span>Tôi sẵn sàng giới thiệu nền tảng này</span>
+              </label>
+              <label class="feedback-check">
+                <input type="checkbox" [(ngModel)]="feedbackForm.IsAnonymous" (ngModelChange)="resetFeedbackState()" />
+                <span>Hiển thị ẩn danh nếu phản hồi được chọn</span>
+              </label>
+            </div>
+            <div class="feedback-field feedback-field--full">
+              <button class="btn-feedback-submit" type="button" (click)="submitFeedback()" [disabled]="feedbackSubmitting">
+                <ng-container *ngIf="!feedbackSubmitting">Gửi phản hồi</ng-container>
+                <ng-container *ngIf="feedbackSubmitting">Đang gửi...</ng-container>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #feedbackSuccessState>
+          <div class="feedback-success">
+            <div class="feedback-success__icon">
+              <app-fontawesome name="circle-check"></app-fontawesome>
+            </div>
+            <h3>Cảm ơn bạn đã chia sẻ</h3>
+            <p>Phản hồi đã được ghi nhận. Chúng tôi sẽ xem xét và chọn hiển thị các đánh giá phù hợp trên portal.</p>
+            <button class="btn-feedback-submit" type="button" (click)="feedbackSuccess = false">Gửi phản hồi khác</button>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section portalReveal class="section cta-section scroll-reveal">
+  <div class="container">
+    <div class="cta-card reveal-child">
+      <div class="cta-orb"></div>
+      <span class="section-badge" style="color: #fff; border-color: rgba(255, 255, 255, 0.3)">Bắt đầu ngay</span>
+      <h2 class="cta-title">Sẵn sàng tiết kiệm hàng giờ tạo tài liệu?</h2>
+      <p class="cta-subtitle">Dùng thử miễn phí ngay hôm nay. Không cần thẻ tín dụng.</p>
+      <button class="btn-cta" (click)="goToApp()">
+        Dùng thử miễn phí
+        <app-fontawesome name="arrow-right" style="margin-left: 8px"></app-fontawesome>
+      </button>
+    </div>
+  </div>
+</section>

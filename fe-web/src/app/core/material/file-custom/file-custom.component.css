@@ -1,0 +1,72 @@
+﻿body {}
+
+.limit-text {
+    width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.validation-div {
+    position: relative;
+    width: 100%;
+}
+
+.invalid-validation {
+    display: none !important;
+    position: absolute;
+    text-align: left;
+    top: 100%;
+    z-index: 5;
+    display: block;
+    width: 100%;
+    padding: .5rem;
+    margin-top: .1rem;
+    font-size: .875rem;
+    line-height: 1;
+    color: #fff;
+    background-color: rgba(220, 53, 69, 0.8);
+    border-radius: .2rem;
+    white-space: normal;
+}
+
+.error_border-color {
+    border: 2.5px solid red;
+    border-radius: 4px;
+}
+
+.error_border-color:hover+.invalid-validation {
+    display: block !important;
+}
+
+.textFile {
+    display: inline-block;
+    width: calc(100% - 80px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.iFirst {
+    padding: 0px 5px;
+    float: left;
+}
+
+.iLast {
+    padding: 0px 5px;
+    float: right;
+}
+
+.contentFile {
+    padding: 10px 0px 0px 0px;
+}
+
+i {
+    padding: 0px 5px;
+}
+
+.disabled-icon {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: auto;
+}

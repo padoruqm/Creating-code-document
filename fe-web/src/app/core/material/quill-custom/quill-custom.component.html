@@ -1,0 +1,173 @@
+<quill-editor
+  *ngIf="!disabled"
+  [ngModel]="value"
+  (ngModelChange)="onEditorChange($event)"
+  [format]="format"
+  [sanitize]="false"
+  [defaultEmptyValue]="''"
+  [valueSetter]="quillValueSetter"
+  [modules]="quillModules"
+  [placeholder]="placeholder"
+  [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+  (onEditorCreated)="onEditorCreated($event)"
+>
+  <div quill-editor-toolbar>
+    <span class="ql-formats">
+      <select class="ql-header" title="Định dạng">
+        <option selected></option>
+        <option value="1">Tiêu đề 1</option>
+        <option value="2">Tiêu đề 2</option>
+        <option value="3">Tiêu đề 3</option>
+      </select>
+      <select class="ql-size" title="Cỡ chữ">
+        <option value="small">Nhỏ</option>
+        <option selected></option>
+        <option value="large">Lớn</option>
+        <option value="huge">Rất lớn</option>
+      </select>
+    </span>
+
+    <span class="ql-formats">
+      <button type="button" class="ql-bold" title="In đậm">
+        <i class="fa fa-bold" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-italic" title="In nghiêng">
+        <i class="fa fa-italic" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-underline" title="Gạch chân">
+        <i class="fa fa-underline" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-strike" title="Gạch ngang">
+        <i class="fa fa-strikethrough" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-code" title="Mã trong dòng">
+        <i class="fa fa-code" aria-hidden="true"></i>
+      </button>
+    </span>
+
+    <span class="ql-formats">
+      <select class="ql-color" title="Màu chữ">
+        <option selected></option>
+        <option value="#e60000"></option>
+        <option value="#ff9900"></option>
+        <option value="#ffff00"></option>
+        <option value="#008a00"></option>
+        <option value="#0066cc"></option>
+        <option value="#9933ff"></option>
+        <option value="#ffffff"></option>
+        <option value="#000000"></option>
+      </select>
+      <select class="ql-background" title="Màu nền">
+        <option selected></option>
+        <option value="#e60000"></option>
+        <option value="#ff9900"></option>
+        <option value="#ffff00"></option>
+        <option value="#008a00"></option>
+        <option value="#0066cc"></option>
+        <option value="#9933ff"></option>
+        <option value="#ffffff"></option>
+        <option value="#000000"></option>
+      </select>
+    </span>
+
+    <span class="ql-formats">
+      <button type="button" class="ql-align" value="center" title="Căn giữa">
+        <i class="fa fa-align-center" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-align" value="right" title="Căn phải">
+        <i class="fa fa-align-right" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-align" value="justify" title="Hai bên">
+        <i class="fa fa-align-justify" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-list" value="ordered" title="Danh sách số">
+        <i class="fa fa-list-ol" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-list" value="bullet" title="Danh sách chấm">
+        <i class="fa fa-list-ul" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-list" value="check" title="Checklist">
+        <i class="fa fa-square-check" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-indent" value="-1" title="Giảm thụt lề">
+        <i class="fa fa-outdent" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-indent" value="+1" title="Tăng thụt lề">
+        <i class="fa fa-indent" aria-hidden="true"></i>
+      </button>
+    </span>
+
+    <span class="ql-formats">
+      <button type="button" class="ql-script" value="super" title="Chỉ số trên">
+        <i class="fa fa-superscript" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-script" value="sub" title="Chỉ số dưới">
+        <i class="fa fa-subscript" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-formula" value="katex" title="Công thức">
+        <i class="fa fa-calculator" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-blockquote" title="Trích dẫn">
+        <i class="fa fa-quote-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-code-block" title="Khối mã">
+        <i class="fa fa-file-code" aria-hidden="true"></i>
+      </button>
+    </span>
+
+    <span class="ql-formats">
+      <button *ngIf="showAudio" type="button" class="ql-link" title="Gắn link">
+        <i class="fa fa-link" aria-hidden="true"></i>
+      </button>
+      <button *ngIf="showAudio" type="button" class="ql-image" title="Gắn ảnh">
+        <i class="fa fa-image" aria-hidden="true"></i>
+      </button>
+      <button *ngIf="showAudio" type="button" class="ql-video" title="Gắn video">
+        <i class="fa fa-video" aria-hidden="true"></i>
+      </button>
+    </span>
+
+    <span class="ql-formats">
+      <button type="button" class="quill-custom-button" title="Hoàn tác" (click)="undo()">
+        <i class="fa fa-rotate-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="quill-custom-button" title="Làm lại" (click)="redo()">
+        <i class="fa fa-rotate-right" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="ql-clean" title="Xóa định dạng">
+        <i class="fa fa-eraser" aria-hidden="true"></i>
+      </button>
+    </span>
+
+    <span class="ql-formats">
+      <button type="button" class="quill-custom-button" title="Chèn bảng 3x3" (click)="insertTable(3, 3)">
+        <i class="fa fa-table" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="quill-custom-button" title="Thêm dòng phía trên" (click)="insertRowAbove()">
+        <i class="fa fa-arrow-up" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="quill-custom-button" title="Thêm dòng phía dưới" (click)="insertRowBelow()">
+        <i class="fa fa-arrow-down" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="quill-custom-button" title="Thêm cột bên trái" (click)="insertColumnLeft()">
+        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="quill-custom-button" title="Thêm cột bên phải" (click)="insertColumnRight()">
+        <i class="fa fa-arrow-right" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="quill-custom-button" title="Xóa dòng" (click)="deleteRow()">
+        <i class="fa fa-minus" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="quill-custom-button" title="Xóa cột" (click)="deleteColumn()">
+        <i class="fa fa-columns" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="quill-custom-button" title="Xóa bảng" (click)="deleteTable()">
+        <i class="fa fa-trash" aria-hidden="true"></i>
+      </button>
+    </span>
+  </div>
+</quill-editor>
+
+<span style="color:rgba(220, 53, 69, 0.8)" *ngIf="ErrorEntity">{{ ErrorEntity }}</span>
+
+<quill-view-html *ngIf="disabled" [content]="value"></quill-view-html>

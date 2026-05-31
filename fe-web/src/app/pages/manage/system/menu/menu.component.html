@@ -1,0 +1,317 @@
+<div class="card">
+  <!-- <div class="card-header py-0">
+    <h6 class="card-title align-items-start flex-column">
+      <span class="card-label fw-bolder text-gray-700">
+        <app-fontawesome name="table" class="me-2"></app-fontawesome>Danh sách
+      </span>
+    </h6>
+    <div class="card-toolbar"></div>
+  </div> -->
+  <div class="card-body py-2">
+    <div nz-row [nzAlign]="'middle'" [nzGutter]="[8, 8]" [nzJustify]="'center'">
+      <div nz-col [nzSpan]="6">
+        <button
+          nz-button
+          nzType="primary"
+          nzSize="small"
+          nz-tooltip="Thêm mới"
+          (click)="showEntity(null, typeModalFormType.ADD)"
+        >
+          <app-fontawesome name="plus"></app-fontawesome>
+        </button>
+      </div>
+      <div nz-col [nzSpan]="6">
+        <select-custom
+          [labelNG]="'searchModule'"
+          [bindLabel]="'Name'"
+          [bindValue]="'Id'"
+          [placeholder]="'Phân hệ'"
+          [IsService]="false"
+          [ListItem]="Modules"
+          [(ngModel)]="search.ModuleCommon"
+          [initValue]="search.ModuleCommon"
+          (changeModel)="
+            search.Module = $event?.Id;
+            search.ParentId = null;
+            search.Parent = null;
+            Search(search, true)
+          "
+        >
+        </select-custom>
+      </div>
+      <div nz-col [nzSpan]="6">
+        <select-custom
+          [labelNG]="'searchParentId'"
+          [bindLabel]="'Name'"
+          [bindValue]="'Id'"
+          [placeholder]="'Menu cha'"
+          [searchEntity]="{ Module: search.Module, IsParent: true }"
+          [service]="service"
+          [(ngModel)]="search.Parent"
+          [initValue]="search.Parent"
+          (changeModel)="
+            search.ParentId = $event?.Id;
+            search.Parent = $event;
+            Search(search, true)
+          "
+        >
+        </select-custom>
+      </div>
+      <div nz-col [nzSpan]="6">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input
+            nz-input
+            type="text"
+            [(ngModel)]="search.Filter"
+            (keydown.enter)="Search(search, false)"
+            Placeholder="Tìm kiếm"
+          />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <span nz-icon nzType="search"></span>
+        </ng-template>
+      </div>
+    </div>
+    <nz-table
+      #rowData
+      nzShowSizeChanger
+      nzBordered
+      [nzData]="Entities"
+      [nzTotal]="total"
+      [nzPageSize]="pageSize"
+      [nzPageIndex]="pageIndex"
+      [nzShowTotal]="rangeTemplate"
+      [nzTableLayout]="'fixed'"
+      [nzFrontPagination]="false"
+      [nzScroll]="scrollTable"
+      (nzQueryParams)="onQueryParamsChange($event, search)"
+    >
+      <thead>
+        <tr>
+          <!-- <th nzWidth="50px" nzLeft nzAlign="center"
+              [nzShowCheckbox]="true"
+              [nzChecked]="checkAllEntities"
+              (nzCheckedChange)="CheckAllEntities($event);">
+          </th> -->
+          <th nzWidth="50px">TT</th>
+          <th nzWidth="50px">Vị trí</th>
+          <th nzWidth="250px">Tên</th>
+          <th nzWidth="250px">Địa chỉ</th>
+          <th nzWidth="100px">Icon</th>
+          <th nzWidth="200px">Menu cha</th>
+          <th nzWidth="100px">Hiện thị</th>
+          <th nzWidth="95px">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData.data; let i = index">
+          <!-- <td nzLeft nzAlign="center"
+              [nzShowCheckbox]="true"
+              [nzChecked]="data.IsChecked"
+              (nzCheckedChange)="data.IsChecked=$event;CheckItemEntity();">
+          </td> -->
+          <td nzAlign="center">{{ pageSize * (pageIndex - 1) + i + 1 }}</td>
+          <td nzAlign="center">{{ data?.Order }}</td>
+          <td>{{ data?.Name }}</td>
+          <td>{{ data?.Route }}</td>
+          <td nzAlign="center">
+            <app-fontawesome [name]="data?.Icon"></app-fontawesome>
+          </td>
+          <td nzAlign="center">{{ data?.Parent?.Name }}</td>
+          <td nzAlign="center">
+            <nz-tag [nzColor]="data?.IsShow ? 'processing' : 'default'">{{
+              data?.IsShow ? "Có" : "Không"
+            }}</nz-tag>
+          </td>
+          <td nzAlign="center">
+            <nz-space [nzSize]="'small'" [nzAlign]="'center'">
+              <button
+                *nzSpaceItem
+                nz-button
+                nzType="primary"
+                nzSize="small"
+                nz-tooltip="Chỉnh sửa"
+                (click)="showEntity(data, typeModalFormType.EDIT)"
+              >
+                <app-fontawesome name="pen-to-square"></app-fontawesome>
+              </button>
+              <button
+                *nzSpaceItem
+                nz-button
+                nzDanger
+                nzType="primary"
+                nzSize="small"
+                nz-tooltip="Xóa"
+                (click)="Delete(data?.Id, search)"
+              >
+                <app-fontawesome name="trash"></app-fontawesome>
+              </button>
+            </nz-space>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #rangeTemplate let-range="range" let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+    </ng-template>
+  </div>
+  <div class="card-footer py-0"></div>
+</div>
+
+<!-- Modal thêm mới / cập nhật -->
+<nz-modal
+  [(nzVisible)]="viewModal"
+  [nzTitle]="titleModal"
+  [nzWidth]="'700px'"
+  [nzMaskClosable]="false"
+  (nzOnCancel)="Cancel()"
+>
+  <div *nzModalContent>
+    <div nz-row [nzGutter]="[8, 8]">
+      <div nz-col [nzSpan]="12">
+        <label>Mã</label>
+        <input-custom
+          [(ngModel)]="Entity.Code"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'Code')"
+          [Placeholder]="'Mã'"
+          [Type]="'TEXT'"
+        />
+      </div>
+      <div nz-col [nzSpan]="12">
+        <label>Tên<span class="text-danger">(*)</span></label>
+        <input-custom
+          [(ngModel)]="Entity.Name"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'Name')"
+          [Placeholder]="'Tên'"
+          [Type]="'TEXT'"
+        />
+      </div>
+      <div nz-col [nzSpan]="12">
+        <label>Địa chỉ</label>
+        <input-custom
+          [(ngModel)]="Entity.Route"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'Route')"
+          [Placeholder]="'Địa chỉ'"
+          [Type]="'TEXT'"
+        />
+      </div>
+      <div nz-col [nzSpan]="12">
+        <label>Icon</label>
+        <input-custom
+          [(ngModel)]="Entity.Icon"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'Icon')"
+          [Placeholder]="'Icon'"
+          [Type]="'TEXT'"
+        />
+      </div>
+      <div nz-col [nzSpan]="12">
+        <label>Phân hệ</label>
+        <select-custom
+          [labelNG]="'Module'"
+          [bindLabel]="'Name'"
+          [bindValue]="'Id'"
+          [placeholder]="'Phân hệ'"
+          [ErrorEntity]="GetErrors(Entity.Errors, ' Module')"
+          [searchEntity]="{}"
+          [IsService]="false"
+          [ListItem]="Modules"
+          [(ngModel)]="Entity.ModuleCommon"
+          [initValue]="Entity.ModuleCommon"
+          (changeModel)="
+            Entity.Module = $event?.Id; Entity.ModuleCommon = $event
+          "
+        />
+      </div>
+      <div nz-col [nzSpan]="12">
+        <label>Vị trí</label>
+        <input-custom
+          [(ngModel)]="Entity.Order"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'Order')"
+          [Placeholder]="'Vị trí'"
+          [Type]="'NUMBER'"
+        />
+      </div>
+      <div nz-col [nzSpan]="24">
+        <label>Cấp cha</label>
+        <select-custom
+          [labelNG]="'ParentId'"
+          [bindLabel]="'Name'"
+          [bindValue]="'Id'"
+          [placeholder]="'Cấp cha'"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'ParentId')"
+          [searchEntity]="{ Module: Entity.Module, IsParent: true }"
+          [service]="service"
+          [(ngModel)]="Entity.Parent"
+          [initValue]="Entity.Parent"
+          (changeModel)="Entity.ParentId = $event?.Id; Entity.Parent = $event"
+        />
+      </div>
+      <div nz-col [nzSpan]="6">
+        <label>Menu cha</label>
+        <checkbox-custom
+          [(ngModel)]="Entity.IsParent"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'IsParent')"
+          [TextLabel]="Entity.IsParent ? 'Có' : 'Không'"
+          (changeModel)="Entity.IsParent = $event"
+        />
+      </div>
+      <div nz-col [nzSpan]="6">
+        <label>Hiện thị</label>
+        <checkbox-custom
+          [(ngModel)]="Entity.IsShow"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'IsShow')"
+          [TextLabel]="Entity.IsShow ? 'Có' : 'Không'"
+          (changeModel)="Entity.IsShow = $event"
+        />
+      </div>
+      <div nz-col [nzSpan]="6">
+        <label>Kiểm tra</label>
+        <checkbox-custom
+          [(ngModel)]="Entity.IsCheck"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'IsCheck')"
+          [TextLabel]="Entity.IsCheck ? 'Có' : 'Không'"
+          (changeModel)="Entity.IsCheck = $event"
+        />
+      </div>
+      <div nz-col [nzSpan]="6">
+        <label>Phân quyền</label>
+        <checkbox-custom
+          [(ngModel)]="Entity.IsPermit"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'IsPermit')"
+          [TextLabel]="Entity.IsPermit ? 'Có' : 'Không'"
+          (changeModel)="Entity.IsPermit = $event"
+        />
+      </div>
+      <div nz-col [nzSpan]="24">
+        <label>Mô tả</label>
+        <input-custom
+          [(ngModel)]="Entity.Description"
+          [ErrorEntity]="GetErrors(Entity.Errors, 'Description')"
+          [Placeholder]="'Mô tả'"
+          [Type]="'TEXTAREA'"
+        />
+      </div>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button
+      nz-button
+      nzType="primary"
+      nzSize="small"
+      nz-tooltip="Lưu"
+      (click)="Save(search, true, false)"
+    >
+      <app-fontawesome name="floppy-disk" class="me-1"></app-fontawesome>Lưu
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      nzSize="small"
+      nzDanger
+      nz-tooltip="Đóng"
+      (click)="Cancel()"
+    >
+      <app-fontawesome name="xmark" class="me-1"></app-fontawesome>Đóng
+    </button>
+  </div>
+</nz-modal>

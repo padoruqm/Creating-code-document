@@ -1,0 +1,20 @@
+<div class="card-body my-3">
+  <a 
+     class="card-title fw-bolder fs-6 mb-3 d-block"
+     [ngClass]="'text-' + color">
+    {{ title }}
+  </a>
+
+  <div class="py-1">
+    <!-- <span class="text-gray-900 fs-2 fw-bolder me-2">{{ progress }}</span> -->
+    <span class="fw-bold text-white fs-6">{{ count }}</span>
+  </div>
+
+  <!-- <div class="`progress h-7px bg-opacity-50 mt-7"
+       [ngClass]="'bg-' + color">
+    <div class="progress-bar"
+         [ngClass]="' bg-' + color"
+         [style.width]="progress"
+         role="progressbar"></div>
+  </div> -->
+</div>

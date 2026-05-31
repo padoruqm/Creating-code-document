@@ -1,0 +1,230 @@
+<div class="card">
+  <div class="card-body">
+    <!-- Toolbar -->
+    <div nz-row [nzGutter]="[8, 8]" class="mb-3 summary-toolbar" nzAlign="middle">
+      <!-- Actions -->
+      <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="24" [nzLg]="8" [nzXl]="6" class="summary-toolbar-actions-col">
+        <nz-space [nzSize]="'small'" class="summary-toolbar-actions">
+          <button
+            *nzSpaceItem
+            nz-button
+            nzType="primary"
+            nzSize="small"
+            nz-tooltip="Thêm mới"
+            (click)="NavigateToNew()"
+          >
+            <app-fontawesome name="plus"></app-fontawesome>
+          </button>
+          <button
+            *nzSpaceItem
+            nz-button
+            nzSize="small"
+            nzType="primary"
+            nz-tooltip="Phê duyệt báo cáo"
+            style="background: #52c41a; border-color: #52c41a"
+            [disabled]="!hasChecked"
+            (click)="ApproveSelected()"
+          >
+            <app-fontawesome name="circle-check"></app-fontawesome>
+          </button>
+          <button
+            *nzSpaceItem
+            nz-button
+            nzSize="small"
+            nz-tooltip="Nộp báo cáo"
+            [disabled]="!hasChecked"
+            (click)="SubmitSelected()"
+          >
+            <app-fontawesome name="paper-plane"></app-fontawesome>
+          </button>
+          <button
+            *nzSpaceItem
+            nz-button
+            nzSize="small"
+            nzDanger
+            nz-tooltip="Hủy báo cáo"
+            [disabled]="!hasChecked"
+            (click)="CancelSelected()"
+          >
+            <app-fontawesome name="ban"></app-fontawesome>
+          </button>
+          <button
+            *nzSpaceItem
+            nz-button
+            nzSize="small"
+            [disabled]="!hasChecked"
+            nz-tooltip="Xuất Excel"
+            (click)="ExportExcel()"
+          >
+            <app-fontawesome name="file-excel"></app-fontawesome>
+          </button>
+        </nz-space>
+      </div>
+
+      <!-- Filters -->
+      <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="24" [nzLg]="16" [nzXl]="18">
+        <div nz-row [nzGutter]="[6, 6]">
+          <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="12" [nzLg]="12" [nzXl]="4">
+            <select-custom
+              [bindLabel]="'Name'"
+              [bindValue]="'Id'"
+              [placeholder]="'Loại BC'"
+              [IsService]="false"
+              [ListItem]="listTypeReport"
+              [initValue]="search.TypeReportCommon"
+              [(ngModel)]="search.TypeReportCommon"
+              (changeModel)="
+                search.TypeReport = $event?.Id;
+                search.Period = null;
+                search.PeriodCommon = null;
+                Search(search, false)
+              "
+            >
+            </select-custom>
+          </div>
+          <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="12" [nzLg]="12" [nzXl]="4">
+            <select-custom
+              [bindLabel]="'Name'"
+              [bindValue]="'Id'"
+              [placeholder]="'Kỳ'"
+              [IsService]="false"
+              [ListItem]="currentSearchPeriodList"
+              [disabled]="!search.TypeReport || search.TypeReport === 3"
+              [initValue]="search.PeriodCommon"
+              [(ngModel)]="search.PeriodCommon"
+              (changeModel)="search.Period = $event?.Id; Search(search, false)"
+            >
+            </select-custom>
+          </div>
+          <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="12" [nzLg]="12" [nzXl]="4">
+            <select-custom
+              [bindLabel]="'Name'"
+              [bindValue]="'Id'"
+              [placeholder]="'Năm'"
+              [IsService]="false"
+              [ListItem]="listYears"
+              [initValue]="search.YearCommon"
+              [(ngModel)]="search.YearCommon"
+              (changeModel)="search.Year = $event?.Id; Search(search, false)"
+            >
+            </select-custom>
+          </div>
+          <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="12" [nzLg]="12" [nzXl]="4">
+            <select-custom
+              [bindLabel]="'Name'"
+              [bindValue]="'Id'"
+              [placeholder]="'Trạng thái'"
+              [IsService]="false"
+              [ListItem]="listStatus"
+              [initValue]="search.StatusCommon"
+              [(ngModel)]="search.StatusCommon"
+              (changeModel)="search.Status = $event?.Id; Search(search, false)"
+            >
+            </select-custom>
+          </div>
+          <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="24" [nzLg]="24" [nzXl]="8">
+            <nz-input-group [nzSuffix]="suffixIconSearch">
+              <input
+                nz-input
+                type="text"
+                [(ngModel)]="search.Filter"
+                (keydown.enter)="Search(search, false)"
+                placeholder="Tìm kiếm"
+              />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+              <span nz-icon nzType="search"></span>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <nz-table
+      #rowData
+      nzShowSizeChanger
+      nzBordered
+      nzSize="small"
+      [nzData]="Entities"
+      [nzTotal]="total"
+      [nzPageSize]="pageSize"
+      [nzPageIndex]="pageIndex"
+      [nzShowTotal]="rangeTemplate"
+      [nzTableLayout]="'fixed'"
+      [nzFrontPagination]="false"
+      [nzScroll]="{ x: 'calc(100vw - 320px)', y: 'calc(100vh - 320px)' }"
+      (nzQueryParams)="onQueryParamsChange($event, search)"
+    >
+      <thead>
+        <tr>
+          <th nzWidth="40px" nzLeft nzAlign="center">
+            <checkbox-custom
+              [(ngModel)]="checkAllEntities"
+              (changeModel)="CheckAllEntities($event)"
+            >
+            </checkbox-custom>
+          </th>
+          <th nzWidth="50px">TT</th>
+          <th nzWidth="320px">Tên báo cáo</th>
+          <th nzWidth="130px">Loại</th>
+          <th nzWidth="110px" nzAlign="center">Kỳ / Năm</th>
+          <th nzWidth="110px" nzAlign="center">Trạng thái</th>
+          <th nzWidth="120px" nzAlign="center">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData.data; let i = index">
+          <td nzLeft nzAlign="center">
+            <checkbox-custom
+              [(ngModel)]="data.IsChecked"
+              (changeModel)="data.IsChecked = $event; CheckItemEntity()"
+            >
+            </checkbox-custom>
+          </td>
+          <td nzAlign="center">{{ pageSize * (pageIndex - 1) + i + 1 }}</td>
+          <td>{{ data?.Name }}</td>
+          <td>{{ getTypeReportName(data?.TypeReport) }}</td>
+          <td nzAlign="center">
+            <div>{{ getPeriodName(data?.TypeReport, data?.Period) }}</div>
+            <div class="text-muted small">{{ data?.Year }}</div>
+          </td>
+          <td nzAlign="center">
+            <nz-tag [nzColor]="getStatusConfig(data?.Status).Color">
+              {{ getStatusConfig(data?.Status).Name }}
+            </nz-tag>
+          </td>
+          <td nzAlign="center">
+            <nz-space [nzSize]="'small'">
+              <button
+                *nzSpaceItem
+                nz-button
+                nzType="primary"
+                nzSize="small"
+                nz-tooltip="Chỉnh sửa"
+                (click)="NavigateToDetail(data)"
+              >
+                <app-fontawesome name="pen-to-square"></app-fontawesome>
+              </button>
+              <button
+                *nzSpaceItem
+                nz-button
+                nzDanger
+                nzType="primary"
+                nzSize="small"
+                nz-tooltip="Xóa báo cáo"
+                (click)="Delete(data?.Id, search)"
+              >
+                <app-fontawesome name="trash"></app-fontawesome>
+              </button>
+            </nz-space>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+    <ng-template #rangeTemplate let-range="range" let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+    </ng-template>
+  </div>
+</div>

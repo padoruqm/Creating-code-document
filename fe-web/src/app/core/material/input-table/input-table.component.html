@@ -1,0 +1,69 @@
+<nz-input-number [(ngModel)]="value"
+                 #inputNumberRef
+                 style="width: 100%;padding-inline-end: 18px !important;"
+                 [nzMin]="Min"
+                 [nzMax]="Max"
+                 [nzFormatter]="formatter"
+                 [nzPlaceHolder]="Placeholder"
+                 class="text-right"
+                 *ngIf="!isEdit&&!Disabled &&Type == 'NUMBER'"
+                 (nzBlur)="onBlur(value)"
+                 (keydown.enter)="KeypressEnter(value)"
+                 (ngModelChange)="onChange(value)"
+                 (keydown)="onKeyDown(value)"
+                 [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+                 [disabled]="Disabled">
+</nz-input-number>
+<input nz-input
+       #inputRef
+       type="text"
+       class="text-left"
+       [attr.placeholder]="Placeholder"
+       [(ngModel)]="value"
+       (blur)="onBlur(value)"
+       (keydown.enter)="KeypressEnter(value)"
+       (changeModel)="onChange(value)"
+       (keydown)="onKeyDown(value)"
+       [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+       [disabled]="Disabled"
+       *ngIf="!isEdit&&!Disabled&&Type == 'TEXT'" />
+<textarea nz-input
+          #inputRef
+          rows="{{Rows}}"
+          class="text-left"
+          [attr.placeholder]="Placeholder"
+          [(ngModel)]="value"
+          (blur)="onBlur(value)"
+          (keydown.enter)="KeypressEnter(value)"
+          (changeModel)="onChange(value)"
+          (keydown)="onKeyDown(value)"
+          [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+          [disabled]="Disabled"
+          *ngIf="!isEdit&&!Disabled&&Type == 'TEXTAREA'"
+          [style.height]="Height"
+          [nzAutosize]="Autosize"></textarea>
+<ng-template #suffixTemplate>
+  <app-fontawesome [name]="IsShowPassword ? 'eye-slash' : 'eye'"
+                   (click)="IsShowPassword = !IsShowPassword"></app-fontawesome>
+</ng-template>
+<span style="color:rgba(220, 53, 69, 0.8); position: relative;"
+      *ngIf="ErrorEntity">{{ErrorEntity}}</span>
+
+<div class="validation-div"
+     *ngIf="isEdit && value && Type == 'NUMBER'"
+     (click)="enableEdit()"
+     [ngClass]="{ 'disabled-text': Disabled }">
+   {{value | number: FormatNumberTable }}
+</div>
+<div class="validation-div"
+     *ngIf="isEdit && value && Type != 'NUMBER'"
+     (click)="enableEdit()"
+     [ngClass]="{ 'disabled-text': Disabled }">
+  {{value}}
+</div>
+<div class="validation-placeholder"
+     *ngIf="isEdit && !value"
+     (click)="enableEdit()"
+     [ngClass]="{ 'disabled-text': Disabled }">
+  {{Placeholder?Placeholder:'...'}}
+</div>

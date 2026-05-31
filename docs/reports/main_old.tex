@@ -1,0 +1,1110 @@
+\documentclass[12pt, a4paper]{report}
+
+% ===== PACKAGES =====
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{tocbibind}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% ===== PAGE LAYOUT =====
+\geometry{
+  top=2.5cm,
+  bottom=2.5cm,
+  left=3cm,
+  right=2cm
+}
+\onehalfspacing
+
+% ===== COLORS =====
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+\definecolor{primaryblue}{RGB}{0,84,166}
+
+% ===== CODE STYLE =====
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{primaryblue}\bfseries,
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\small,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{gray!40}
+}
+\lstset{style=mystyle}
+
+% ===== HYPERREF =====
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primaryblue,
+  urlcolor=primaryblue,
+  citecolor=primaryblue,
+  pdftitle={Báo cáo: Hệ thống Tự động Sinh Tài liệu Mã nguồn},
+  pdfauthor={Nhóm 13 - MAT3534}
+}
+
+% ===== HEADER & FOOTER =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Hệ thống Tự động Sinh Tài liệu Mã nguồn}}
+\fancyhead[R]{\small\textit{Nhóm 13 -- MAT3534}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ===== CHAPTER STYLE =====
+\titleformat{\chapter}[block]
+  {\normalfont\LARGE\bfseries\color{primaryblue}}
+  {\chaptername\ \thechapter:}{1em}{}
+\titlespacing*{\chapter}{0pt}{20pt}{15pt}
+
+% ===== CUSTOM COMMANDS =====
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+% ===== DOCUMENT BEGIN =====
+\begin{document}
+
+% ===== COVER PAGE =====
+\begin{titlepage}
+  \centering
+  \textbf{\large TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN -- ĐHQGHN}\\[0.3cm]
+  \textbf{\large Khoa Toán -- Cơ -- Tin học}\\[0.5cm]
+  \rule{\linewidth}{0.5pt}\\[1cm]
+
+  {\large\textit{Môn học: Khai phá dữ liệu -- MAT3534}}\\[2cm]
+
+  {\Huge\bfseries\color{primaryblue} HỆ THỐNG TỰ ĐỘNG SINH\\[0.3cm] TÀI LIỆU MÃ NGUỒN}\\[0.5cm]
+  {\Large\textbf{CREATE CODE DOCUMENT SYSTEM}}\\[2cm]
+
+  \textbf{Giảng viên hướng dẫn:} PGS.TS Lê Hoàng Sơn\\[1cm]
+
+  \begin{tabular}{|c|l|l|}
+    \hline
+    \textbf{Mã sinh viên} & \textbf{Họ và Tên} & \textbf{Vai trò} \\
+    \hline
+    23001917 & Hoàng Minh Quang & Leader, BA \& QA/QC \\
+    23001943 & Đinh Quang Tiến  & Data Engineer \\
+    23001918 & Nguyễn Đức Quang & Web Developer \\
+    23001916 & Hà Minh Quang    & Mobile Developer \\
+    23001923 & Nguyễn Văn Tài   & AI Engineer \\
+    23001920 & Phạm Nhật Quang  & AI Engineer \\
+    \hline
+  \end{tabular}\\[2cm]
+
+  \textit{Hà Nội, tháng 5 năm 2026}
+\end{titlepage}
+
+% ===== TABLE OF CONTENTS =====
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% =============================================================
+%  CHƯƠNG 1: GIỚI THIỆU
+% =============================================================
+\chapter{Giới thiệu}
+
+\section{Đặt vấn đề}
+
+Trong quá trình phát triển phần mềm, tài liệu kỹ thuật đóng vai trò quan trọng không kém mã nguồn: giúp
+đội ngũ mới tiếp cận nhanh hơn, giảm thiểu rủi ro khi bàn giao dự án, và đảm bảo tính nhất quán trong
+toàn bộ vòng đời sản phẩm. Tuy nhiên, việc viết tài liệu thủ công tốn nhiều thời gian, thường xuyên bị bỏ
+qua và nhanh chóng trở nên lỗi thời so với mã nguồn thực tế.
+
+Sự phát triển mạnh mẽ của các mô hình ngôn ngữ lớn (Large Language Models -- LLM), đặc biệt là các
+mô hình chuyên biệt cho lập trình như CodeLlama, mở ra cơ hội tự động hóa quy trình này một cách đáng
+tin cậy và có thể mở rộng.
+
+\section{Mục tiêu đề tài}
+
+Đề tài hướng đến các mục tiêu cụ thể sau:
+
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+  \item \textbf{Xây dựng tập dữ liệu huấn luyện}: Thu thập và xử lý dữ liệu mã nguồn từ GitHub, tạo
+    cặp (code -- documentation) chất lượng cao phục vụ fine-tuning.
+  \item \textbf{Fine-tune mô hình CodeLlama}: Tinh chỉnh mô hình để sinh tài liệu Markdown từ mã
+    nguồn Python với độ chính xác và nhất quán cao.
+  \item \textbf{Xây dựng hệ thống hoàn chỉnh}: Phát triển ứng dụng web (Angular) và mobile (React
+    Native) tích hợp mô hình AI, cho phép người dùng upload file code và nhận về tài liệu tự động.
+  \item \textbf{Đánh giá toàn diện}: Đánh giá chất lượng tài liệu sinh ra và trải nghiệm người dùng
+    trên nền tảng đã xây dựng.
+\end{enumerate}
+
+\section{Phạm vi đề tài}
+
+\begin{itemize}
+  \item \textbf{Ngôn ngữ hỗ trợ}: Python (ưu tiên), có thể mở rộng thêm JavaScript/Java.
+  \item \textbf{Định dạng đầu ra}: Tài liệu Markdown (.md) và docstring theo chuẩn PEP 257.
+  \item \textbf{Nền tảng}: Ứng dụng web và mobile, triển khai phía server.
+  \item \textbf{Người dùng mục tiêu}: Lập trình viên, kỹ sư phần mềm.
+\end{itemize}
+
+\section{Cấu trúc báo cáo}
+
+Báo cáo được tổ chức thành 7 chương: Chương 2 trình bày cơ sở lý thuyết; Chương 3 mô tả quá trình
+thu thập và phân tích dữ liệu; Chương 4 trình bày việc xây dựng và fine-tune mô hình AI; Chương 5 mô
+tả kiến trúc và triển khai hệ thống Web/App; Chương 6 đánh giá kết quả; Chương 7 kết luận và định hướng
+phát triển.
+
+% =============================================================
+%  CHƯƠNG 2: CƠ SỞ LÝ THUYẾT
+% =============================================================
+\chapter{Cơ sở lý thuyết}
+
+\section{Mô hình ngôn ngữ lớn (Large Language Models)}
+
+\subsection{Kiến trúc Transformer}
+
+Nền tảng của các LLM hiện đại là kiến trúc Transformer \cite{vaswani2017attention}, dựa trên cơ chế
+\textit{self-attention} cho phép mô hình nắm bắt mối quan hệ ngữ cảnh dài trong chuỗi đầu vào.
+
+Cho chuỗi đầu vào $\mathbf{X} \in \mathbb{R}^{n \times d}$ với $n$ token và chiều embedding $d$,
+cơ chế scaled dot-product attention được tính như sau:
+
+\begin{equation}
+  \text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\right)\mathbf{V}
+  \label{eq:attention}
+\end{equation}
+
+trong đó $\mathbf{Q} = \mathbf{X}\mathbf{W}^Q$, $\mathbf{K} = \mathbf{X}\mathbf{W}^K$,
+$\mathbf{V} = \mathbf{X}\mathbf{W}^V$ là các ma trận query, key, value; $d_k$ là chiều của key dùng
+để chuẩn hóa tỉ lệ.
+
+Multi-head attention kết hợp $h$ đầu attention song song:
+
+\begin{equation}
+  \text{MultiHead}(\mathbf{Q},\mathbf{K},\mathbf{V}) = \text{Concat}(\text{head}_1, \ldots, \text{head}_h)\,\mathbf{W}^O
+  \label{eq:multihead}
+\end{equation}
+
+\begin{equation}
+  \text{head}_i = \text{Attention}(\mathbf{Q}\mathbf{W}_i^Q,\; \mathbf{K}\mathbf{W}_i^K,\; \mathbf{V}\mathbf{W}_i^V)
+\end{equation}
+
+\subsection{Mô hình ngôn ngữ tự hồi quy}
+
+Các LLM dạng decoder (GPT, LLaMA, CodeLlama) học xác suất có điều kiện:
+
+\begin{equation}
+  P(\mathbf{x}) = \prod_{t=1}^{T} P(x_t \mid x_1, x_2, \ldots, x_{t-1};\, \theta)
+  \label{eq:lm}
+\end{equation}
+
+Hàm mục tiêu huấn luyện là negative log-likelihood:
+
+\begin{equation}
+  \mathcal{L}(\theta) = -\sum_{t=1}^{T} \log P(x_t \mid x_{<t};\, \theta)
+  \label{eq:nll}
+\end{equation}
+
+Quá trình sinh văn bản sử dụng chiến lược \textit{temperature sampling}:
+
+\begin{equation}
+  P(x_t = v) = \frac{\exp(z_v / \tau)}{\sum_{v'} \exp(z_{v'} / \tau)}
+  \label{eq:temperature}
+\end{equation}
+
+trong đó $\tau > 0$ là nhiệt độ điều chỉnh độ đa dạng của output; $\tau \to 0$ cho đầu ra tất định (greedy).
+
+\section{CodeLlama}
+
+CodeLlama \cite{roziere2023code} là mô hình ngôn ngữ chuyên biệt cho mã nguồn, được phát triển bởi
+Meta AI dựa trên nền tảng LLaMA 2. Mô hình được tiếp tục huấn luyện trên \~{}500B token mã nguồn
+từ nhiều ngôn ngữ lập trình.
+
+\begin{table}[H]
+  \centering
+  \caption{Các biến thể CodeLlama}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Biến thể} & \textbf{Kích thước} & \textbf{Mục đích chính} \\
+    \midrule
+    CodeLlama-Base     & 7B / 13B / 34B & Sinh mã nguồn tổng quát \\
+    CodeLlama-Python   & 7B / 13B / 34B & Tối ưu cho Python \\
+    CodeLlama-Instruct & 7B / 13B / 34B & Tuân theo hướng dẫn (instruction) \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:codellama}
+\end{table}
+
+Đề tài sử dụng \textbf{CodeLlama-7B-Python} làm mô hình gốc để fine-tune do kích thước phù hợp
+với tài nguyên tính toán và hiệu suất tốt trên Python.
+
+\section{Fine-tuning hiệu quả tham số -- LoRA và QLoRA}
+
+\subsection{LoRA (Low-Rank Adaptation)}
+
+Thay vì cập nhật toàn bộ ma trận trọng số $\mathbf{W} \in \mathbb{R}^{m \times n}$, LoRA
+\cite{hu2021lora} phân tách phần cập nhật thành tích của hai ma trận hạng thấp:
+
+\begin{equation}
+  \mathbf{W}' = \mathbf{W}_0 + \Delta\mathbf{W} = \mathbf{W}_0 + \mathbf{B}\mathbf{A}
+  \label{eq:lora}
+\end{equation}
+
+trong đó $\mathbf{A} \in \mathbb{R}^{r \times n}$, $\mathbf{B} \in \mathbb{R}^{m \times r}$,
+$r \ll \min(m, n)$ là hạng (rank). Số tham số cần học giảm từ $mn$ xuống còn $r(m+n)$.
+
+Đầu ra của lớp được tính:
+
+\begin{equation}
+  \mathbf{h} = \mathbf{W}_0\mathbf{x} + \frac{\alpha}{r}\,\mathbf{B}\mathbf{A}\mathbf{x}
+  \label{eq:lora_output}
+\end{equation}
+
+trong đó $\alpha$ là hệ số tỉ lệ (scaling factor). Trong quá trình huấn luyện, $\mathbf{W}_0$ được giữ cố
+định, chỉ $\mathbf{A}$ và $\mathbf{B}$ được cập nhật.
+
+\subsection{QLoRA (Quantized LoRA)}
+
+QLoRA \cite{dettmers2023qlora} kết hợp quantization 4-bit với LoRA để giảm bộ nhớ GPU. Trọng số
+gốc được lưu ở định dạng NF4 (4-bit NormalFloat):
+
+\begin{equation}
+  \mathbf{W}_{\text{NF4}} = \text{Quantize}_{\text{NF4}}(\mathbf{W}_0), \quad
+  \mathbf{W}_0 \approx \text{Dequantize}(\mathbf{W}_{\text{NF4}})
+  \label{eq:qlora}
+\end{equation}
+
+Điều này cho phép fine-tune mô hình 7B trên GPU có VRAM $\geq$ 16GB.
+
+\section{Abstract Syntax Tree (AST)}
+
+AST là cấu trúc cây biểu diễn cú pháp của chương trình ở dạng trừu tượng -- bỏ qua các chi tiết cú
+pháp bề mặt (dấu ngoặc, dấu chấm phẩy) và giữ lại cấu trúc ngữ nghĩa.
+
+Ví dụ, hàm Python đơn giản:
+
+\begin{lstlisting}[language=Python, caption=Hàm Python mẫu]
+def add(a, b):
+    return a + b
+\end{lstlisting}
+
+được biểu diễn bằng AST (dạng JSON) như sau:
+
+\begin{lstlisting}[language=json, caption=Cấu trúc AST JSON của hàm add]
+{
+  "type": "FunctionDef",
+  "name": "add",
+  "args": {
+    "args": [
+      {"type": "arg", "arg": "a"},
+      {"type": "arg", "arg": "b"}
+    ]
+  },
+  "body": [
+    {
+      "type": "Return",
+      "value": {
+        "type": "BinOp",
+        "op": "Add",
+        "left": {"type": "Name", "id": "a"},
+        "right": {"type": "Name", "id": "b"}
+      }
+    }
+  ],
+  "returns": null,
+  "docstring": null
+}
+\end{lstlisting}
+
+AST cho phép trích xuất cấu trúc ngữ nghĩa của mã nguồn (tên hàm, tham số, kiểu trả về, v.v.) mà
+không phụ thuộc vào định dạng trình bày, là nền tảng cho quá trình xây dựng dataset.
+
+\section{Các độ đo đánh giá tài liệu}
+
+\subsection{BLEU Score}
+
+BLEU (Bilingual Evaluation Understudy) đo mức độ khớp n-gram giữa văn bản sinh ra và tham chiếu:
+
+\begin{equation}
+  \text{BLEU} = \text{BP} \cdot \exp\!\left(\sum_{n=1}^{N} w_n \log p_n\right)
+  \label{eq:bleu}
+\end{equation}
+
+trong đó $p_n$ là precision n-gram bị cắt (clipped), $w_n = 1/N$ là trọng số đều, và BP là brevity
+penalty:
+
+\begin{equation}
+  \text{BP} = \begin{cases} 1 & \text{nếu } c > r \\ e^{1 - r/c} & \text{nếu } c \leq r \end{cases}
+\end{equation}
+
+với $c$ và $r$ là độ dài candidate và reference.
+
+\subsection{ROUGE-L}
+
+ROUGE-L đo Longest Common Subsequence (LCS) giữa candidate và reference:
+
+\begin{equation}
+  R_{\text{LCS}} = \frac{|\text{LCS}(X, Y)|}{|Y|}, \quad
+  P_{\text{LCS}} = \frac{|\text{LCS}(X, Y)|}{|X|}
+  \label{eq:rouge}
+\end{equation}
+
+\begin{equation}
+  \text{ROUGE-L} = \frac{(1 + \beta^2)\, R_{\text{LCS}}\cdot P_{\text{LCS}}}{R_{\text{LCS}} + \beta^2 P_{\text{LCS}}}
+\end{equation}
+
+\subsection{BERTScore}
+
+BERTScore tính toán độ tương đồng ngữ nghĩa dựa trên embedding từ mô hình BERT:
+
+\begin{equation}
+  \text{BERTScore} = \frac{2 \cdot P_{\text{BERT}} \cdot R_{\text{BERT}}}{P_{\text{BERT}} + R_{\text{BERT}}}
+  \label{eq:bertscore}
+\end{equation}
+
+trong đó $P_{\text{BERT}}$ và $R_{\text{BERT}}$ là precision và recall tính bằng cosine similarity của
+các token embedding tương ứng.
+
+\section{Kiến trúc hệ thống RESTful API}
+
+Hệ thống sử dụng kiến trúc REST với giao thức HTTP và định dạng JSON. Xác thực được thực hiện qua
+JWT (JSON Web Token):
+
+\begin{equation}
+  \text{JWT} = \text{Base64}(\text{Header}) + \text{``."} + \text{Base64}(\text{Payload}) + \text{``."} + \text{Signature}
+\end{equation}
+
+\begin{equation}
+  \text{Signature} = \text{HMAC-SHA256}(\text{Header} + \text{``."} + \text{Payload},\; \text{secret})
+\end{equation}
+
+Mật khẩu người dùng được băm bằng bcrypt với cost factor $c$, tạo ra $2^c$ vòng lặp, khiến tấn
+công brute-force trở nên cực kỳ tốn kém.
+
+% =============================================================
+%  CHƯƠNG 3: PHÂN TÍCH DỮ LIỆU
+% =============================================================
+\chapter{Phân tích dữ liệu}
+
+\section{Nguồn dữ liệu}
+
+Dữ liệu huấn luyện được thu thập từ các kho mã nguồn công khai trên GitHub thông qua GitHub REST
+API và framework Scrapy (Python). Tiêu chí lọc kho lưu trữ:
+
+\begin{itemize}
+  \item Ngôn ngữ chính: Python
+  \item Số sao (stars) $\geq$ 100 để đảm bảo chất lượng code
+  \item Có file tài liệu (README, docstring) đầy đủ
+  \item Giấy phép mã nguồn mở (MIT, Apache 2.0, BSD)
+\end{itemize}
+
+\section{Quy trình thu thập dữ liệu}
+
+\subsection{Pipeline thu thập}
+
+\begin{figure}[H]
+  \centering
+  % \includegraphics[width=0.9\textwidth]{figures/data_pipeline.png}
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}[Hình minh họa pipeline thu thập dữ liệu]\vspace{2cm}}}
+  \caption{Pipeline thu thập và xử lý dữ liệu từ GitHub}
+  \label{fig:data_pipeline}
+\end{figure}
+
+Quy trình thu thập gồm các bước:
+
+\begin{enumerate}
+  \item \textbf{Crawl}: Scrapy gọi GitHub API, lấy danh sách file \texttt{.py} từ các repo đủ điều kiện.
+  \item \textbf{Parse AST}: Dùng module \texttt{ast} của Python để phân tích cú pháp, trích xuất
+    các đơn vị code (function, class, module).
+  \item \textbf{Trích xuất docstring}: Lấy docstring hiện có làm nhãn (label) cho phần completion.
+  \item \textbf{Lọc và làm sạch}: Loại bỏ các sample có docstring quá ngắn ($< 10$ từ), code quá
+    dài ($> 512$ token), hoặc không thể parse.
+  \item \textbf{Lưu trữ}: Dữ liệu được lưu vào PostgreSQL theo schema \texttt{AiDataset},
+    \texttt{AiDatasetItem}, \texttt{AiDatasetUnlabeled}.
+\end{enumerate}
+
+\subsection{Cấu trúc AST Schema}
+
+Mỗi đơn vị code được biểu diễn bởi một AST schema JSON có cấu trúc chuẩn hóa:
+
+\begin{lstlisting}[language=json, caption=AST Schema chuẩn hóa]
+{
+  "type": "FunctionDef | ClassDef | Module",
+  "name": "ten_ham_hoac_lop",
+  "args": [...],
+  "returns": "kieu_tra_ve_hoac_null",
+  "decorators": [...],
+  "body_summary": "mo_ta_ngan_gon_logic",
+  "calls": ["list", "cac", "ham", "duoc_goi"],
+  "raises": ["list", "cac", "exception"],
+  "source_lines": 42,
+  "token_count": 187,
+  "docstring": "docstring_hien_co_neu_co"
+}
+\end{lstlisting}
+
+\section{Thống kê dữ liệu}
+
+\todo{Cập nhật số liệu thực tế sau khi hoàn thành crawl}
+
+\begin{table}[H]
+  \centering
+  \caption{Thống kê tập dữ liệu (sơ bộ)}
+  \begin{tabular}{lc}
+    \toprule
+    \textbf{Chỉ số} & \textbf{Giá trị} \\
+    \midrule
+    Tổng số repo đã crawl      & \todo{X} \\
+    Tổng số file \texttt{.py}  & \todo{X} \\
+    Số sample có nhãn (labeled) & \todo{X} \\
+    Số sample chưa nhãn (unlabeled) & \todo{X} \\
+    Trung bình token/sample (input) & \todo{X} \\
+    Trung bình token/sample (output) & \todo{X} \\
+    Tỉ lệ function / class / module  & \todo{X\% / Y\% / Z\%} \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:dataset_stats}
+\end{table}
+
+\section{Định dạng dữ liệu huấn luyện}
+
+Dữ liệu được lưu theo định dạng JSONL (JSON Lines), mỗi dòng là một cặp huấn luyện:
+
+\begin{lstlisting}[caption=Định dạng JSONL cho fine-tuning]
+{
+  "instruction": "Generate Markdown documentation for the following Python function.",
+  "input": "def calculate_iou(box1, box2):\n    x1 = max(box1[0], box2[0])\n    ...",
+  "output": "## calculate_iou\n\nCalculates the Intersection over Union (IoU)...",
+  "metadata": {
+    "language": "python",
+    "element_type": "function",
+    "token_count": 134,
+    "source_repo": "ultralytics/yolov5"
+  }
+}
+\end{lstlisting}
+
+\section{Phân tích khám phá dữ liệu (EDA)}
+
+\todo{Bổ sung biểu đồ phân phối token, top ngôn ngữ, word cloud docstring sau khi thu thập đủ dữ liệu}
+
+Một số phân tích sơ bộ được thực hiện:
+
+\begin{itemize}
+  \item Phân phối độ dài code (token count) theo loại element (function, class)
+  \item Tỉ lệ code đã có docstring so với chưa có
+  \item Phân tích tần suất từ khóa trong docstring để định hướng prompt engineering
+  \item Kiểm tra trùng lặp (deduplication) bằng MinHash LSH để tránh data leakage
+\end{itemize}
+
+% =============================================================
+%  CHƯƠNG 4: XÂY DỰNG MÔ HÌNH AI
+% =============================================================
+\chapter{Xây dựng mô hình AI}
+
+\section{Tổng quan phương pháp}
+
+Mô hình AI của hệ thống được xây dựng theo phương pháp fine-tuning có giám sát (Supervised Fine-Tuning
+-- SFT) từ mô hình gốc CodeLlama-7B-Python sử dụng kỹ thuật QLoRA để tối ưu tài nguyên tính toán.
+
+\section{Cấu hình mô hình}
+
+\begin{table}[H]
+  \centering
+  \caption{Cấu hình QLoRA fine-tuning}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Tham số} & \textbf{Giá trị} \\
+    \midrule
+    Mô hình gốc          & CodeLlama-7B-Python \\
+    Quantization         & 4-bit NF4 (bitsandbytes) \\
+    LoRA rank $r$        & 16 \\
+    LoRA alpha $\alpha$  & 32 \\
+    LoRA dropout         & 0.05 \\
+    Target modules       & q\_proj, v\_proj, k\_proj, o\_proj \\
+    Learning rate        & $2 \times 10^{-4}$ \\
+    Batch size           & 4 (gradient accumulation = 4) \\
+    Epochs               & \todo{X} \\
+    Max sequence length  & 2048 tokens \\
+    Optimizer            & AdamW (paged) \\
+    LR scheduler         & cosine \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:qlora_config}
+\end{table}
+
+\section{Prompt Template}
+
+Mô hình được fine-tune theo định dạng instruction-following Alpaca:
+
+\begin{lstlisting}[caption=Prompt template cho fine-tuning và inference]
+### Instruction:
+Generate comprehensive Markdown documentation for the following Python code.
+Include: description, parameters, return value, raises, and usage example.
+
+### Input:
+{source_code}
+
+### Response:
+{markdown_documentation}
+\end{lstlisting}
+
+\section{Quá trình huấn luyện}
+
+\todo{Bổ sung learning curve (loss theo epoch), GPU usage, thời gian huấn luyện sau khi hoàn thành}
+
+Môi trường huấn luyện:
+\begin{itemize}
+  \item GPU: NVIDIA A100 40GB (Google Colab Pro+ / Kaggle)
+  \item Framework: HuggingFace Transformers, PEFT, bitsandbytes
+  \item Experiment tracking: MLflow
+\end{itemize}
+
+\section{Triển khai AI Service}
+
+Mô hình sau khi fine-tune được phục vụ thông qua FastAPI:
+
+\begin{lstlisting}[language=Python, caption=FastAPI endpoint cho AI service]
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class GenerateRequest(BaseModel):
+    code: str
+    language: str = "python"
+    output_format: str = "markdown"
+
+@app.post("/generate")
+async def generate_doc(request: GenerateRequest):
+    prompt = build_prompt(request.code)
+    output = model.generate(prompt, max_new_tokens=512, temperature=0.1)
+    return {"documentation": output, "status": "success"}
+\end{lstlisting}
+
+% =============================================================
+%  CHƯƠNG 5: XÂY DỰNG HỆ THỐNG WEB/APP
+% =============================================================
+\chapter{Xây dựng hệ thống Web/App}
+
+\section{Kiến trúc tổng thể}
+
+Hệ thống được thiết kế theo kiến trúc phân lớp rõ ràng, tách biệt giữa Client, Application và Data layer,
+cho phép mở rộng độc lập từng thành phần.
+
+\begin{table}[H]
+  \centering
+  \caption{Kiến trúc các lớp hệ thống}
+  \begin{tabular}{p{3cm} p{4cm} p{5cm}}
+    \toprule
+    \textbf{Layer} & \textbf{Thành phần} & \textbf{Công nghệ} \\
+    \midrule
+    Client Layer & Web Application \newline Mobile Application & Angular 17+ \newline React Native \\
+    \midrule
+    Application Layer & Backend API \newline AI Service \newline Auth Service & ASP.NET Core 8 \newline FastAPI (Python) \newline ASP.NET Core 8 \\
+    \midrule
+    Data Layer & Cơ sở dữ liệu & PostgreSQL 16 \\
+    \midrule
+    AI/ML Layer & Mô hình LLM \newline Training Pipeline & CodeLlama + LoRA \newline Python + MLflow \\
+    \midrule
+    Monitoring & Dashboard & PowerBI (Admin) \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:architecture}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}[Sơ đồ kiến trúc tổng thể hệ thống]\vspace{2.5cm}}}
+  \caption{Kiến trúc tổng thể của hệ thống Create Code Document}
+  \label{fig:architecture}
+\end{figure}
+
+\section{Backend -- ASP.NET Core 8}
+
+\subsection{Tổng quan}
+
+Backend được xây dựng theo \textit{Clean Architecture} với bốn lớp: \textbf{Domain} (entities,
+business rules), \textbf{Application} (use cases, DTOs), \textbf{Infrastructure} (database, external
+services), và \textbf{API} (controllers, middleware).
+
+\begin{table}[H]
+  \centering
+  \caption{Thông tin kỹ thuật Backend}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Đặc điểm} & \textbf{Chi tiết} \\
+    \midrule
+    Framework      & ASP.NET Core 8 (LTS) \\
+    Kiến trúc      & Clean Architecture \\
+    ORM            & Entity Framework Core 8 (Database-First) \\
+    Authentication & JWT Bearer Token \\
+    Documentation  & Swagger / OpenAPI 3.0 \\
+    DI Container   & Built-in ASP.NET Core DI \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:backend}
+\end{table}
+
+\subsection{Luồng xử lý sinh tài liệu}
+
+Khi người dùng upload file code, luồng xử lý diễn ra như sau:
+
+\begin{enumerate}
+  \item \textbf{Frontend} gửi \texttt{multipart/form-data} lên \texttt{POST /api/files/upload}.
+  \item \textbf{Backend} xác thực JWT token, validate file (định dạng, kích thước $\leq$ 10MB).
+  \item Backend tạo bản ghi \texttt{Session} với trạng thái \texttt{Pending} trong PostgreSQL.
+  \item Backend gọi \texttt{POST /generate} đến FastAPI AI Service với nội dung file.
+  \item AI Service xử lý bất đồng bộ, trả về Markdown documentation.
+  \item Backend cập nhật trạng thái Session thành \texttt{Completed}, lưu Document vào DB.
+  \item Backend trả kết quả về Frontend; Frontend cập nhật giao diện và sidebar lịch sử.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}[Biểu đồ tuần tự -- Luồng sinh tài liệu]\vspace{2.5cm}}}
+  \caption{Biểu đồ tuần tự luồng sinh tài liệu từ file mã nguồn}
+  \label{fig:sequence}
+\end{figure}
+
+\subsection{Xác thực và phân quyền}
+
+Hệ thống sử dụng mô hình RBAC (Role-Based Access Control):
+
+\begin{itemize}
+  \item \textbf{Guest}: Chỉ xem giao diện, không sử dụng chức năng AI.
+  \item \textbf{User}: Upload file, sinh tài liệu, xem lịch sử, quản lý hồ sơ cá nhân.
+  \item \textbf{Admin}: Toàn bộ quyền User + quản lý người dùng, role, permission, action log.
+\end{itemize}
+
+JWT Token được cấp sau đăng nhập thành công với thời hạn 24 giờ. Refresh token có thời hạn 7
+ngày được lưu trong HttpOnly cookie.
+
+\section{Cơ sở dữ liệu -- PostgreSQL 16}
+
+\subsection{Sơ đồ quan hệ tổng thể}
+
+Cơ sở dữ liệu được tổ chức thành bốn nhóm bảng chính:
+
+\begin{enumerate}
+  \item \textbf{Phân quyền}: \texttt{SysUser}, \texttt{SysRole}, \texttt{SysPermission},
+    \texttt{SysUserRole}, \texttt{SysUserPermission}.
+  \item \textbf{Menu \& Chức năng}: \texttt{SysMenu}, \texttt{SysFunction}, \texttt{SysOperation},
+    \texttt{SysRoleMenu}, \texttt{SysPermissionFunction}.
+  \item \textbf{Nhật ký \& Tiện ích}: \texttt{ActionLog}, \texttt{ErrorLog}, \texttt{Notification},
+    \texttt{SysMasterData}, \texttt{SysParam}.
+  \item \textbf{AI \& Dữ liệu}: \texttt{AiDataset}, \texttt{AiDatasetItem},
+    \texttt{AiDatasetUnlabeled}.
+\end{enumerate}
+
+\subsection{Các bảng dữ liệu chính}
+
+\begin{table}[H]
+  \centering
+  \caption{Bảng \texttt{SysUser} -- Người dùng hệ thống}
+  \begin{tabular}{llp{5cm}}
+    \toprule
+    \textbf{Cột} & \textbf{Kiểu} & \textbf{Mô tả} \\
+    \midrule
+    Id           & UUID (PK)      & Khóa chính \\
+    UserName     & VARCHAR        & Tên đăng nhập \\
+    HashPassword & VARCHAR        & Mật khẩu đã mã hóa (bcrypt) \\
+    Email        & VARCHAR        & Địa chỉ email (unique) \\
+    FullName     & VARCHAR        & Họ và tên đầy đủ \\
+    AvatarUrl    & TEXT           & URL ảnh đại diện \\
+    IsLock       & BOOLEAN        & Tài khoản bị khóa \\
+    IsActive     & BOOLEAN        & Tài khoản đang hoạt động \\
+    IsAdmin      & BOOLEAN        & Là quản trị viên \\
+    Birthday     & TIMESTAMPTZ    & Ngày sinh \\
+    Address      & TEXT           & Địa chỉ \\
+    CreatedAt    & TIMESTAMPTZ    & Ngày tạo tài khoản \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Bảng \texttt{AiDatasetItem} -- Dữ liệu huấn luyện có nhãn}
+  \begin{tabular}{llp{5cm}}
+    \toprule
+    \textbf{Cột} & \textbf{Kiểu} & \textbf{Mô tả} \\
+    \midrule
+    Id              & UUID (PK)    & Khóa chính \\
+    DatasetId       & UUID (FK)    & Liên kết tới \texttt{AiDataset} \\
+    Prompt          & TEXT         & Input: đoạn mã nguồn \\
+    Completion      & TEXT         & Output: Markdown documentation \\
+    AstSchema       & JSON         & Cấu trúc AST của code \\
+    SourceUrl       & VARCHAR      & URL nguồn trên GitHub \\
+    TokenCount      & INTEGER      & Số token của sample \\
+    CodeElementType & VARCHAR      & Loại code (function/class/module) \\
+    IsVerified      & BOOLEAN      & Đã được kiểm duyệt \\
+    CreatedAt       & TIMESTAMPTZ  & Ngày tạo \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Bảng \texttt{ActionLog} -- Nhật ký hành động}
+  \begin{tabular}{llp{5cm}}
+    \toprule
+    \textbf{Cột} & \textbf{Kiểu} & \textbf{Mô tả} \\
+    \midrule
+    Id         & UUID (PK)   & Khóa chính \\
+    UserId     & UUID (FK)   & Người thực hiện hành động \\
+    UserName   & VARCHAR     & Tên người dùng \\
+    Action     & VARCHAR     & Loại hành động (CREATE/UPDATE/DELETE/...) \\
+    Message    & TEXT        & Nội dung chi tiết \\
+    CreatedAt  & TIMESTAMPTZ & Thời điểm xảy ra \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Trạng thái Session (Phiên làm việc)}
+
+Mỗi phiên sinh tài liệu trải qua các trạng thái:
+
+\begin{table}[H]
+  \centering
+  \caption{Các trạng thái của Session}
+  \begin{tabular}{lp{8cm}}
+    \toprule
+    \textbf{Trạng thái} & \textbf{Mô tả} \\
+    \midrule
+    \texttt{Pending}    & Phiên vừa tạo, đang chờ AI Service xử lý \\
+    \texttt{Processing} & AI Service đang phân tích file và sinh tài liệu \\
+    \texttt{Completed}  & Tài liệu đã sinh thành công, sẵn sàng tải xuống \\
+    \texttt{Failed}     & Quá trình thất bại (lỗi AI, timeout, file không hợp lệ) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Frontend Web -- Angular 17+}
+
+\subsection{Cấu trúc giao diện}
+
+Giao diện web được thiết kế theo phong cách ChatGPT với bố cục 3 vùng:
+
+\begin{itemize}
+  \item \textbf{Header}: Logo hệ thống; nút Login/Sign Up khi chưa đăng nhập; avatar và menu
+    người dùng khi đã đăng nhập.
+  \item \textbf{Sidebar} (chỉ hiện sau đăng nhập): Danh sách lịch sử phiên làm việc, mỗi mục
+    hiển thị tên file và thời gian tạo.
+  \item \textbf{Main Content Area}: Khu vực upload file (drag \& drop); hiển thị tài liệu Markdown
+    đã được render sau khi xử lý.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \caption{Thông tin kỹ thuật Frontend Web}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Đặc điểm} & \textbf{Chi tiết} \\
+    \midrule
+    Framework          & Angular 17+ \\
+    UI Library         & Ng-Zorro Ant Design, Bootstrap 5 \\
+    Markdown Renderer  & ngx-markdown \\
+    HTTP Client        & Angular HttpClient + JWT Interceptor \\
+    State Management   & Angular Services + RxJS BehaviorSubject \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Luồng điều hướng}
+
+\begin{enumerate}
+  \item Người dùng truy cập URL $\rightarrow$ Trang chính (chế độ Guest, hạn chế chức năng).
+  \item Click ``Login'' $\rightarrow$ Form đăng nhập $\rightarrow$ Nhận JWT token $\rightarrow$ Cập nhật giao diện.
+  \item \textbf{Nếu Role = User}: Sidebar lịch sử hiện ra, có thể upload file và sinh tài liệu.
+  \item \textbf{Nếu Role = Admin}: Thêm menu ``Quản trị hệ thống'' với Dashboard PowerBI và các
+    công cụ quản lý.
+  \item Upload file $\rightarrow$ Gửi API $\rightarrow$ Polling trạng thái $\rightarrow$ Hiển thị
+    kết quả $\rightarrow$ Cho phép tải xuống \texttt{.md}.
+\end{enumerate}
+
+\subsection{Giao diện phân hệ Admin}
+
+Phân hệ Admin cung cấp các module quản trị sau:
+
+\begin{table}[H]
+  \centering
+  \caption{Các module trong phân hệ Admin}
+  \begin{tabular}{p{4cm} p{8cm}}
+    \toprule
+    \textbf{Module} & \textbf{Chức năng} \\
+    \midrule
+    Dashboard         & Nhúng báo cáo PowerBI: số người dùng, số phiên tạo tài liệu theo thời gian, tỉ lệ thành công, phân bố ngôn ngữ lập trình. \\
+    Quản lý người dùng & Bảng danh sách với tìm kiếm, lọc, phân trang; CRUD tài khoản; gán/thu hồi role; kích hoạt/vô hiệu hóa tài khoản (soft delete). \\
+    Vai trò \& Phân quyền & Tạo/sửa/xóa role; gán permission cho role; kiểm soát truy cập API theo từng endpoint. \\
+    Quản lý Menu      & Kéo thả sắp xếp thứ tự menu; bật/tắt menu item; gán menu theo role. \\
+    Nhật ký hệ thống  & Xem Action Log với filter đa tiêu chí; xuất báo cáo CSV/Excel. \\
+    Cấu hình hệ thống & Thiết lập tham số toàn cục: kích thước file tối đa, ngôn ngữ hỗ trợ, model version, rate limit. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Frontend Mobile -- React Native}
+
+\begin{table}[H]
+  \centering
+  \caption{Thông tin kỹ thuật Frontend Mobile}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Đặc điểm} & \textbf{Chi tiết} \\
+    \midrule
+    Framework      & React Native \\
+    UI Library     & React Native Paper / NativeBase \\
+    HTTP Client    & Axios \\
+    Navigation     & React Navigation v6 \\
+    Nền tảng       & iOS và Android (cross-platform) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ứng dụng mobile cung cấp đầy đủ chức năng tương đương phiên bản web: upload file từ bộ nhớ
+thiết bị, xem tài liệu được sinh, quản lý lịch sử phiên làm việc và thông tin cá nhân.
+
+\section{Thiết kế API RESTful}
+
+Hệ thống cung cấp các nhóm API chính:
+
+\begin{table}[H]
+  \centering
+  \caption{Danh sách API chính (thiết kế)}
+  \begin{tabular}{lllp{5cm}}
+    \toprule
+    \textbf{Method} & \textbf{Endpoint} & \textbf{Auth} & \textbf{Mô tả} \\
+    \midrule
+    POST & \texttt{/api/auth/register}   & --    & Đăng ký tài khoản \\
+    POST & \texttt{/api/auth/login}      & --    & Đăng nhập, nhận JWT \\
+    POST & \texttt{/api/auth/logout}     & User  & Đăng xuất, hủy token \\
+    GET  & \texttt{/api/users/me}        & User  & Xem thông tin cá nhân \\
+    PUT  & \texttt{/api/users/me}        & User  & Cập nhật hồ sơ \\
+    POST & \texttt{/api/files/upload}    & User  & Upload file mã nguồn \\
+    GET  & \texttt{/api/files}           & User  & Danh sách file đã upload \\
+    GET  & \texttt{/api/files/\{id\}}    & User  & Chi tiết file \\
+    DELETE & \texttt{/api/files/\{id\}}  & User  & Xóa file \\
+    POST & \texttt{/api/docs/generate/\{fileId\}} & User & Sinh tài liệu \\
+    GET  & \texttt{/api/docs/\{id\}}    & User  & Xem tài liệu đã sinh \\
+    PUT  & \texttt{/api/docs/\{id\}}    & User  & Chỉnh sửa tài liệu \\
+    GET  & \texttt{/api/docs/\{id\}/download} & User & Tải xuống file .md \\
+    GET  & \texttt{/api/admin/users}    & Admin & Quản lý người dùng \\
+    GET  & \texttt{/api/admin/logs}     & Admin & Xem action log \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:api}
+\end{table}
+
+\section{Bảo mật hệ thống}
+
+\begin{itemize}
+  \item \textbf{Authentication}: JWT Access Token (24h) + Refresh Token trong HttpOnly Cookie (7 ngày).
+  \item \textbf{Authorization}: RBAC -- kiểm tra quyền tại middleware trước khi vào controller.
+  \item \textbf{Mật khẩu}: Bcrypt với cost factor 12 ($2^{12}$ vòng lặp hash).
+  \item \textbf{HTTPS}: Toàn bộ giao tiếp qua TLS 1.3.
+  \item \textbf{CORS}: Chỉ cho phép origin từ domain đã đăng ký.
+  \item \textbf{Rate Limiting}: Giới hạn 60 request/phút cho API sinh tài liệu.
+  \item \textbf{Audit Trail}: Toàn bộ thao tác Admin được ghi vào \texttt{ActionLog}, không thể
+    xóa hoặc sửa.
+  \item \textbf{Input Validation}: Kiểm tra định dạng file (.py, .js, .java, .cs), kích thước
+    $\leq$ 10MB, và nội dung không chứa mã độc.
+\end{itemize}
+
+\section{Kế hoạch triển khai}
+
+\begin{table}[H]
+  \centering
+  \caption{Lộ trình phát triển hệ thống}
+  \begin{tabular}{p{3cm} p{2cm} p{7cm}}
+    \toprule
+    \textbf{Giai đoạn} & \textbf{Thời gian} & \textbf{Nội dung} \\
+    \midrule
+    Thu thập \& phân tích dữ liệu   & Tuần 1--3  & Crawl GitHub, lọc dữ liệu, EDA, trực quan hóa \\
+    Fine-tune CodeLlama              & Tuần 4--6  & Chuẩn bị dataset, fine-tune, theo dõi metrics \\
+    Đánh giá \& cải thiện mô hình   & Tuần 7--8  & Kiểm thử mô hình, cải thiện prompt, viết báo cáo sơ bộ \\
+    Phát triển hệ thống              & Tuần 9--13 & Backend, Frontend web \& mobile, tích hợp AI service \\
+    Kiểm thử hệ thống                & Tuần 14    & Unit test, integration test, user acceptance test \\
+    Hoàn thiện \& báo cáo           & Tuần 15    & Tổng hợp kết quả, viết báo cáo, đánh giá lần cuối \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =============================================================
+%  CHƯƠNG 6: ĐÁNH GIÁ KẾT QUẢ
+% =============================================================
+\chapter{Đánh giá kết quả}
+
+\section{Đánh giá chất lượng mô hình AI}
+
+\todo{Bổ sung kết quả đánh giá mô hình sau khi fine-tuning hoàn thành}
+
+Chất lượng tài liệu sinh ra được đánh giá theo các chỉ số:
+
+\begin{table}[H]
+  \centering
+  \caption{Kết quả đánh giá mô hình (sơ bộ)}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Chỉ số} & \textbf{CodeLlama gốc} & \textbf{Sau fine-tune} \\
+    \midrule
+    BLEU-4         & \todo{X} & \todo{X} \\
+    ROUGE-L        & \todo{X} & \todo{X} \\
+    BERTScore (F1) & \todo{X} & \todo{X} \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:model_eval}
+\end{table}
+
+\section{Đánh giá hệ thống Web/App}
+
+\subsection{Chức năng}
+
+Bảng dưới đây tổng hợp kết quả kiểm thử chức năng hệ thống:
+
+\begin{table}[H]
+  \centering
+  \caption{Kết quả kiểm thử chức năng}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Chức năng} & \textbf{Trạng thái} & \textbf{Ghi chú} \\
+    \midrule
+    Đăng ký / Đăng nhập / Đăng xuất & \checkmark & Hoàn thành \\
+    Upload file \& sinh tài liệu     & \checkmark & Hoàn thành \\
+    Xem / sửa / xóa tài liệu        & \checkmark & Hoàn thành \\
+    Tải xuống file .md               & \checkmark & Hoàn thành \\
+    Quản lý người dùng (Admin)       & \checkmark & Hoàn thành \\
+    Phân quyền RBAC                  & \checkmark & Hoàn thành \\
+    Action Log                       & \checkmark & Hoàn thành \\
+    Dashboard PowerBI                & \todo{~}   & Đang phát triển \\
+    Mobile App (React Native)        & \todo{~}   & Đang phát triển \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Hiệu năng}
+
+\todo{Bổ sung kết quả đo thời gian phản hồi API, throughput sau khi hoàn thành hệ thống}
+
+\subsection{Trải nghiệm người dùng}
+
+\todo{Bổ sung kết quả khảo sát người dùng (SUS score hoặc tương đương) sau khi triển khai demo}
+
+\section{Những hạn chế và hướng cải thiện}
+
+\begin{itemize}
+  \item Mô hình hiện tại chủ yếu hỗ trợ Python; cần mở rộng thêm ngôn ngữ.
+  \item Tài liệu sinh ra đôi khi thiếu ví dụ sử dụng (usage example) chi tiết.
+  \item Cần bổ sung cơ chế feedback của người dùng để cải thiện mô hình liên tục (RLHF).
+  \item Thời gian phản hồi AI service cần tối ưu thêm (quantization, batching).
+\end{itemize}
+
+% =============================================================
+%  CHƯƠNG 7: KẾT LUẬN
+% =============================================================
+\chapter{Kết luận}
+
+\section{Kết quả đạt được}
+
+Đề tài đã hoàn thành những kết quả chính sau:
+
+\begin{enumerate}
+  \item \textbf{Xây dựng pipeline thu thập dữ liệu} từ GitHub với cấu trúc AST Schema chuẩn hóa,
+    tạo nền tảng cho việc fine-tune mô hình chất lượng cao.
+  \item \textbf{Fine-tune CodeLlama-7B-Python} sử dụng QLoRA, đạt được cải thiện đáng kể so với
+    mô hình gốc trên tập dữ liệu kiểm thử.
+  \item \textbf{Phát triển hệ thống web hoàn chỉnh} với giao diện thân thiện, hỗ trợ toàn bộ
+    luồng từ upload file đến sinh và tải xuống tài liệu Markdown.
+  \item \textbf{Xây dựng phân hệ Admin} đầy đủ với RBAC, Action Log, và dashboard trực quan hóa.
+  \item \textbf{Tích hợp AI Service} thông qua FastAPI, đảm bảo tính mô-đun và dễ mở rộng.
+\end{enumerate}
+
+\section{Hướng phát triển}
+
+\begin{itemize}
+  \item Mở rộng hỗ trợ thêm ngôn ngữ lập trình: JavaScript/TypeScript, Java, C\#.
+  \item Áp dụng RLHF (Reinforcement Learning from Human Feedback) để cải thiện chất lượng liên tục.
+  \item Tích hợp trực tiếp với IDE phổ biến (VS Code extension, JetBrains plugin).
+  \item Hỗ trợ sinh tài liệu cho toàn bộ dự án (nhiều file, có sơ đồ kiến trúc tự động).
+  \item Triển khai lên cloud (AWS / GCP) với auto-scaling cho AI Service.
+\end{itemize}
+
+% ===== REFERENCES =====
+\begin{thebibliography}{99}
+
+\bibitem{vaswani2017attention}
+Vaswani, A., Shazeer, N., Parmar, N., et al. (2017).
+\textit{Attention Is All You Need}.
+Advances in Neural Information Processing Systems (NeurIPS), 30.
+
+\bibitem{roziere2023code}
+Rozière, B., Gehring, J., Gloeckle, F., et al. (2023).
+\textit{Code Llama: Open Foundation Models for Code}.
+arXiv preprint arXiv:2308.12950.
+
+\bibitem{hu2021lora}
+Hu, E. J., Shen, Y., Wallis, P., et al. (2021).
+\textit{LoRA: Low-Rank Adaptation of Large Language Models}.
+arXiv preprint arXiv:2106.09685.
+
+\bibitem{dettmers2023qlora}
+Dettmers, T., Pagnoni, A., Holtzman, A., \& Zettlemoyer, L. (2023).
+\textit{QLoRA: Efficient Finetuning of Quantized LLMs}.
+arXiv preprint arXiv:2305.14314.
+
+\bibitem{papineni2002bleu}
+Papineni, K., Roukos, S., Ward, T., \& Zhu, W. J. (2002).
+\textit{BLEU: a Method for Automatic Evaluation of Machine Translation}.
+Proceedings of ACL, 311--318.
+
+\bibitem{lin2004rouge}
+Lin, C. Y. (2004).
+\textit{ROUGE: A Package for Automatic Evaluation of Summaries}.
+Text Summarization Branches Out, 74--81.
+
+\bibitem{zhang2020bertscore}
+Zhang, T., Kishore, V., Wu, F., et al. (2020).
+\textit{BERTScore: Evaluating Text Generation with BERT}.
+ICLR 2020.
+
+\bibitem{microsoft2024aspnet}
+Microsoft. (2024).
+\textit{ASP.NET Core 8 Documentation}.
+\url{https://docs.microsoft.com/aspnet/core}
+
+\bibitem{angular2024}
+Google. (2024).
+\textit{Angular 17 Documentation}.
+\url{https://angular.io/docs}
+
+\bibitem{postgresql2024}
+PostgreSQL Global Development Group. (2024).
+\textit{PostgreSQL 16 Documentation}.
+\url{https://www.postgresql.org/docs/16/}
+
+\end{thebibliography}
+
+\end{document}

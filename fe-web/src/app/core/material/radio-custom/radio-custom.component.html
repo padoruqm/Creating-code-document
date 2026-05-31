@@ -1,0 +1,15 @@
+
+       <nz-radio-group name="{{Name}}"
+                       style="width: 100%;"
+                       ngDefaultControl
+                       [(ngModel)]="initValue"
+                       (ngModelChange)="onChange($event)">
+              <ng-container *ngFor="let item of listBuffer">
+                     <label nz-radio
+                            nzValue="{{item.value}}">{{item.label}}</label>
+              </ng-container>
+       </nz-radio-group>
+
+
+       <span style="color:rgba(220, 53, 69, 0.8)"
+             *ngIf="ErrorEntity">{{ErrorEntity}}</span>

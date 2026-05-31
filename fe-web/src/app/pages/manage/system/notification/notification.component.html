@@ -1,0 +1,155 @@
+<div class="card">
+  <div class="card-body">
+    <!-- Toolbar -->
+    <div nz-row [nzGutter]="[8, 8]" class="mb-4 notification-toolbar">
+      <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="12">
+        <div
+          class="control-container d-flex align-items-center gap-2 flex-wrap"
+        >
+          <button
+            nz-button
+            nzType="default"
+            nzSize="small"
+            nz-tooltip="Đánh dấu tất cả đã đọc"
+            *ngIf="notifState.hasUnread()"
+            (click)="markAllAsRead()"
+          >
+            <app-fontawesome name="check-double me-1"></app-fontawesome>
+            Đọc tất cả
+          </button>
+          <nz-tag *ngIf="notifState.hasUnread()" [nzColor]="'blue'">
+            {{ notifState.badgeLabel() }} chưa đọc
+          </nz-tag>
+        </div>
+      </div>
+      <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+        <nz-select
+          class="w-100"
+          nzAllowClear
+          nzPlaceHolder="Trạng thái"
+          [(ngModel)]="search.IsRead"
+          (ngModelChange)="pageIndex = 1; doSearch()"
+        >
+          <nz-option [nzValue]="false" nzLabel="Chưa đọc"></nz-option>
+          <nz-option [nzValue]="true" nzLabel="Đã đọc"></nz-option>
+        </nz-select>
+      </div>
+      <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+        <nz-input-group [nzSuffix]="suffixIcon">
+          <input
+            nz-input
+            type="text"
+            [(ngModel)]="search.Filter"
+            (keydown.enter)="pageIndex = 1; doSearch()"
+            placeholder="Tìm kiếm tiêu đề..."
+          />
+        </nz-input-group>
+        <ng-template #suffixIcon>
+          <span nz-icon nzType="search"></span>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Danh sách thông báo dạng card-list -->
+    <div
+      *ngFor="let n of Entities"
+      class="notification-row d-flex align-items-start gap-3 px-4 py-3 mb-3 rounded-3 border"
+      [class.unread]="!n.IsRead"
+      (click)="onClickNotification(n)"
+    >
+      <div class="notification-row__icon flex-shrink-0">
+        <app-fontawesome
+          [name]="getNotificationIcon(n.Module)"
+        ></app-fontawesome>
+      </div>
+
+      <!-- Nội dung -->
+      <div class="flex-grow-1 overflow-hidden">
+        <div
+          class="d-flex align-items-start justify-content-between gap-3 flex-wrap mb-2"
+        >
+          <div class="min-w-0">
+            <div
+              class="notification-row__title"
+              [class.notification-row__title--unread]="!n.IsRead"
+            >
+              {{ n.Title || "Thông báo" }}
+            </div>
+            <div class="notification-row__meta mt-1">
+              {{ timeAgo(n.CreatedAt) }}
+              <span class="ms-2">{{
+                n.CreatedAt | date: "dd/MM/yyyy HH:mm"
+              }}</span>
+            </div>
+          </div>
+
+          <div
+            class="notification-row__actions d-flex align-items-center gap-2 flex-wrap"
+          >
+            <button
+              *ngIf="!n.IsRead"
+              nz-button
+              nzType="default"
+              nzSize="small"
+              (click)="markAsReadOnly(n, $event)"
+            >
+              <app-fontawesome name="check me-1"></app-fontawesome>Đã đọc
+            </button>
+            <button
+              nz-button
+              nzDanger
+              nzType="default"
+              nzSize="small"
+              nz-tooltip="Xóa thông báo"
+              (click)="deleteNotification(n, $event)"
+            >
+              <app-fontawesome name="trash"></app-fontawesome>
+            </button>
+          </div>
+        </div>
+
+        <p class="notification-row__content mb-2">
+          {{ n.Content || "" }}
+        </p>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span *ngIf="n.Module" class="badge badge-light-primary fs-9">
+            {{ n.Module }}
+          </span>
+          <nz-tag *ngIf="!n.IsRead" [nzColor]="'blue'">Chưa đọc</nz-tag>
+          <nz-tag *ngIf="n.IsRead" [nzColor]="'default'">Đã đọc</nz-tag>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty -->
+    <div
+      *ngIf="Entities.length === 0 && (isLoading$ | async) === false"
+      class="d-flex flex-column align-items-center py-16 text-center"
+    >
+      <app-fontawesome
+        name="bell-slash"
+        class="fs-1 text-muted mb-3"
+      ></app-fontawesome>
+      <span class="text-muted fs-6">Không có thông báo nào</span>
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-end mt-3" *ngIf="total > 0">
+      <nz-pagination
+        [nzTotal]="total"
+        [nzPageIndex]="pageIndex"
+        [nzPageSize]="pageSize"
+        [nzShowSizeChanger]="true"
+        [nzShowTotal]="rangeTemplate"
+        (nzPageIndexChange)="pageIndex = $event; doSearch()"
+        (nzPageSizeChange)="pageSize = $event; pageIndex = 1; doSearch()"
+      >
+      </nz-pagination>
+    </div>
+
+    <ng-template #rangeTemplate let-range="range" let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} thông báo
+    </ng-template>
+  </div>
+</div>

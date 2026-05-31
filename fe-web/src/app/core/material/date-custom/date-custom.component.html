@@ -1,0 +1,62 @@
+<div class="validation-div"
+     *ngIf="type!='month'&&type!='week'&&type!='datetime'">
+  <nz-date-picker [(ngModel)]="value"
+                  style="width: 100%;"
+                  [ngClass]="{'error_border-color': ErrorEntity}"
+                  [disabled]="disabled"
+                  [nzFormat]="format"
+                  [nzMode]="type"
+                  [nzAllowClear]="clear"
+                  [nzPlaceHolder]="placeholder"
+                  [nzDisabledDate]="disabledDate"
+                  (ngModelChange)="onChange($event)"
+                  (nzOnClear)="onChange(null)"></nz-date-picker>
+  <span style="color:rgba(220, 53, 69, 0.8)"
+        *ngIf="ErrorEntity">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="type==='month'">
+  <nz-date-picker [(ngModel)]="value"
+                  style="width: 100%;"
+                  [ngClass]="{'error_border-color': ErrorEntity}"
+                  [disabled]="disabled"
+                  [nzFormat]="'MM/yyyy'"
+                  [nzMode]="type"
+                  [nzPlaceHolder]="placeholder"
+                  [nzDisabledDate]="disabledDate"
+                  (ngModelChange)="onChange($event)"
+                  (nzOnClear)="onChange(null)"></nz-date-picker>
+  <span style="color:rgba(220, 53, 69, 0.8)"
+            *ngIf="ErrorEntity&&!isCell">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="type==='week'">
+  <nz-date-picker [(ngModel)]="value"
+                  style="width: 100%;"
+                  [ngClass]="{'error_border-color': ErrorEntity}"
+                  [disabled]="disabled"
+                  [nzFormat]="'ww/yyyy'"
+                  [nzMode]="type"
+                  [nzPlaceHolder]="placeholder"
+                  [nzDisabledDate]="disabledDate"
+                  (ngModelChange)="onChange($event)"
+                  (nzOnClear)="onChange(null)"></nz-date-picker>
+  <span style="color:rgba(220, 53, 69, 0.8)"
+            *ngIf="ErrorEntity&&!isCell">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="type==='datetime'">
+  <nz-date-picker [(ngModel)]="value"
+                  style="width: 100%;"
+                  [ngClass]="{'error_border-color': ErrorEntity}"
+                  [disabled]="disabled"
+                  [nzShowTime]="true"
+                  [nzFormat]="'yyyy-MM-dd HH:mm:ss'"
+                  [nzMode]="type"
+                  [nzPlaceHolder]="placeholder"
+                  [nzDisabledDate]="disabledDate"
+                  (ngModelChange)="onChange($event)"
+                  (nzOnClear)="onChange(null)"></nz-date-picker>
+  <span style="color:rgba(220, 53, 69, 0.8)"
+            *ngIf="ErrorEntity&&!isCell">{{ErrorEntity}}</span>
+</div>

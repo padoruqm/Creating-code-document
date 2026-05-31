@@ -1,0 +1,106 @@
+<!-- Divider tách footer khỏi menu trên -->
+<div class="footer-divider my-2"></div>
+
+<div class="menu menu-column menu-rounded menu-sub-indention fw-semibold fs-7">
+
+  <!-- THÔNG TIN HỒ SƠ (chỉ khi đã đăng nhập) -->
+  <div class="menu-item" *ngIf="currentUser" ngbDropdown placement="right-bottom top-start" #profileDrop="ngbDropdown">
+    <a class="menu-link footer-menu-link" ngbDropdownToggle (click)="$event.preventDefault()">
+      <span class="menu-icon">
+        <span class="footer-avatar-icon">
+          <img
+            *ngIf="currentUser.AvatarUrl"
+            [src]="currentUser.AvatarUrl"
+            alt="avatar"
+            class="rounded-circle w-20px h-20px object-fit-cover"
+          />
+          <span *ngIf="!currentUser.AvatarUrl" class="avatar-initial">
+            {{ currentUser.FullName?.charAt(0) | uppercase }}
+          </span>
+        </span>
+      </span>
+      <span class="menu-title app-sidebar-minimize-d-none">{{ currentUser.FullName }}</span>
+    </a>
+
+    <!-- Dropdown panel bên phải -->
+    <div ngbDropdownMenu class="footer-dropdown-panel p-3">
+      <div class="border-top-0 mb-2 px-1">
+        <div class="d-flex align-items-center gap-3 py-2">
+          <div class="avatar-lg">
+            <img
+              *ngIf="currentUser.AvatarUrl"
+              [src]="currentUser.AvatarUrl"
+              alt="avatar"
+              class="rounded-circle w-36px h-36px object-fit-cover"
+            />
+            <div *ngIf="!currentUser.AvatarUrl" class="avatar-lg-initial">
+              {{ currentUser.FullName?.charAt(0) | uppercase }}
+            </div>
+          </div>
+          <div>
+            <div class="fw-bold text-gray-800 fs-6 lh-1 mb-1">{{ currentUser.FullName }}</div>
+            <div class="text-muted fs-7">{{ currentUser.Email }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="separator mb-2"></div>
+
+      <a ngbDropdownItem class="footer-dropdown-item rounded" routerLink="/settings/profile">
+        <app-fontawesome name="user" type="solid" class="item-icon text-primary"></app-fontawesome>
+        Thông tin hồ sơ
+      </a>
+
+      <a ngbDropdownItem class="footer-dropdown-item rounded d-flex align-items-center justify-content-between"
+         routerLink="/manage/system/notification">
+        <span>
+          <app-fontawesome name="bell" type="solid" class="item-icon text-warning"></app-fontawesome>
+          Thông báo
+        </span>
+        <span *ngIf="notifState.hasUnread()"
+              class="badge rounded-pill bg-danger ms-2"
+              style="font-size: 10px; min-width: 18px;">
+          {{ notifState.badgeLabel() }}
+        </span>
+      </a>
+
+      <div class="separator my-2"></div>
+
+      <a ngbDropdownItem class="footer-dropdown-item rounded text-danger" (click)="logout()" style="cursor:pointer">
+        <app-fontawesome name="right-from-bracket" type="solid" class="item-icon text-danger"></app-fontawesome>
+        Đăng xuất
+      </a>
+    </div>
+  </div>
+
+  <!-- CÀI ĐẶT (luôn hiển thị) -->
+  <div class="menu-item" ngbDropdown placement="right-bottom top-start">
+    <a class="menu-link footer-menu-link" ngbDropdownToggle (click)="$event.preventDefault()">
+      <span class="menu-icon">
+        <app-fontawesome name="gear" type="solid" class="footer-icon text-warning"></app-fontawesome>
+      </span>
+      <span class="menu-title app-sidebar-minimize-d-none">Cài đặt</span>
+    </a>
+
+    <!-- Dropdown panel bên phải -->
+    <div ngbDropdownMenu class="footer-dropdown-panel p-3">
+      <div class="px-1 mb-2">
+        <div class="fw-bold text-gray-800 mb-1">Cài đặt & Hỗ trợ</div>
+        <div class="text-muted fs-7">Trợ giúp và liên hệ hỗ trợ</div>
+      </div>
+
+      <div class="separator mb-2"></div>
+
+      <a ngbDropdownItem class="footer-dropdown-item rounded" routerLink="/settings/help">
+        <app-fontawesome name="circle-info" type="solid" class="item-icon text-info"></app-fontawesome>
+        Trợ giúp
+      </a>
+
+      <a ngbDropdownItem class="footer-dropdown-item rounded" routerLink="/settings/contact">
+        <app-fontawesome name="envelope" type="solid" class="item-icon text-primary"></app-fontawesome>
+        Liên hệ & Góp ý
+      </a>
+    </div>
+  </div>
+
+</div>

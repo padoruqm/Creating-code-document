@@ -1,0 +1,98 @@
+.summary-detail-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.summary-detail-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.summary-detail-toolbar__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.summary-detail-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.summary-detail-table-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.summary-detail-table-toolbar__actions nz-input-group {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 360px;
+  margin-left: auto;
+}
+
+.summary-detail-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.summary-detail-table {
+  min-width: 1120px;
+}
+
+@media (max-width: 991.98px) {
+  .summary-detail-toolbar__right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .summary-detail-toolbar__left {
+    width: 100%;
+  }
+
+  .summary-detail-toolbar__left .fs-6 {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+
+  .summary-detail-table-toolbar {
+    align-items: stretch;
+  }
+
+  .summary-detail-table-toolbar__actions {
+    gap: 6px;
+  }
+
+  .summary-detail-table-toolbar__actions nz-input-group {
+    margin-left: 0;
+    max-width: none !important;
+  }
+
+  .summary-detail-table-wrap {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+
+  :host ::ng-deep .summary-detail-table .ant-table-body {
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .summary-detail-table {
+    min-width: 1120px;
+  }
+}

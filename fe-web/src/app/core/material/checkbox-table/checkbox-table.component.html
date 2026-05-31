@@ -1,0 +1,16 @@
+<div class="validation-div">
+       <label #inputRef
+              nz-checkbox
+              [(ngModel)]="value"
+              [disabled]="Disabled"
+              (ngModelChange)="onChange($event)"
+              [nzIndeterminate]="IsIndeterminate"
+              [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}">{{TextLabel}}</label>
+       <span style="color:rgba(220, 53, 69, 0.8)"
+             *ngIf="ErrorEntity">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="isEdit"
+     (click)="enableEdit()">
+       {{value}}
+</div>

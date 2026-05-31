@@ -1,0 +1,108 @@
+/* To learn more about this file see: https://angular.io/config/tsconfig. */
+{
+  /* ===== Angular Compiler ===== */
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "fullTemplateTypeCheck": true,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": false // nên bật true sau này để kiểm tra template chặt chẽ hơn (sau khi enable strictNullChecks)
+  },
+  "compileOnSave": false,
+  "compilerOptions": {
+    /* ===== Imports & Modules ===== */
+    "allowSyntheticDefaultImports": true,
+    /* ===== Base & Output ===== */
+    "declaration": false,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    /* ===== Decorators & Features ===== */
+    "experimentalDecorators": true,
+    /* ===== Type Checking (Strict Mode) ===== */
+    "forceConsistentCasingInFileNames": true,
+    "importHelpers": true,
+    /* ===== Libraries & Target ===== */
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": false, // Có thể bật true sau để tránh implicit 'any' types
+    "noImplicitOverride": false, // Bật true để kiểm tra method overrides
+    "noImplicitReturns": false, // Bật true để đảm bảo tất cả code paths return value
+    "noImplicitThis": true,
+    "outDir": "./dist/out-tsc",
+    "paths": {
+      "@_metronic/*": [
+        "./src/app/_metronic/*"
+      ],
+      "@/*": [
+        "./src/*"
+      ],
+      "@apiresponse": [
+        "./src/app/services/apiresponse.ts"
+      ],
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@assets/*": [
+        "./src/assets/*"
+      ],
+      "@common": [
+        "./src/app/services/common.ts"
+      ],
+      "@configuration": [
+        "./src/app/services/configuration.ts"
+      ],
+      "@core/*": [
+        "./src/app/core/*"
+      ],
+      "@entity": [
+        "./src/app/services/entity.ts"
+      ],
+      "@env/*": [
+        "./src/environments/*"
+      ],
+      "@filter.entity": [
+        "./src/app/services/filter.entity.ts"
+      ],
+      "@layout/*": [
+        "./src/app/_metronic/layout/*"
+      ],
+      "@modules/*": [
+        "./src/app/modules/*"
+      ],
+      "@pages/*": [
+        "./src/app/pages/*"
+      ],
+      "@service": [
+        "./src/app/services/service.ts"
+      ],
+      "@services/*": [
+        "./src/app/services/*"
+      ],
+      "@shared.service": [
+        "./src/app/services/shared.service.ts"
+      ],
+      "@shared/*": [
+        "./src/app/shared/*"
+      ]
+    },
+    /* ===== Performance & Output ===== */
+    "removeComments": false,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "strict": true,
+    "strictNullChecks": false, // Bật true dần dần (sử dụng ? cho optional, ! cho non-null)
+    "strictPropertyInitialization": false, // Bật true cho class properties phải init rõ ràng
+    "target": "ES2022",
+    /* ===== Global Typings ===== */
+    "types": [
+      "node"
+    ], // bỏ jquery/bootstrap nếu không cần; nếu dùng globals, thêm @types/* qua npm
+    "useDefineForClassFields": false
+  }
+}

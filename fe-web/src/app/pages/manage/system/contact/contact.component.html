@@ -1,0 +1,107 @@
+<div class="card">
+  <div class="card-body">
+    <div nz-row
+         [nzGutter]="8">
+      <div nz-col
+           [nzSpan]="12">
+        <div class="control-container">
+          <button nz-button
+                  nzType="primary"
+                  nzSize="small"
+                  nzDanger
+                  nz-tooltip="Xóa nhiều"
+                  (click)="DeleteMultiple(search, false)">
+            <app-fontawesome name="trash"></app-fontawesome>
+          </button>
+        </div>
+      </div>
+      <div nz-col
+           [nzSpan]="6">
+        <select-custom labelNG="Topic "
+                       bindLabel="Name"
+                       bindValue="Id"
+                       placeholder="Loại chủ đề"
+                       [IsService]="false"
+                       [ListItem]="TypeContacts"
+                       [(ngModel)]="search.TopicObj"
+                       [initValue]="search.TopicObj"
+                       (changeModel)="search.Topic=$event?.Id; Search(search, false)">
+        </select-custom>
+      </div>
+      <div nz-col
+           [nzSpan]="6">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input nz-input
+                 type="text"
+                 [(ngModel)]="search.Filter"
+                 (keydown.enter)="Search(search, false)"
+                 placeholder="Tìm kiếm" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <span nz-icon
+                nzType="search"></span>
+        </ng-template>
+      </div>
+    </div>
+    <nz-table #rowData
+              nzShowSizeChanger
+              nzBordered
+              [nzData]="Entities"
+              [nzTotal]="total"
+              [nzPageSize]="pageSize"
+              [nzPageIndex]="pageIndex"
+              [nzShowTotal]="rangeTemplate"
+              [nzTableLayout]="'fixed'"
+              [nzFrontPagination]="false"
+              (nzQueryParams)="onQueryParamsChange($event,search)"
+              [nzScroll]="scrollTable">
+      <thead>
+        <tr>
+          <th nzWidth="40px">
+            <checkbox-custom [(ngModel)]="checkAllEntities"
+                             (changeModel)="CheckAllEntities($event);">
+            </checkbox-custom>
+          </th>
+          <th nzWidth="60px">TT</th>
+          <th nzWidth="200px">Họ và tên</th>
+          <th nzWidth="180px">Email</th>
+          <th nzWidth="180px">Số điện thoại</th>
+          <th nzWidth="180px">Chủ đề</th>
+          <th nzWidth="300px">Nội dung</th>
+          <th nzWidth="95px">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData.data; let i = index">
+          <td nzAlign="center">
+            <checkbox-custom [(ngModel)]="data.IsChecked"
+                             (changeModel)="data.IsChecked=$event;CheckItemEntity()">
+            </checkbox-custom>
+          </td>
+          <td nzAlign="center">{{ pageSize * (pageIndex-1) + i + 1 }}</td>
+          <td>{{ data.FullName  }}</td>
+          <td>{{ data.Email  }}</td>
+          <td>{{ data.PhoneNumber }}</td>
+          <td>{{ GetTypeContact(data.Topic).Name }}</td>
+          <td>{{ data.Content }}</td>
+          <td nzAlign="center">
+            <button nz-button
+                    nzDanger
+                    nzType="primary"
+                    nzSize="small"
+                    nz-tooltip="Xóa"
+                    (click)="Delete(data.Id)">
+              <app-fontawesome name="trash"></app-fontawesome>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #rangeTemplate
+                 let-range="range"
+                 let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+    </ng-template>
+  </div>
+</div>
+

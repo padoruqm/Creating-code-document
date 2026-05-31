@@ -1,0 +1,81 @@
+<header class="portal-header">
+  <div class="header-inner container-fluid">
+    <a routerLink="/portal" class="portal-logo">
+      <img src="assets/media/logos/logo_custom_trimmed.png" alt="Logo" height="36" />
+      <div class="logo-copy">
+        <span class="logo-text">AI Doc<span class="logo-accent">Gen</span></span>
+        <span class="logo-subtitle">Smart technical documentation</span>
+      </div>
+    </a>
+
+    <nav class="portal-nav d-none d-xl-flex">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.link === '/portal' }"
+        class="nav-link"
+      >
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <div class="header-actions d-none d-xl-flex">
+      <ng-container *ngIf="currentUser; else guestActions">
+        <button class="header-btn header-btn-secondary greeting-btn" type="button" (click)="goToApp()">
+          <span class="user-avatar" aria-hidden="true">
+            <img *ngIf="currentUser?.AvatarUrl; else desktopAvatarFallback" [src]="currentUser?.AvatarUrl" alt="avatar" />
+            <ng-template #desktopAvatarFallback>
+              <span class="user-avatar__initial">{{ avatarInitial }}</span>
+            </ng-template>
+          </span>
+          <span class="greeting-text">Xin chào, {{ displayName }}</span>
+        </button>
+      </ng-container>
+      <ng-template #guestActions>
+        <button class="header-btn header-btn-secondary" type="button" (click)="goToLogin()">
+          Đăng nhập
+        </button>
+        <button class="header-btn header-btn-primary" type="button" (click)="goToRegister()">
+          Đăng ký
+        </button>
+      </ng-template>
+    </div>
+
+    <button class="mobile-toggle d-xl-none" type="button" (click)="menuOpen = !menuOpen" aria-label="Toggle menu">
+      <app-fontawesome [name]="menuOpen ? 'xmark' : 'bars'" style="font-size: 1.3rem"></app-fontawesome>
+    </button>
+  </div>
+
+  <div class="mobile-nav" [class.open]="menuOpen">
+    <a
+      *ngFor="let item of navItems"
+      [routerLink]="item.link"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: item.link === '/portal' }"
+      (click)="menuOpen = false"
+      class="mobile-nav-link"
+    >
+      {{ item.label }}
+    </a>
+    <ng-container *ngIf="currentUser; else mobileGuestActions">
+      <button class="header-btn header-btn-secondary mobile-cta greeting-btn" type="button" (click)="goToApp(); menuOpen = false">
+        <span class="user-avatar" aria-hidden="true">
+          <img *ngIf="currentUser?.AvatarUrl; else mobileAvatarFallback" [src]="currentUser?.AvatarUrl" alt="avatar" />
+          <ng-template #mobileAvatarFallback>
+            <span class="user-avatar__initial">{{ avatarInitial }}</span>
+          </ng-template>
+        </span>
+        <span class="greeting-text">Xin chào, {{ displayName }}</span>
+      </button>
+    </ng-container>
+    <ng-template #mobileGuestActions>
+      <button class="header-btn header-btn-secondary mobile-cta" type="button" (click)="goToLogin(); menuOpen = false">
+        Đăng nhập
+      </button>
+      <button class="header-btn header-btn-primary mobile-cta" type="button" (click)="goToRegister(); menuOpen = false">
+        Đăng ký
+      </button>
+    </ng-template>
+  </div>
+</header>

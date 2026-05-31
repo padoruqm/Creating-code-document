@@ -1,0 +1,18 @@
+::ng-deep .error>.ant-select-selector {
+  border-color: #dc3545 !important;
+}
+
+.error:hover+.invalid {
+  display: block !important;
+}
+
+::ng-deep .ng-select .ng-select-container {
+  border-radius: 2px !important;
+  line-height: 1.5715 !important;
+  min-height: 32px !important;
+  height: 32px !important;
+}
+
+::ng-deep .error .ng-select-container {
+  border: 1px solid #dc3545 !important;
+}

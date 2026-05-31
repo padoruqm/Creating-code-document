@@ -1,0 +1,252 @@
+<section class="contact-hero">
+  <div class="hero-orb"></div>
+  <div class="hero-grid"></div>
+  <div class="container contact-hero-content">
+    <div portalReveal class="contact-hero-copy" style="--reveal-delay: 0s">
+      <span class="section-badge hero-badge">Liên hệ</span>
+      <h1 class="contact-hero-title">Kết nối nhanh với đội ngũ hỗ trợ của chúng tôi</h1>
+      <p class="contact-hero-sub">
+        Gửi yêu cầu tư vấn, hỗ trợ kỹ thuật hoặc hợp tác. Chúng tôi sẽ phản hồi sớm trong giờ làm việc.
+      </p>
+    </div>
+
+    <div portalReveal class="contact-hero-stats" style="--reveal-delay: 0.08s">
+      <div class="contact-hero-stat">
+        <span class="contact-hero-stat-icon contact-hero-stat-icon-response">
+          <app-fontawesome name="clock-rotate-left"></app-fontawesome>
+        </span>
+        <div>
+          <span class="contact-hero-stat-label">Phản hồi</span>
+          <strong>&lt; 24 giờ</strong>
+        </div>
+      </div>
+      <div class="contact-hero-stat">
+        <span class="contact-hero-stat-icon contact-hero-stat-icon-schedule">
+          <app-fontawesome name="business-time"></app-fontawesome>
+        </span>
+        <div>
+          <span class="contact-hero-stat-label">Khung giờ</span>
+          <strong>08:00 - 17:30</strong>
+        </div>
+      </div>
+      <div class="contact-hero-stat">
+        <span class="contact-hero-stat-icon contact-hero-stat-icon-email">
+          <app-fontawesome name="envelope-open-text"></app-fontawesome>
+        </span>
+        <div>
+          <span class="contact-hero-stat-label">Email</span>
+          <strong>{{ config.Email || 'support@aidocgen.vn' }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" fill="none">
+      <path d="M0 30C360 60 720 0 1440 30V60H0V30Z" fill="#f8fafc" />
+    </svg>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-layout">
+      <aside class="contact-sidebar">
+        <div portalReveal class="contact-panel contact-company" style="--reveal-delay: 0s">
+          <div class="contact-company-head">
+            <img src="assets/media/logos/logo_custom_trimmed.png" alt="Logo" height="44" />
+            <div>
+              <span class="contact-company-label">AI Documentation Platform</span>
+              <h3>{{ config.Name || 'Công ty CP DQSoft' }}</h3>
+            </div>
+          </div>
+          <p class="contact-company-desc">
+            Đồng hành cùng đội ngũ kỹ thuật trong việc xây dựng tài liệu, chuẩn hóa quy trình và hỗ trợ triển khai.
+          </p>
+        </div>
+
+        <div portalReveal class="contact-panel contact-info-list" style="--reveal-delay: 0.08s">
+          <div class="info-card">
+            <div class="info-icon info-icon-address">
+              <app-fontawesome name="location-dot" style="font-size:1.05rem;color:#f97316"></app-fontawesome>
+            </div>
+            <div>
+              <h6 class="info-label">Địa chỉ</h6>
+              <p class="info-value">{{ config.Address || '334 Thanh Xuân, TP.Hà Nội' }}</p>
+            </div>
+          </div>
+
+          <div class="info-card" *ngIf="config.Phone">
+            <div class="info-icon info-icon-phone">
+              <app-fontawesome name="phone" style="font-size:1rem;color:#2563eb"></app-fontawesome>
+            </div>
+            <div>
+              <h6 class="info-label">Điện thoại</h6>
+              <p class="info-value">{{ config.Phone }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon info-icon-email">
+              <app-fontawesome name="envelope" style="font-size:1rem;color:#16a34a"></app-fontawesome>
+            </div>
+            <div>
+              <h6 class="info-label">Email</h6>
+              <p class="info-value">{{ config.Email || 'support@aidocgen.vn' }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon info-icon-time">
+              <app-fontawesome name="clock" style="font-size:1rem;color:#7c3aed"></app-fontawesome>
+            </div>
+            <div>
+              <h6 class="info-label">Giờ làm việc</h6>
+              <p class="info-value">Thứ 2 - Thứ 6: 8:00 - 17:30</p>
+            </div>
+          </div>
+        </div>
+
+        <div portalReveal class="contact-panel social-section" style="--reveal-delay: 0.14s">
+          <h6 class="info-label">Theo dõi chúng tôi</h6>
+          <div class="social-row">
+            <a [href]="config.Facebook || '#'" target="_blank" class="social-btn social-btn-facebook" title="Facebook">
+              <app-fontawesome name="square-facebook" type="brands" color="#1877F2"></app-fontawesome>
+            </a>
+            <a [href]="config.Tiktok || '#'" target="_blank" class="social-btn social-btn-tiktok" title="TikTok">
+              <app-fontawesome name="tiktok" type="brands" color="#111111"></app-fontawesome>
+            </a>
+            <a [href]="config.YouTube || '#'" target="_blank" class="social-btn social-btn-youtube" title="YouTube">
+              <app-fontawesome name="youtube" type="brands" color="#FF0000"></app-fontawesome>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="contact-main">
+        <div portalReveal class="contact-panel form-card" style="--reveal-delay: 0.06s">
+          <div class="success-state" *ngIf="submitted">
+            <div class="success-icon">
+              <app-fontawesome name="circle-check" style="font-size:3rem;color:#22c55e"></app-fontawesome>
+            </div>
+            <h3>Gửi thành công</h3>
+            <p>Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.</p>
+            <button class="btn-submit" (click)="reset()">Gửi tin nhắn khác</button>
+          </div>
+
+          <ng-container *ngIf="!submitted">
+            <div class="section-head">
+              <span class="section-kicker">Biểu mẫu liên hệ</span>
+              <h3 class="form-title">Gửi tin nhắn cho chúng tôi</h3>
+              <p class="form-subtitle">Điền thông tin bên dưới và đội ngũ hỗ trợ sẽ liên hệ lại sớm nhất có thể.</p>
+            </div>
+
+            <div class="error-alert" *ngIf="errorMsg">
+              <app-fontawesome name="circle-exclamation" style="margin-right:6px"></app-fontawesome>
+              {{ errorMsg }}
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Họ và tên <span class="req">*</span></label>
+                <div class="input-wrap input-wrap-user">
+                  <span class="input-icon-shell">
+                    <app-fontawesome name="user" class="input-icon"></app-fontawesome>
+                  </span>
+                  <input type="text" class="form-input" placeholder="Nguyễn Văn A" [(ngModel)]="entity.FullName" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email <span class="req">*</span></label>
+                <div class="input-wrap input-wrap-email">
+                  <span class="input-icon-shell">
+                    <app-fontawesome name="envelope" class="input-icon"></app-fontawesome>
+                  </span>
+                  <input type="email" class="form-input" placeholder="email@example.com" [(ngModel)]="entity.Email" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Số điện thoại</label>
+                <div class="input-wrap input-wrap-phone">
+                  <span class="input-icon-shell">
+                    <app-fontawesome name="phone" class="input-icon"></app-fontawesome>
+                  </span>
+                  <input type="tel" class="form-input" placeholder="0912 345 678" [(ngModel)]="entity.PhoneNumber" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Chủ đề</label>
+                <div class="input-wrap input-wrap-topic select-wrap">
+                  <span class="input-icon-shell">
+                    <app-fontawesome name="tag" class="input-icon"></app-fontawesome>
+                  </span>
+                  <nz-select
+                    class="form-input form-select-input contact-topic-select"
+                    [(ngModel)]="entity.Topic"
+                    [nzAllowClear]="true"
+                    nzPlaceHolder="-- Chọn chủ đề --"
+                  >
+                    <nz-option [nzValue]="1" nzLabel="Hỗ trợ kỹ thuật"></nz-option>
+                    <nz-option [nzValue]="2" nzLabel="Tư vấn sản phẩm"></nz-option>
+                    <nz-option [nzValue]="3" nzLabel="Hợp tác kinh doanh"></nz-option>
+                    <nz-option [nzValue]="4" nzLabel="Phản hồi / góp ý"></nz-option>
+                    <nz-option [nzValue]="5" nzLabel="Khác"></nz-option>
+                  </nz-select>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Nội dung <span class="req">*</span></label>
+                <div class="textarea-wrap input-wrap-message">
+                  <span class="input-icon-shell textarea-icon-shell">
+                    <app-fontawesome name="message" class="input-icon"></app-fontawesome>
+                  </span>
+                  <textarea
+                    class="form-textarea"
+                    rows="6"
+                    placeholder="Nhập nội dung tin nhắn của bạn..."
+                    [(ngModel)]="entity.Content"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="col-12">
+                <button
+                  class="btn-submit"
+                  (click)="submit()"
+                  [disabled]="sending || !entity.FullName || !entity.Email || !entity.Content"
+                >
+                  <ng-container *ngIf="!sending">
+                    <app-fontawesome name="paper-plane" style="margin-right:6px"></app-fontawesome>
+                    Gửi tin nhắn
+                  </ng-container>
+                  <ng-container *ngIf="sending">
+                    <app-fontawesome
+                      name="spinner"
+                      style="margin-right:6px;animation:spin 1s linear infinite"
+                    ></app-fontawesome>
+                    Đang gửi...
+                  </ng-container>
+                </button>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+
+        <div portalReveal class="contact-panel map-card" style="--reveal-delay: 0.14s">
+          <div class="section-head section-head-map">
+            <span class="section-kicker">Vị trí</span>
+            <h3 class="map-title">Tìm chúng tôi trên bản đồ</h3>
+            <p class="map-subtitle">{{ mapAddress }}</p>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              [src]="mapSrc"
+              title="Bản đồ công ty"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

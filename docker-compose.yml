@@ -1,0 +1,66 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: cdg_api
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__DefaultConnection: ${CONNECTION_STRING}
+      Encryp__Key: ${ENCRYP_KEY}
+      Encryp__IVKey: ${ENCRYP_IVKEY}
+      Encryp__TokenKey: ${ENCRYP_TOKENKEY}
+      Encryp__Issuer: ${ENCRYP_ISSUER}
+      Encryp__Audience: ${ENCRYP_AUDIENCE}
+      AiModule__BaseUrl: http://ai_module:8000
+      AiModule__TimeoutSeconds: ${AI_MODULE_TIMEOUT_SECONDS:-600}
+      Gemini__ApiKey: ${GEMINI_API_KEY}
+      Anthropic__ApiKey: ${ANTHROPIC_API_KEY}
+      Supabase__Url: ${SUPABASE_URL}
+      Supabase__Key: ${SUPABASE_KEY}
+      Supabase__ServiceKey: ${SUPABASE_SERVICE_KEY}
+      Supabase__Bucket: ${SUPABASE_BUCKET}
+      Cloudinary__CloudName: ${CLOUDINARY_CLOUD_NAME}
+      Cloudinary__ApiKey: ${CLOUDINARY_API_KEY}
+      Cloudinary__ApiSecret: ${CLOUDINARY_API_SECRET}
+      GitHub__ClientId: ${GITHUB_CLIENT_ID}
+      GitHub__ClientSecret: ${GITHUB_CLIENT_SECRET}
+      GitHub__FrontendUrl: ${GITHUB_FRONTEND_URL}
+      EmailSettings__SmtpServer: ${SMTP_SERVER:-smtp.gmail.com}
+      EmailSettings__SmtpPort: ${SMTP_PORT:-587}
+      EmailSettings__SmtpUsername: ${SMTP_USERNAME}
+      EmailSettings__SmtpPassword: ${SMTP_PASSWORD}
+      EmailSettings__SenderName: ${SMTP_SENDER_NAME}
+      EmailSettings__SenderEmail: ${SMTP_SENDER_EMAIL}
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+    ports:
+      - "8080:8080"
+
+  ai_module:
+    build:
+      context: ./ai_module
+      dockerfile: Dockerfile
+    container_name: cdg_ai
+    restart: unless-stopped
+    environment:
+      AI_DB_URL: ${AI_DB_URL}
+      SERVE_HOST: 0.0.0.0
+      SERVE_PORT: ${SERVE_PORT:-8000}
+      BASE_MODEL_ID: ${BASE_MODEL_ID:-codellama/CodeLlama-7b-Instruct-hf}
+      FINETUNED_MODEL_DIR: ${FINETUNED_MODEL_DIR:-/app/checkpoints/codellama-ast-vi-merged}
+      HF_TOKEN: ${HF_TOKEN}
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-http://localhost:5000}
+      MAX_NEW_TOKENS: ${MAX_NEW_TOKENS:-256}
+      TEMPERATURE: ${TEMPERATURE:-0.2}
+      INFERENCE_LOAD_IN_4BIT: ${INFERENCE_LOAD_IN_4BIT:-true}
+      INFERENCE_TORCH_DTYPE: ${INFERENCE_TORCH_DTYPE:-float16}
+      INFERENCE_DEVICE_MAP: ${INFERENCE_DEVICE_MAP:-auto}
+    volumes:
+      - ai_checkpoints:/app/checkpoints
+      - ai_data:/app/data
+    ports:
+      - "8000:8000"
+
+volumes:
+  ai_checkpoints:
+  ai_data:

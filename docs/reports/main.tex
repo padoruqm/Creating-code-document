@@ -1,0 +1,1476 @@
+\documentclass[12pt, a4paper]{report}
+
+% ===== PACKAGES =====
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{tocbibind}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% ===== PAGE LAYOUT =====
+\geometry{
+  top=2.5cm,
+  bottom=2.5cm,
+  left=3cm,
+  right=2cm
+}
+\onehalfspacing
+
+% ===== COLORS =====
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+\definecolor{primaryblue}{RGB}{0,84,166}
+
+% ===== CODE STYLE =====
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{primaryblue}\bfseries,
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\small,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{gray!40}
+}
+\lstset{style=mystyle}
+\lstdefinelanguage{json}{
+  morestring=[b]",
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  showstringspaces=false,
+}
+
+% ===== HYPERREF =====
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primaryblue,
+  urlcolor=primaryblue,
+  citecolor=primaryblue,
+  pdftitle={Báo cáo: Hệ thống Tự động Sinh Tài liệu Mã nguồn},
+  pdfauthor={Nhóm 13 - MAT3534}
+}
+
+% ===== HEADER & FOOTER =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Hệ thống Tự động Sinh Tài liệu Mã nguồn}}
+\fancyhead[R]{\small\textit{Nhóm 13 -- MAT3534}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ===== CHAPTER STYLE =====
+\titleformat{\chapter}[block]
+  {\normalfont\LARGE\bfseries\color{primaryblue}}
+  {\chaptername\ \thechapter:}{1em}{}
+\titlespacing*{\chapter}{0pt}{20pt}{15pt}
+
+% ===== CUSTOM COMMANDS =====
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+% ===== DOCUMENT BEGIN =====
+\begin{document}
+
+% ===== COVER PAGE =====
+\begin{titlepage}
+  \centering
+  \textbf{\large TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN -- ĐHQGHN}\\[0.3cm]
+  \textbf{\large Khoa Toán -- Cơ -- Tin học}\\[0.5cm]
+  \rule{\linewidth}{0.5pt}\\[1cm]
+
+  {\large\textit{Môn học: Khai phá dữ liệu -- MAT3534}}\\[2cm]
+
+  {\Huge\bfseries\color{primaryblue} HỆ THỐNG TỰ ĐỘNG SINH\\[0.3cm] TÀI LIỆU MÃ NGUỒN}\\[0.5cm]
+  {\Large\textbf{CREATE CODE DOCUMENT SYSTEM}}\\[2cm]
+
+  \textbf{Giảng viên hướng dẫn:} PGS.TS Lê Hoàng Sơn\\[1cm]
+
+  \begin{tabular}{|c|l|l|}
+    \hline
+    \textbf{Mã sinh viên} & \textbf{Họ và Tên} & \textbf{Vai trò} \\
+    \hline
+    23001917 & Hoàng Minh Quang & Leader, BA \& QA/QC \\
+    23001943 & Đinh Quang Tiến  & Data Engineer \\
+    23001918 & Nguyễn Đức Quang & Web Developer \\
+    23001916 & Hà Minh Quang    & Mobile Developer \\
+    23001923 & Nguyễn Văn Tài   & AI Engineer \\
+    23001920 & Phạm Nhật Quang  & AI Engineer \\
+    \hline
+  \end{tabular}\\[2cm]
+
+  \textit{Hà Nội, tháng 5 năm 2026}
+\end{titlepage}
+
+% ===== TABLE OF CONTENTS =====
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% =============================================================
+%  CHƯƠNG 1: GIỚI THIỆU
+% =============================================================
+\chapter{Giới thiệu}
+
+\section{Đặt vấn đề}
+
+Trong quá trình phát triển phần mềm, tài liệu kỹ thuật đóng vai trò quan trọng không kém mã nguồn: giúp
+đội ngũ mới tiếp cận nhanh hơn, giảm thiểu rủi ro khi bàn giao dự án, và đảm bảo tính nhất quán trong
+toàn bộ vòng đời sản phẩm. Tuy nhiên, việc viết tài liệu thủ công tốn nhiều thời gian, thường xuyên bị bỏ
+qua và nhanh chóng trở nên lỗi thời so với mã nguồn thực tế.
+
+Sự phát triển mạnh mẽ của các mô hình ngôn ngữ lớn (Large Language Models -- LLM), đặc biệt là các
+mô hình chuyên biệt cho lập trình như CodeLlama, mở ra cơ hội tự động hóa quy trình này một cách đáng
+tin cậy và có thể mở rộng.
+
+\section{Mục tiêu đề tài}
+
+Đề tài hướng đến các mục tiêu cụ thể sau:
+
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+  \item \textbf{Xây dựng tập dữ liệu huấn luyện}: Thu thập và xử lý dữ liệu mã nguồn từ GitHub, tạo
+    cặp (code -- documentation) chất lượng cao phục vụ fine-tuning.
+  \item \textbf{Fine-tune mô hình CodeLlama}: Tinh chỉnh mô hình để sinh tài liệu Markdown từ mã
+    nguồn Python với độ chính xác và nhất quán cao.
+  \item \textbf{Xây dựng hệ thống hoàn chỉnh}: Phát triển ứng dụng web (Angular) và mobile
+    (React Native/Expo) tích hợp mô hình AI, cho phép người dùng tạo phiên chat, upload file code
+    Python và nhận về tài liệu tự động.
+  \item \textbf{Đánh giá toàn diện}: Đánh giá chất lượng tài liệu sinh ra và trải nghiệm người dùng
+    trên nền tảng đã xây dựng.
+\end{enumerate}
+
+\section{Phạm vi đề tài}
+
+\begin{itemize}
+  \item \textbf{Ngôn ngữ hỗ trợ}: Python (ưu tiên), có thể mở rộng thêm JavaScript/Java.
+  \item \textbf{Định dạng đầu ra}: Markdown (.md), Word (.docx), PDF (.pdf); lõi AI sinh nội dung
+    documentation từ mã nguồn Python.
+  \item \textbf{Nền tảng}: Ứng dụng web và mobile, triển khai theo mô hình client -- server.
+  \item \textbf{Người dùng mục tiêu}: Lập trình viên, kỹ sư phần mềm, nhóm phát triển nội bộ.
+\end{itemize}
+
+\section{Cấu trúc báo cáo}
+
+Báo cáo được tổ chức thành 7 chương: Chương 2 trình bày cơ sở lý thuyết; Chương 3 mô tả quá trình
+thu thập và phân tích dữ liệu; Chương 4 trình bày việc xây dựng và fine-tune mô hình AI; Chương 5 mô
+tả kiến trúc và triển khai hệ thống Web/App; Chương 6 đánh giá kết quả; Chương 7 kết luận và định hướng
+phát triển.
+
+% =============================================================
+%  CHƯƠNG 2: CƠ SỞ LÝ THUYẾT
+% =============================================================
+\chapter{Cơ sở lý thuyết}
+
+\section{Mô hình ngôn ngữ lớn (Large Language Models)}
+
+\subsection{Kiến trúc Transformer}
+
+Nền tảng của các LLM hiện đại là kiến trúc Transformer \cite{vaswani2017attention}, dựa trên cơ chế
+\textit{self-attention} cho phép mô hình nắm bắt mối quan hệ ngữ cảnh dài trong chuỗi đầu vào.
+
+Cho chuỗi đầu vào $\mathbf{X} \in \mathbb{R}^{n \times d}$ với $n$ token và chiều embedding $d$,
+cơ chế scaled dot-product attention được tính như sau:
+
+\begin{equation}
+  \text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\right)\mathbf{V}
+  \label{eq:attention}
+\end{equation}
+
+trong đó $\mathbf{Q} = \mathbf{X}\mathbf{W}^Q$, $\mathbf{K} = \mathbf{X}\mathbf{W}^K$,
+$\mathbf{V} = \mathbf{X}\mathbf{W}^V$ là các ma trận query, key, value; $d_k$ là chiều của key dùng
+để chuẩn hóa tỉ lệ.
+
+Multi-head attention kết hợp $h$ đầu attention song song:
+
+\begin{equation}
+  \text{MultiHead}(\mathbf{Q},\mathbf{K},\mathbf{V}) = \text{Concat}(\text{head}_1, \ldots, \text{head}_h)\,\mathbf{W}^O
+  \label{eq:multihead}
+\end{equation}
+
+\begin{equation}
+  \text{head}_i = \text{Attention}(\mathbf{Q}\mathbf{W}_i^Q,\; \mathbf{K}\mathbf{W}_i^K,\; \mathbf{V}\mathbf{W}_i^V)
+\end{equation}
+
+\subsection{Mô hình ngôn ngữ tự hồi quy}
+
+Các LLM dạng decoder (GPT, LLaMA, CodeLlama) học xác suất có điều kiện:
+
+\begin{equation}
+  P(\mathbf{x}) = \prod_{t=1}^{T} P(x_t \mid x_1, x_2, \ldots, x_{t-1};\, \theta)
+  \label{eq:lm}
+\end{equation}
+
+Hàm mục tiêu huấn luyện là negative log-likelihood:
+
+\begin{equation}
+  \mathcal{L}(\theta) = -\sum_{t=1}^{T} \log P(x_t \mid x_{<t};\, \theta)
+  \label{eq:nll}
+\end{equation}
+
+Quá trình sinh văn bản sử dụng chiến lược \textit{temperature sampling}:
+
+\begin{equation}
+  P(x_t = v) = \frac{\exp(z_v / \tau)}{\sum_{v'} \exp(z_{v'} / \tau)}
+  \label{eq:temperature}
+\end{equation}
+
+trong đó $\tau > 0$ là nhiệt độ điều chỉnh độ đa dạng của output; $\tau \to 0$ cho đầu ra tất định (greedy).
+
+\section{CodeLlama}
+
+CodeLlama \cite{roziere2023code} là mô hình ngôn ngữ chuyên biệt cho mã nguồn, được phát triển bởi
+Meta AI dựa trên nền tảng LLaMA 2. Mô hình được tiếp tục huấn luyện trên \~{}500B token mã nguồn
+từ nhiều ngôn ngữ lập trình.
+
+\begin{table}[H]
+  \centering
+  \caption{Các biến thể CodeLlama}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Biến thể} & \textbf{Kích thước} & \textbf{Mục đích chính} \\
+    \midrule
+    CodeLlama-Base     & 7B / 13B / 34B & Sinh mã nguồn tổng quát \\
+    CodeLlama-Python   & 7B / 13B / 34B & Tối ưu cho Python \\
+    CodeLlama-Instruct & 7B / 13B / 34B & Tuân theo hướng dẫn (instruction) \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:codellama}
+\end{table}
+
+Trong implementation hiện tại, đề tài sử dụng \textbf{CodeLlama-7b-Instruct-hf} làm mô hình gốc để
+fine-tune. Việc chọn biến thể \textit{Instruct} giúp mô hình phù hợp hơn với định dạng prompt theo kiểu
+hướng dẫn (\texttt{[INST] ... [/INST]}) và thuận lợi cho cả huấn luyện SFT lẫn phục vụ inference qua API.
+
+\section{Fine-tuning hiệu quả tham số -- LoRA và QLoRA}
+
+\subsection{LoRA (Low-Rank Adaptation)}
+
+Thay vì cập nhật toàn bộ ma trận trọng số $\mathbf{W} \in \mathbb{R}^{m \times n}$, LoRA
+\cite{hu2021lora} phân tách phần cập nhật thành tích của hai ma trận hạng thấp:
+
+\begin{equation}
+  \mathbf{W}' = \mathbf{W}_0 + \Delta\mathbf{W} = \mathbf{W}_0 + \mathbf{B}\mathbf{A}
+  \label{eq:lora}
+\end{equation}
+
+trong đó $\mathbf{A} \in \mathbb{R}^{r \times n}$, $\mathbf{B} \in \mathbb{R}^{m \times r}$,
+$r \ll \min(m, n)$ là hạng (rank). Số tham số cần học giảm từ $mn$ xuống còn $r(m+n)$.
+
+Đầu ra của lớp được tính:
+
+\begin{equation}
+  \mathbf{h} = \mathbf{W}_0\mathbf{x} + \frac{\alpha}{r}\,\mathbf{B}\mathbf{A}\mathbf{x}
+  \label{eq:lora_output}
+\end{equation}
+
+trong đó $\alpha$ là hệ số tỉ lệ (scaling factor). Trong quá trình huấn luyện, $\mathbf{W}_0$ được giữ cố
+định, chỉ $\mathbf{A}$ và $\mathbf{B}$ được cập nhật.
+
+\subsection{QLoRA (Quantized LoRA)}
+
+QLoRA \cite{dettmers2023qlora} kết hợp quantization 4-bit với LoRA để giảm bộ nhớ GPU. Trọng số
+gốc được lưu ở định dạng NF4 (4-bit NormalFloat):
+
+\begin{equation}
+  \mathbf{W}_{\text{NF4}} = \text{Quantize}_{\text{NF4}}(\mathbf{W}_0), \quad
+  \mathbf{W}_0 \approx \text{Dequantize}(\mathbf{W}_{\text{NF4}})
+  \label{eq:qlora}
+\end{equation}
+
+Điều này cho phép fine-tune mô hình 7B trên GPU có VRAM $\geq$ 16GB.
+
+\section{Abstract Syntax Tree (AST)}
+
+AST là cấu trúc cây biểu diễn cú pháp của chương trình ở dạng trừu tượng -- bỏ qua các chi tiết cú
+pháp bề mặt (dấu ngoặc, dấu chấm phẩy) và giữ lại cấu trúc ngữ nghĩa.
+
+Ví dụ, hàm Python đơn giản:
+
+\begin{lstlisting}[language=Python, caption=Hàm Python mẫu]
+def add(a, b):
+    return a + b
+\end{lstlisting}
+
+được biểu diễn bằng AST (dạng JSON) như sau:
+
+\begin{lstlisting}[language=json, caption=Cấu trúc AST JSON của hàm add]
+{
+  "type": "FunctionDef",
+  "name": "add",
+  "args": {
+    "args": [
+      {"type": "arg", "arg": "a"},
+      {"type": "arg", "arg": "b"}
+    ]
+  },
+  "body": [
+    {
+      "type": "Return",
+      "value": {
+        "type": "BinOp",
+        "op": "Add",
+        "left": {"type": "Name", "id": "a"},
+        "right": {"type": "Name", "id": "b"}
+      }
+    }
+  ],
+  "returns": null,
+  "docstring": null
+}
+\end{lstlisting}
+
+AST cho phép trích xuất cấu trúc ngữ nghĩa của mã nguồn (tên hàm, tham số, kiểu trả về, v.v.) mà
+không phụ thuộc vào định dạng trình bày, là nền tảng cho quá trình xây dựng dataset.
+
+\section{Các độ đo đánh giá tài liệu}
+
+\subsection{BLEU Score}
+
+BLEU (Bilingual Evaluation Understudy) đo mức độ khớp n-gram giữa văn bản sinh ra và tham chiếu:
+
+\begin{equation}
+  \text{BLEU} = \text{BP} \cdot \exp\!\left(\sum_{n=1}^{N} w_n \log p_n\right)
+  \label{eq:bleu}
+\end{equation}
+
+trong đó $p_n$ là precision n-gram bị cắt (clipped), $w_n = 1/N$ là trọng số đều, và BP là brevity
+penalty:
+
+\begin{equation}
+  \text{BP} = \begin{cases} 1 & \text{nếu } c > r \\ e^{1 - r/c} & \text{nếu } c \leq r \end{cases}
+\end{equation}
+
+với $c$ và $r$ là độ dài candidate và reference.
+
+\subsection{ROUGE-L}
+
+ROUGE-L đo Longest Common Subsequence (LCS) giữa candidate và reference:
+
+\begin{equation}
+  R_{\text{LCS}} = \frac{|\text{LCS}(X, Y)|}{|Y|}, \quad
+  P_{\text{LCS}} = \frac{|\text{LCS}(X, Y)|}{|X|}
+  \label{eq:rouge}
+\end{equation}
+
+\begin{equation}
+  \text{ROUGE-L} = \frac{(1 + \beta^2)\, R_{\text{LCS}}\cdot P_{\text{LCS}}}{R_{\text{LCS}} + \beta^2 P_{\text{LCS}}}
+\end{equation}
+
+\subsection{BERTScore}
+
+BERTScore tính toán độ tương đồng ngữ nghĩa dựa trên embedding từ mô hình BERT:
+
+\begin{equation}
+  \text{BERTScore} = \frac{2 \cdot P_{\text{BERT}} \cdot R_{\text{BERT}}}{P_{\text{BERT}} + R_{\text{BERT}}}
+  \label{eq:bertscore}
+\end{equation}
+
+trong đó $P_{\text{BERT}}$ và $R_{\text{BERT}}$ là precision và recall tính bằng cosine similarity của
+các token embedding tương ứng.
+
+\section{Kiến trúc hệ thống RESTful API}
+
+Hệ thống sử dụng kiến trúc REST với giao thức HTTP và định dạng JSON. Xác thực được thực hiện qua
+JWT (JSON Web Token):
+
+\begin{equation}
+  \text{JWT} = \text{Base64}(\text{Header}) + \text{``."} + \text{Base64}(\text{Payload}) + \text{``."} + \text{Signature}
+\end{equation}
+
+\begin{equation}
+  \text{Signature} = \text{HMAC-SHA256}(\text{Header} + \text{``."} + \text{Payload},\; \text{secret})
+\end{equation}
+
+Trong implementation hiện tại, hệ thống kết hợp JWT cho người dùng đã đăng nhập, cơ chế \texttt{GuestKey}
+cho người dùng khách, và luồng OTP cho chức năng quên mật khẩu. Điều này giúp tách biệt quyền truy cập
+giữa các phiên sử dụng, đồng thời hỗ trợ cả trải nghiệm công khai lẫn trải nghiệm có xác thực.
+
+% =============================================================
+%  CHƯƠNG 3: PHÂN TÍCH DỮ LIỆU
+% =============================================================
+\chapter{Phân tích dữ liệu}
+
+\section{Nguồn dữ liệu}
+
+Dữ liệu huấn luyện được thu thập từ các kho mã nguồn công khai trên GitHub thông qua GitHub REST
+API và framework Scrapy (Python). Tiêu chí lọc kho lưu trữ:
+
+\begin{itemize}
+  \item Ngôn ngữ chính: Python
+  \item Số sao (stars) $\geq$ 100 để đảm bảo chất lượng code
+  \item Có file tài liệu (README, docstring) đầy đủ
+  \item Giấy phép mã nguồn mở (MIT, Apache 2.0, BSD)
+\end{itemize}
+
+\section{Quy trình thu thập dữ liệu}
+
+\subsection{Pipeline thu thập}
+
+\begin{figure}[H]
+  \centering
+  % \includegraphics[width=0.9\textwidth]{figures/data_pipeline.png}
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}[Hình minh họa pipeline thu thập dữ liệu]\vspace{2cm}}}
+  \caption{Pipeline thu thập và xử lý dữ liệu từ GitHub}
+  \label{fig:data_pipeline}
+\end{figure}
+
+Quy trình thu thập gồm các bước:
+
+\begin{enumerate}
+  \item \textbf{Crawl}: Scrapy gọi GitHub API, lấy danh sách file \texttt{.py} từ các repo đủ điều kiện.
+  \item \textbf{Parse AST}: Dùng module \texttt{ast} của Python để phân tích cú pháp, trích xuất
+    các đơn vị code (function, class, module).
+  \item \textbf{Trích xuất docstring}: Lấy docstring hiện có làm nhãn (label) cho phần completion.
+  \item \textbf{Lọc và làm sạch}: Loại bỏ các sample có docstring quá ngắn ($< 10$ từ), code quá
+    dài ($> 512$ token), hoặc không thể parse.
+  \item \textbf{Lưu trữ}: Dữ liệu được lưu vào PostgreSQL theo schema \texttt{AiDataset},
+    \texttt{AiDatasetItem}, \texttt{AiDatasetUnlabeled}.
+\end{enumerate}
+
+\subsection{Cấu trúc AST Schema}
+
+Mỗi đơn vị code được biểu diễn bởi một AST schema JSON có cấu trúc chuẩn hóa:
+
+\begin{lstlisting}[language=json, caption=AST Schema chuẩn hóa]
+{
+  "type": "FunctionDef | ClassDef | Module",
+  "name": "ten_ham_hoac_lop",
+  "args": [...],
+  "returns": "kieu_tra_ve_hoac_null",
+  "decorators": [...],
+  "body_summary": "mo_ta_ngan_gon_logic",
+  "calls": ["list", "cac", "ham", "duoc_goi"],
+  "raises": ["list", "cac", "exception"],
+  "source_lines": 42,
+  "token_count": 187,
+  "docstring": "docstring_hien_co_neu_co"
+}
+\end{lstlisting}
+
+\section{Thống kê dữ liệu}
+
+\todo{Cập nhật số liệu thực tế sau khi hoàn thành crawl}
+
+\begin{table}[H]
+  \centering
+  \caption{Thống kê tập dữ liệu (sơ bộ)}
+  \begin{tabular}{lc}
+    \toprule
+    \textbf{Chỉ số} & \textbf{Giá trị} \\
+    \midrule
+    Tổng số repo đã crawl      & \todo{X} \\
+    Tổng số file \texttt{.py}  & \todo{X} \\
+    Số sample có nhãn (labeled) & \todo{X} \\
+    Số sample chưa nhãn (unlabeled) & \todo{X} \\
+    Trung bình token/sample (input) & \todo{X} \\
+    Trung bình token/sample (output) & \todo{X} \\
+    Tỉ lệ function / class / module  & \todo{X\% / Y\% / Z\%} \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:dataset_stats}
+\end{table}
+
+\section{Định dạng dữ liệu huấn luyện}
+
+Trong kiến trúc AI hiện tại, dữ liệu huấn luyện không được đọc trực tiếp từ file JSONL khi training,
+mà được nạp từ bảng \texttt{AiDatasetItem} trong PostgreSQL/Supabase thông qua module
+\texttt{feature\_loader.py}. Sau đó, các cặp \texttt{Prompt} -- \texttt{Completion} được chuyển thành
+\texttt{HuggingFace Dataset} với một trường \texttt{text} duy nhất để phục vụ \texttt{SFTTrainer}.
+
+\begin{lstlisting}[caption=Prompt text thực tế dùng cho fine-tuning]
+[INST] Generate a docstring for the following Python code:
+
+```python
+{code}
+```
+[/INST]
+{docstring}
+\end{lstlisting}
+
+Quy trình chuẩn bị dữ liệu gồm các bước:
+
+\begin{enumerate}
+  \item Đọc dữ liệu có nhãn từ bảng \texttt{AiDatasetItem}.
+  \item Loại bỏ các mẫu có \texttt{Prompt} hoặc \texttt{Completion} rỗng.
+  \item Định dạng lại từng mẫu theo template \texttt{[INST]} tương thích với CodeLlama Instruct.
+  \item Chia tập dữ liệu thành train/eval theo tỉ lệ mặc định 90/10 bằng \texttt{train\_test\_split}.
+\end{enumerate}
+
+\section{Phân tích khám phá dữ liệu (EDA)}
+
+\todo{Bổ sung biểu đồ phân phối token, top ngôn ngữ, word cloud docstring sau khi thu thập đủ dữ liệu}
+
+Một số phân tích sơ bộ được thực hiện:
+
+\begin{itemize}
+  \item Phân phối độ dài code (token count) theo loại element (function, class)
+  \item Tỉ lệ code đã có docstring so với chưa có
+  \item Phân tích tần suất từ khóa trong docstring để định hướng prompt engineering
+  \item Kiểm tra trùng lặp (deduplication) bằng MinHash LSH để tránh data leakage
+\end{itemize}
+
+% =============================================================
+%  CHƯƠNG 4: XÂY DỰNG MÔ HÌNH AI
+% =============================================================
+\chapter{Xây dựng mô hình AI}
+
+\section{Tổng quan phương pháp}
+
+Mô hình AI của hệ thống được xây dựng theo phương pháp fine-tuning có giám sát (Supervised Fine-Tuning
+-- SFT) trên dữ liệu lấy từ \texttt{AiDatasetItem}. Pipeline huấn luyện hiện tại sử dụng
+\texttt{TRL SFTTrainer}, kết hợp \texttt{LoRA/QLoRA} để giảm chi phí bộ nhớ, đồng thời log toàn bộ
+tham số và checkpoint bằng MLflow. Mô hình nền là \texttt{codellama/CodeLlama-7b-Instruct-hf},
+phù hợp với kiểu prompt theo instruction hiện đang được sử dụng ở cả training lẫn inference.
+
+\section{Cấu hình mô hình}
+
+\begin{table}[H]
+  \centering
+  \caption{Cấu hình QLoRA fine-tuning}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Tham số} & \textbf{Giá trị} \\
+    \midrule
+    Mô hình gốc          & \texttt{codellama/CodeLlama-7b-Instruct-hf} \\
+    Quantization         & 4-bit NF4 (bitsandbytes, khi có CUDA) \\
+    LoRA rank $r$        & 16 \\
+    LoRA alpha $\alpha$  & 32 \\
+    LoRA dropout         & 0.05 \\
+    Target modules       & q\_proj, v\_proj, k\_proj, o\_proj \\
+    Learning rate        & $2 \times 10^{-4}$ \\
+    Per-device batch size & 4 \\
+    Gradient accumulation & 4 \\
+    Epochs               & 3 (mặc định từ cấu hình) \\
+    Max sequence length  & 1024 tokens \\
+    Warmup ratio         & 0.05 \\
+    LR scheduler         & cosine \\
+    Eval / Save strategy & mỗi 50 bước \\
+    Trainer              & TRL \texttt{SFTTrainer} \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:qlora_config}
+\end{table}
+
+\section{Prompt Template}
+
+Mô hình được fine-tune và phục vụ inference theo định dạng prompt thực tế của CodeLlama Instruct:
+
+\begin{lstlisting}[caption=Prompt template cho fine-tuning và inference]
+[INST] Generate a docstring for the following Python code:
+
+```python
+{source_code}
+```
+[/INST]
+{target_docstring}
+\end{lstlisting}
+
+Ở giai đoạn training, phần \texttt{\{target\_docstring\}} được gắn trực tiếp vào cuối prompt để mô hình
+học ánh xạ từ mã nguồn sang tài liệu. Ở giai đoạn inference, hệ thống chỉ cung cấp phần instruction và
+source code; phần output được mô hình tự sinh ra dưới dạng completion.
+
+\section{Quá trình huấn luyện}
+
+Quy trình huấn luyện hiện tại được tổ chức thành các bước:
+
+\begin{itemize}
+  \item Đọc dữ liệu từ PostgreSQL/Supabase bằng SQLAlchemy và Pandas.
+  \item Chuyển dữ liệu sang \texttt{HuggingFace Dataset}, sinh trường \texttt{text} theo template \texttt{[INST]}.
+  \item Load tokenizer và base model từ HuggingFace Hub.
+  \item Nếu có GPU CUDA, mô hình được load ở chế độ 4-bit NF4 để tiết kiệm VRAM.
+  \item Áp dụng \texttt{prepare\_model\_for\_kbit\_training()} và gắn LoRA adapter qua PEFT.
+  \item Huấn luyện bằng \texttt{SFTTrainer}; cứ mỗi 50 bước hệ thống thực hiện đánh giá và lưu checkpoint.
+  \item Checkpoint tốt nhất được lưu về thư mục \texttt{checkpoints/codellama-finetuned} để serving.
+  \item Toàn bộ params, metrics và artifact được log sang MLflow để theo dõi experiment.
+\end{itemize}
+
+\noindent Bên cạnh luồng huấn luyện chính, dự án còn có script \texttt{tune\_params.py} dùng Optuna để
+tìm kiếm một số siêu tham số quan trọng như \texttt{learning\_rate}, \texttt{lora\_r},
+\texttt{lora\_alpha} và \texttt{batch\_size}. Mỗi trial được log như một MLflow run độc lập để dễ so sánh.
+
+\section{Triển khai AI Service}
+
+Mô hình sau khi fine-tune được phục vụ thông qua FastAPI. Khác với bản mô tả rút gọn trước đó,
+AI service hiện có các endpoint:
+
+\begin{itemize}
+  \item \texttt{POST /generate}: sinh docstring cho một đoạn code Python.
+  \item \texttt{POST /generate/batch}: sinh cho nhiều đoạn code cùng lúc (tối đa 20 item).
+  \item \texttt{GET /health}: kiểm tra tình trạng service và trạng thái load model.
+  \item \texttt{GET /model/info}: trả về base model và đường dẫn checkpoint đang dùng.
+\end{itemize}
+
+Khi FastAPI khởi động, lớp \texttt{Predictor} sẽ load model đúng một lần theo mô hình singleton, sau đó
+tái sử dụng cho mọi request nhằm giảm chi phí khởi tạo. Kết quả trả về không chỉ có phần \texttt{docstring},
+mà còn bao gồm số token của prompt, completion và tổng token để backend dùng cho thống kê và quota.
+
+\begin{lstlisting}[language=Python, caption=FastAPI endpoint cho AI service]
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class GenerateRequest(BaseModel):
+    code: str
+    max_new_tokens: int | None = None
+    temperature: float | None = None
+
+@app.post("/generate")
+async def generate_doc(request: GenerateRequest):
+    result = predictor.generate(
+        code=request.code,
+        max_new_tokens=request.max_new_tokens,
+        temperature=request.temperature,
+    )
+    return {
+        "docstring": result["docstring"],
+        "prompt_tokens": result["prompt_tokens"],
+        "completion_tokens": result["completion_tokens"],
+        "total_tokens": result["total_tokens"],
+    }
+\end{lstlisting}
+
+\noindent Trong hàm \texttt{predictor.generate()}, hệ thống dựng prompt theo mẫu \texttt{[INST]},
+tokenize đầu vào, gọi \texttt{model.generate()}, sau đó tách phần completion ra khỏi prompt để lấy
+chính xác đoạn docstring do mô hình sinh ra.
+
+% =============================================================
+%  CHƯƠNG 5: XÂY DỰNG HỆ THỐNG WEB/APP
+% =============================================================
+\chapter{Xây dựng hệ thống Web/App}
+
+\section{Kiến trúc tổng thể}
+
+Hệ thống hiện tại được triển khai theo mô hình đa tầng, trong đó tầng trình diễn gồm web và mobile,
+tầng nghiệp vụ trung tâm là API ASP.NET Core 8, và tầng AI được tách riêng thành FastAPI service.
+Khác với bản thiết kế ban đầu chỉ tập trung vào luồng upload một lần, phiên bản hiện tại tổ chức trải
+nghiệm dưới dạng \textbf{AI chat theo session}, cho phép người dùng quản lý lịch sử xử lý tài liệu, xem lại
+kết quả và tải xuống ở nhiều định dạng.
+
+\begin{table}[H]
+  \centering
+  \caption{Kiến trúc các lớp hệ thống hiện tại}
+  \begin{tabular}{p{3cm} p{4cm} p{5cm}}
+    \toprule
+    \textbf{Layer} & \textbf{Thành phần} & \textbf{Công nghệ} \\
+    \midrule
+    Presentation Layer & Web SPA \newline Mobile App & Angular 17 + Metronic \newline React Native + Expo Router \\
+    \midrule
+    Application Layer & Backend API \newline Notification Hub \newline Report \& Admin Module & ASP.NET Core 8 \newline SignalR \newline MediatR + CQRS \\
+    \midrule
+    AI Layer & AI Documentation Service & FastAPI + mô hình fine-tuned CodeLlama \\
+    \midrule
+    Data Layer & Dữ liệu nghiệp vụ \newline Dataset AI & PostgreSQL 16 \newline EF Core 8 (Database-First) \\
+    \midrule
+    Storage Layer & Lưu file code/tài liệu \newline Lưu ảnh đại diện & Supabase Storage \newline Cloudinary \\
+    \midrule
+    External Services & GitHub OAuth \newline Email OTP & GitHub SSO \newline SMTP Mail Service \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:architecture}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}[Sơ đồ kiến trúc tổng thể gồm Web, Mobile, .NET API, AI Module, PostgreSQL và Supabase Storage]\vspace{2.5cm}}}
+  \caption{Kiến trúc tổng thể của hệ thống Create Code Document}
+  \label{fig:architecture}
+\end{figure}
+
+\section{Backend -- ASP.NET Core 8}
+
+\subsection{Tổng quan}
+
+Backend được xây dựng theo \textit{Clean Architecture} kết hợp mô hình CQRS. Mỗi nhóm chức năng
+được tách thành controller, command/query handler, repository và DTO tương ứng. Cấu trúc thư mục chính:
+
+\begin{itemize}
+  \item \textbf{Cdg.API}: Controllers, middleware, cấu hình DI, SignalR Hub.
+  \item \textbf{Cdg.Application}: Business logic, command/query handler, validator, service abstraction.
+  \item \textbf{Cdg.Domain}: Entity model và \texttt{DbContext}.
+  \item \textbf{Cdg.Repository}: Repository truy cập dữ liệu.
+  \item \textbf{Cdg.Dto / Cdg.Core}: DTO dùng chung, response chuẩn, tiện ích JWT, exception handling.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \caption{Thông tin kỹ thuật Backend hiện tại}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Đặc điểm} & \textbf{Chi tiết} \\
+    \midrule
+    Framework      & ASP.NET Core 8 \\
+    Kiến trúc      & Clean Architecture + CQRS (MediatR) \\
+    ORM            & Entity Framework Core 8 (Database-First) \\
+    Cơ sở dữ liệu  & PostgreSQL / Supabase \\
+    Authentication & JWT + GuestKey + GitHub SSO + OTP reset password \\
+    Realtime       & SignalR Notification Hub \\
+    Storage        & Supabase Storage, Cloudinary \\
+    API Docs       & Swagger / OpenAPI \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:backend}
+\end{table}
+
+\subsection{Luồng xử lý AI chat và sinh tài liệu}
+
+Luồng nghiệp vụ cốt lõi của hệ thống hiện tại diễn ra như sau:
+
+\begin{enumerate}
+  \item Người dùng hoặc khách tạo mới một \texttt{AiChatSession} với tiêu đề mặc định \texttt{New Chat}.
+  \item Frontend gửi file \texttt{.py} lên endpoint \texttt{POST /api/ai/Chat/Message/Upload} kèm
+    \texttt{sessionId}, \texttt{documentType} và \texttt{guestKey} (nếu chưa đăng nhập).
+  \item Backend kiểm tra quyền truy cập session, định dạng file, dung lượng file và quota sử dụng
+    (số lượt upload, tổng token AI, giới hạn theo cửa sổ thời gian).
+  \item File mã nguồn được upload lên Supabase Storage để lưu vết đầu vào.
+  \item Backend đọc nội dung source code và gọi AI module FastAPI qua endpoint \texttt{/generate}.
+  \item AI module trả về documentation; backend chuyển đổi nội dung này sang \texttt{.md},
+    \texttt{.docx} hoặc \texttt{.pdf} tùy lựa chọn của người dùng.
+  \item Tài liệu đầu ra tiếp tục được upload lên Supabase Storage, sau đó backend tạo hai bản ghi
+    \texttt{AiChatMessage}: một message vai trò \texttt{user} chứa file nguồn, và một message vai trò
+    \texttt{assistant} chứa kết quả tài liệu cùng metadata token.
+  \item Nếu đây là lượt tương tác đầu tiên của session, backend sinh tiêu đề phiên tự động và cập nhật
+    lại session.
+  \item Với người dùng đã đăng nhập, hệ thống tạo thông báo và đẩy realtime qua SignalR.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}[Biểu đồ tuần tự -- Tạo session, upload file Python, gọi AI module, sinh tài liệu, lưu message và gửi notification]\vspace{2.5cm}}}
+  \caption{Biểu đồ tuần tự luồng sinh tài liệu theo session chat}
+  \label{fig:sequence}
+\end{figure}
+
+\subsection{Xác thực, phân quyền và giới hạn sử dụng}
+
+Hệ thống không chỉ hỗ trợ người dùng đã đăng nhập mà còn hỗ trợ \textbf{guest flow}. Cơ chế này được tổ chức như sau:
+
+\begin{itemize}
+  \item \textbf{Guest}: sử dụng \texttt{GuestKey} để tạo session tạm thời, upload file Python và nhận
+    tài liệu AI trong giới hạn quota dành riêng cho khách.
+  \item \textbf{User}: đăng nhập bằng tài khoản thường hoặc GitHub SSO, nhận JWT token, có lịch sử
+    session gắn với tài khoản và nhận thông báo realtime.
+  \item \textbf{Admin}: sử dụng cùng cơ chế xác thực JWT nhưng được phân quyền rộng hơn cho dashboard,
+    report và các phân hệ quản trị hệ thống.
+\end{itemize}
+
+Ngoài xác thực, backend còn triển khai:
+
+\begin{itemize}
+  \item Quên mật khẩu qua email OTP, bao gồm bước gửi OTP, xác minh OTP và đặt lại mật khẩu.
+  \item Kiểm tra quyền truy cập phiên chat giữa \texttt{UserId} và \texttt{GuestKey}.
+  \item Giới hạn dung lượng file, số lượt upload và tổng token AI trong khoảng thời gian cấu hình qua
+    bảng \texttt{SysParam}.
+  \item Ghi nhận thông báo và action log cho các thao tác quan trọng.
+\end{itemize}
+
+\section{Cơ sở dữ liệu và lưu trữ}
+
+\subsection{Sơ đồ dữ liệu nghiệp vụ}
+
+Cơ sở dữ liệu hiện tại được tổ chức thành năm nhóm chính:
+
+\begin{enumerate}
+  \item \textbf{Xác thực và phân quyền}: \texttt{SysUser}, \texttt{SysRole}, \texttt{SysPermission},
+    \texttt{SysUserRole}, \texttt{SysUserPermission}, \texttt{SysMenu}, \texttt{SysFunction},
+    \texttt{SysOperation}, \texttt{SysParam}.
+  \item \textbf{AI Chat}: \texttt{AiChatSession}, \texttt{AiChatMessage}.
+  \item \textbf{Báo cáo}: \texttt{Report}, \texttt{ReportDetail}.
+  \item \textbf{Portal và hỗ trợ}: \texttt{SysNew}, \texttt{SysContact}, \texttt{SysFeedback},
+    \texttt{Notifycation}, \texttt{ActionLog}, \texttt{ErrorLog}.
+  \item \textbf{Dữ liệu AI}: \texttt{AiDataset}, \texttt{AiDatasetItem}, \texttt{AiDatasetUnlabeled}.
+\end{enumerate}
+
+\subsection{Các bảng dữ liệu chính}
+
+\begin{table}[H]
+  \centering
+  \caption{Bảng \texttt{SysUser} -- Người dùng hệ thống}
+  \begin{tabular}{llp{5cm}}
+    \toprule
+    \textbf{Cột} & \textbf{Kiểu} & \textbf{Mô tả} \\
+    \midrule
+    Id           & UUID (PK)     & Khóa chính \\
+    UserName     & VARCHAR       & Tên đăng nhập \\
+    HashPassword & VARCHAR       & Giá trị băm mật khẩu lưu trong hệ thống \\
+    Email        & VARCHAR       & Địa chỉ email (unique) \\
+    FullName     & VARCHAR       & Họ và tên đầy đủ \\
+    AvatarUrl    & TEXT          & URL ảnh đại diện \\
+    IsLock       & BOOLEAN       & Tài khoản bị khóa \\
+    IsActive     & BOOLEAN       & Tài khoản đang hoạt động \\
+    IsAdmin      & BOOLEAN       & Cờ quản trị viên \\
+    CreatedAt    & TIMESTAMPTZ   & Ngày tạo tài khoản \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Bảng \texttt{AiChatSession} -- Phiên AI chat}
+  \begin{tabular}{llp{5cm}}
+    \toprule
+    \textbf{Cột} & \textbf{Kiểu} & \textbf{Mô tả} \\
+    \midrule
+    Id         & UUID (PK)    & Khóa chính của phiên chat \\
+    UserId     & UUID (FK)    & Người dùng sở hữu phiên; null với guest \\
+    GuestKey   & UUID         & Khóa tạm cho khách chưa đăng nhập \\
+    Title      & VARCHAR      & Tiêu đề phiên chat \\
+    CreatedAt  & TIMESTAMPTZ  & Thời điểm tạo phiên \\
+    UpdateAt   & TIMESTAMPTZ  & Thời điểm cập nhật gần nhất \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Bảng \texttt{AiChatMessage} -- Thông điệp trong phiên chat}
+  \begin{tabular}{llp{5cm}}
+    \toprule
+    \textbf{Cột} & \textbf{Kiểu} & \textbf{Mô tả} \\
+    \midrule
+    Id               & UUID (PK)    & Khóa chính \\
+    SessionId        & UUID (FK)    & Liên kết đến \texttt{AiChatSession} \\
+    Role             & VARCHAR      & \texttt{user} hoặc \texttt{assistant} \\
+    Content          & TEXT         & Nội dung text/documentation \\
+    FileName         & VARCHAR      & Tên file mã nguồn hoặc tài liệu sinh ra \\
+    FilePath         & TEXT         & URL trên Supabase Storage \\
+    PromptTokens     & INTEGER      & Số token input gửi đến AI \\
+    CompletionTokens & INTEGER      & Số token output từ AI \\
+    TotalTokens      & INTEGER      & Tổng token sử dụng \\
+    CreatedAt        & TIMESTAMPTZ  & Thời điểm tạo message \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Bảng \texttt{Report} và \texttt{ReportDetail} -- Dữ liệu báo cáo}
+  \begin{tabular}{llp{5cm}}
+    \toprule
+    \textbf{Cột} & \textbf{Kiểu} & \textbf{Mô tả} \\
+    \midrule
+    Report.Id           & UUID (PK)    & Khóa chính danh sách báo cáo \\
+    Report.Name         & VARCHAR      & Tên báo cáo \\
+    Report.TypeReport   & DECIMAL      & Loại báo cáo \\
+    Report.Year         & DECIMAL      & Năm báo cáo \\
+    Report.Status       & DECIMAL      & Trạng thái nháp / đã nộp / đã duyệt / hủy \\
+    ReportDetail.Id     & UUID (PK)    & Khóa chính dòng chi tiết \\
+    ReportDetail.ReportId & UUID (FK)  & Liên kết tới báo cáo cha \\
+    ReportDetail.Indicator & VARCHAR   & Mã chỉ tiêu \\
+    ReportDetail.Value  & DECIMAL      & Giá trị tổng hợp \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Mô hình một phiên AI chat}
+
+Không giống mô hình xử lý theo trạng thái \texttt{Pending/Completed} trước đây, hệ thống hiện tại lưu
+lịch sử dưới dạng hội thoại:
+
+\begin{itemize}
+  \item Một \texttt{AiChatSession} có nhiều \texttt{AiChatMessage}.
+  \item Message đầu vào của người dùng lưu thông tin file Python đã upload.
+  \item Message đầu ra của trợ lý lưu phần documentation sinh bởi AI, kèm link tải tài liệu \texttt{.md},
+    \texttt{.docx} hoặc \texttt{.pdf}.
+  \item Metadata token được gắn ở message của trợ lý để phục vụ thống kê, quota và dashboard.
+\end{itemize}
+
+\section{Frontend Web -- Angular 17}
+
+\subsection{Cấu trúc điều hướng}
+
+Ứng dụng web được tổ chức theo các nhánh route lớn sau:
+
+\begin{itemize}
+  \item \texttt{/portal}: khu vực công khai gồm Trang chủ, Giới thiệu, Tin tức, Liên hệ, Góp ý,
+    Chính sách và Điều khoản sử dụng.
+  \item \texttt{/auth}: đăng nhập, đăng ký, quên mật khẩu, callback GitHub SSO.
+  \item \texttt{/home-chat}: không gian AI chat chính để tạo session, upload file Python, xem kết quả
+    sinh tài liệu và lịch sử trò chuyện.
+  \item \texttt{/dashboard}: trang dashboard thống kê cho người dùng có xác thực.
+  \item \texttt{/settings}: hồ sơ cá nhân, trợ giúp, liên hệ.
+  \item \texttt{/manage}: phân hệ quản trị hệ thống, báo cáo và danh mục.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \caption{Thông tin kỹ thuật Frontend Web}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Đặc điểm} & \textbf{Chi tiết} \\
+    \midrule
+    Framework          & Angular 17 \\
+    UI Theme           & Metronic + Bootstrap 5 \\
+    UI Components      & PrimeNG, Angular Material, Ng-Zorro Antd \\
+    Charts             & ApexCharts, Chart.js \\
+    Realtime           & SignalR client \\
+    Preview            & PDF viewer, Office embed, Markdown render \\
+    Kiến trúc client   & Module-based routing + service layer \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Màn hình Home Chat}
+
+Màn hình \texttt{Home Chat} là trung tâm của hệ thống web hiện tại. Giao diện này không còn chỉ là
+form upload đơn lẻ, mà là một workspace gồm:
+
+\begin{itemize}
+  \item Danh sách session để người dùng chuyển đổi giữa các cuộc trò chuyện.
+  \item Khối upload file \texttt{.py}.
+  \item Bộ chọn định dạng đầu ra: \texttt{Markdown}, \texttt{Word}, \texttt{PDF}.
+  \item Luồng hiển thị xen kẽ message của người dùng và message do AI sinh ra.
+  \item Tính năng preview trực tiếp hoặc tải xuống tài liệu đã tạo.
+  \item Thông báo giới hạn sử dụng khi vượt quota file, upload hoặc token.
+\end{itemize}
+
+Trong triển khai hiện tại, tiêu đề session được backend tự động sinh sau lượt upload đầu tiên, giúp
+lịch sử chat dễ quản lý hơn mà không cần người dùng đặt tên thủ công từ đầu.
+
+\subsection{Dashboard và phân hệ quản trị web}
+
+Dashboard web không dùng PowerBI như bản thiết kế cũ, mà được xây dựng trực tiếp trong Angular bằng
+\texttt{ApexCharts}. Các biểu đồ hiện có bao gồm:
+
+\begin{itemize}
+  \item Tổng số session AI, số file đã xử lý, số người dùng, số session trong ngày.
+  \item Số session theo ngày trong 30 ngày gần nhất.
+  \item Phân bố file xử lý theo thứ trong tuần.
+  \item Tỉ lệ session khách và session của người dùng đăng nhập.
+  \item Top người dùng theo số phiên chat.
+\end{itemize}
+
+Phân hệ quản trị web hiện tại bao gồm:
+
+\begin{table}[H]
+  \centering
+  \caption{Các module trong phân hệ quản trị web}
+  \begin{tabular}{p{4cm} p{8cm}}
+    \toprule
+    \textbf{Module} & \textbf{Chức năng} \\
+    \midrule
+    User / Role / Permission & Quản lý người dùng, vai trò, quyền và gán quyền theo RBAC. \\
+    Function / Operation / Menu & Quản trị cấu trúc chức năng và menu hiển thị theo quyền. \\
+    System Param / Master Data & Quản lý tham số hệ thống, quota AI chat và dữ liệu danh mục dùng chung. \\
+    Notification / Contact / Feedback / News & Quản trị nội dung portal, thông báo, liên hệ và góp ý. \\
+    Action Log / Error Log & Theo dõi hoạt động và lỗi phát sinh của hệ thống. \\
+    Report Summary & Tạo mới, cập nhật, tổng hợp, nộp, duyệt và xuất Excel báo cáo. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Mobile -- React Native}
+
+\subsection{Vai trò của \texttt{fe-app} trong hệ thống}
+
+\texttt{fe-app} là phân hệ frontend mobile/web của hệ thống \textit{AI Documentation Generator}, được xây dựng nhằm cung cấp giao diện trực quan cho người dùng tương tác với các dịch vụ sinh tài liệu tự động. Phân hệ này đóng vai trò là lớp trình bày (presentation layer), tiếp nhận thao tác từ người dùng, quản lý trạng thái giao diện, gọi API backend và hiển thị kết quả tài liệu do mô hình AI tạo ra.
+
+Trong luồng nghiệp vụ chính, người dùng truy cập ứng dụng, tạo hoặc chọn một phiên chat, upload file mã nguồn Python có phần mở rộng \texttt{.py}, lựa chọn định dạng đầu ra như Markdown, Word hoặc PDF, sau đó nhận về tài liệu kỹ thuật được sinh tự động. Ngoài chức năng AI chat, \texttt{fe-app} còn cung cấp portal công khai, xác thực người dùng, khu vực tài khoản cá nhân, xem trước tài liệu, dashboard thống kê, quản trị hệ thống và phân hệ báo cáo.
+
+Một đặc điểm quan trọng của \texttt{fe-app} là hỗ trợ đồng thời người dùng đã đăng nhập và chế độ khách. Với người dùng đã đăng nhập, hệ thống lưu lịch sử phiên làm việc theo tài khoản, đồng thời áp dụng quyền truy cập theo vai trò. Với chế độ khách, ứng dụng sinh và lưu \texttt{GuestKey} cục bộ để người dùng vẫn có thể trải nghiệm chức năng tạo tài liệu mà chưa cần tạo tài khoản.
+
+\subsection{Công nghệ sử dụng}
+
+Phân hệ \texttt{fe-app} sử dụng Expo và React Native để phát triển giao diện đa nền tảng, TypeScript để tăng tính an toàn kiểu dữ liệu, Expo Router để tổ chức điều hướng theo cấu trúc file, Zustand để quản lý trạng thái toàn cục, AsyncStorage để lưu token và thông tin phiên cục bộ. Các thao tác chọn file, đọc file, chia sẻ tài liệu và xem trước kết quả được xử lý thông qua các thư viện thuộc hệ sinh thái Expo và React Native.
+
+\begin{table}[H]
+  \centering
+  \caption{Công nghệ sử dụng trong phân hệ \texttt{fe-app}}
+  \begin{tabular}{p{4cm} p{9cm}}
+    \toprule
+    \textbf{Công nghệ} & \textbf{Vai trò} \\
+    \midrule
+    Expo & Cung cấp môi trường phát triển React Native đa nền tảng, hỗ trợ chạy trên Android, iOS và Web. \\
+    React Native & Xây dựng giao diện mobile/web bằng component, tái sử dụng logic giữa các nền tảng. \\
+    TypeScript & Chuẩn hóa kiểu dữ liệu cho props, state, model API và service, giảm lỗi khi phát triển. \\
+    Expo Router & Tổ chức routing theo cấu trúc thư mục trong \texttt{app/}, hỗ trợ route group và dynamic route. \\
+    Zustand & Quản lý state toàn cục như auth, chat session, notification, permission và trạng thái giao diện. \\
+    AsyncStorage & Lưu token, thông tin user, \texttt{GuestKey} và một số dữ liệu phiên trên thiết bị người dùng. \\
+    React Native Paper & Cung cấp bộ UI component nhất quán cho button, card, dialog, input, menu và table layout. \\
+    Expo Document Picker & Cho phép người dùng chọn file \texttt{.py} từ thiết bị để upload lên hệ thống. \\
+    Expo File System / Sharing & Hỗ trợ đọc, lưu tạm và chia sẻ file tài liệu sau khi backend sinh kết quả. \\
+    WebView / Preview screen & Hiển thị hoặc xem trước nội dung tài liệu, đặc biệt với Markdown, PDF hoặc đường dẫn file kết quả. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Kiến trúc thư mục và tổ chức mã nguồn}
+
+Mã nguồn \texttt{fe-app} được tổ chức theo hướng tách lớp rõ ràng. Thư mục \texttt{app/} đảm nhiệm routing và layout cấp cao; \texttt{features/} chứa các màn hình nghiệp vụ; \texttt{components/} chứa thành phần giao diện tái sử dụng; \texttt{store/} quản lý trạng thái bằng Zustand; \texttt{services/} đóng vai trò trung gian giao tiếp backend; \texttt{models/} định nghĩa kiểu dữ liệu dùng chung. Cách tổ chức này giúp mỗi phần có trách nhiệm riêng, giảm phụ thuộc trực tiếp giữa giao diện và API.
+
+\begin{table}[H]
+  \centering
+  \caption{Cấu trúc thư mục chính của \texttt{fe-app}}
+  \begin{tabular}{p{3cm} p{6cm} p{4cm}}
+    \toprule
+    \textbf{Thư mục} & \textbf{Vai trò} & \textbf{Ví dụ} \\
+    \midrule
+    \texttt{app/} & Khai báo route, layout gốc và các nhóm màn hình theo Expo Router. & \nolinkurl{app/_layout.tsx}, \nolinkurl{app/(main)} \\
+    \texttt{features/} & Chứa màn hình và logic nghiệp vụ theo từng phân hệ. & \nolinkurl{features/home-chat/HomeChatScreen.tsx} \\
+    \texttt{components/} & Chứa component giao diện dùng lại nhiều nơi. & \nolinkurl{MainShell.tsx}, \nolinkurl{ManageDataTable.tsx} \\
+    \texttt{services/} & Định nghĩa các hàm gọi API và xử lý dữ liệu truyền nhận. & \nolinkurl{api-client.ts}, \nolinkurl{auth.service.ts} \\
+    \texttt{store/} & Quản lý state toàn cục bằng Zustand. & \nolinkurl{auth-store.ts}, \nolinkurl{chat-store.ts} \\
+    \texttt{models/} & Định nghĩa model TypeScript cho request/response. & \nolinkurl{api-response.ts}, \nolinkurl{chat.ts} \\
+    \texttt{constants/} & Lưu hằng số cấu hình, route, key lưu trữ hoặc giá trị dùng chung. & API base URL, storage keys \\
+    \texttt{utils/} & Chứa hàm tiện ích phục vụ format, validate, xử lý file hoặc dữ liệu. & format date, build query \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{lstlisting}[caption={Sơ đồ kiến trúc frontend của fe-app}]
+flowchart TD
+  UI[app/ routes va screens] --> Feature[features/ business screens]
+  Feature --> Component[components/ reusable UI]
+  Feature --> Store[store/ Zustand state]
+  Store --> Service[services/ service layer]
+  Service --> ApiClient[api-client: token, timeout, error handling]
+  ApiClient --> Backend[ASP.NET Core Backend]
+  Store --> Storage[AsyncStorage: token, user, guest key]
+  Feature --> Models[models/ TypeScript contracts]
+\end{lstlisting}
+
+\subsection{Routing và layout}
+
+\texttt{fe-app} sử dụng Expo Router theo cơ chế \textit{file-based routing}. Mỗi file trong thư mục \texttt{app/} tương ứng với một route, trong khi các thư mục đặt trong dấu ngoặc như \texttt{(auth)}, \texttt{(main)}, \texttt{(portal)} và \texttt{(error)} đóng vai trò nhóm route logic nhưng không nhất thiết xuất hiện trực tiếp trên URL.
+
+File \texttt{app/\_layout.tsx} là root layout của toàn ứng dụng. Thành phần này khởi tạo trạng thái xác thực, đọc token/user/guest key từ AsyncStorage, nạp menu theo quyền, thiết lập marquee hoặc thông báo, polling notification, đồng thời gắn các thành phần toàn cục như spinner và toast. Nhờ đó, các màn hình con không cần tự xử lý lại các tác vụ khởi tạo lặp lại.
+
+Trong nhóm \texttt{(main)}, layout chính thường được bao bởi \texttt{MainShell}, kết hợp với \texttt{AppHeader}, menu điều hướng và vùng nội dung. Nhóm \texttt{(portal)} dùng \texttt{PortalShell} để hiển thị giao diện công khai như trang chủ, giới thiệu, tin tức, liên hệ và góp ý. Nhóm \texttt{(auth)} tập trung các màn hình đăng nhập, đăng ký, quên mật khẩu và callback SSO.
+
+\begin{lstlisting}[caption={Sơ đồ route tree của fe-app}]
+flowchart TD
+  Root[app/_layout.tsx RootLayout]
+  Root --> Auth[app/(auth)]
+  Root --> Main[app/(main)]
+  Root --> Portal[app/(portal)]
+  Root --> Error[app/(error)]
+  Auth --> Login[login]
+  Auth --> Register[register]
+  Auth --> Forgot[forgot-password]
+  Auth --> SSO[SSO callback]
+  Main --> HomeChat[home-chat]
+  Main --> User[user]
+  Main --> Manage[manage/system/[module]]
+  Main --> Dashboard[dashboard]
+  Main --> Document[document preview]
+  Main --> Report[report]
+  Portal --> Home[portal home]
+  Portal --> News[news]
+  Portal --> Contact[contact]
+  Portal --> Feedback[feedback]
+\end{lstlisting}
+
+\subsection{Xác thực, lưu phiên và phân quyền}
+
+Luồng xác thực bắt đầu từ màn hình đăng nhập trong \texttt{app/(auth)}. Khi người dùng nhập tài khoản và mật khẩu, màn hình gọi hàm \texttt{login} trong \texttt{useAuthStore}. Store này không gọi trực tiếp backend mà ủy quyền cho \texttt{authService.login}. Trước khi gửi request, mật khẩu được mã hóa AES theo quy ước của backend, sau đó service gửi dữ liệu đăng nhập qua \texttt{apiClient}.
+
+Khi backend trả về kết quả thành công, token và thông tin người dùng được lưu trong AsyncStorage. \texttt{auth-store.ts} đồng thời cập nhật state toàn cục để các màn hình khác có thể nhận biết trạng thái đăng nhập. Quyền truy cập được lấy từ thông tin user hoặc API liên quan, sau đó lưu vào \texttt{permission-store}. Dựa trên quyền này, ứng dụng quyết định menu nào được hiển thị và thao tác nào được phép thực hiện trong các màn hình quản trị.
+
+\begin{lstlisting}[caption={Sơ đồ login flow trong fe-app}]
+sequenceDiagram
+  participant U as User
+  participant S as Login Screen
+  participant A as auth-store
+  participant AS as auth.service
+  participant C as apiClient
+  participant B as Backend
+  participant LS as AsyncStorage
+  U->>S: Nhap username/password
+  S->>A: login(credentials)
+  A->>AS: authService.login()
+  AS->>AS: Ma hoa password bang AES
+  AS->>C: POST login
+  C->>B: Request kem JSON body
+  B-->>C: ApiResponse token/user/permissions
+  C-->>AS: Response
+  AS-->>A: Login result
+  A->>LS: Luu token va user
+  A->>A: Cap nhat auth state va permissions
+  A-->>S: Dieu huong vao main app
+\end{lstlisting}
+
+\begin{table}[H]
+  \centering
+  \caption{So sánh chế độ khách và người dùng đăng nhập}
+  \begin{tabular}{p{4cm} p{4.5cm} p{4.5cm}}
+    \toprule
+    \textbf{Tiêu chí} & \textbf{Guest mode} & \textbf{Login mode} \\
+    \midrule
+    Định danh phiên & Dựa trên \texttt{GuestKey} lưu cục bộ. & Dựa trên \texttt{UserId} và token đăng nhập. \\
+    Lưu lịch sử chat & Có thể lưu theo guest key trong phạm vi thiết bị/phiên. & Lưu theo tài khoản, dễ đồng bộ giữa các thiết bị. \\
+    Quyền truy cập & Giới hạn ở chức năng công khai và AI chat cơ bản. & Có thể truy cập dashboard, manage, report theo phân quyền. \\
+    Bảo mật API & Không có Bearer token người dùng. & Gửi Bearer token trong header Authorization. \\
+    Trải nghiệm & Nhanh, không cần đăng ký. & Đầy đủ chức năng và quản lý dữ liệu dài hạn. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{API client và service layer}
+
+\texttt{services/api-client.ts} là HTTP client chung của ứng dụng. Thành phần này chuẩn hóa cách gửi request, gắn Bearer token nếu người dùng đã đăng nhập, build query parameters, hỗ trợ JSON và FormData, thiết lập timeout, bật/tắt spinner toàn cục và xử lý lỗi phổ biến. Với lỗi 401 hoặc 403, ứng dụng có thể điều hướng về màn hình đăng nhập, hiển thị thông báo không đủ quyền hoặc làm sạch trạng thái xác thực tùy ngữ cảnh.
+
+Các service nghiệp vụ như \texttt{auth.service.ts} và \texttt{chat-message.service.ts} không xử lý giao diện mà chỉ đóng gói API theo nghiệp vụ. Ví dụ, \texttt{auth.service.ts} cung cấp login, register, forgot password và SSO; \texttt{chat-message.service.ts} chịu trách nhiệm upload file \texttt{.py} từ URI thiết bị. Dữ liệu trả về được chuẩn hóa qua model \texttt{ApiResponse<T>} trong \texttt{models/api-response.ts}, giúp màn hình và store xử lý thống nhất trạng thái thành công, lỗi, thông điệp và dữ liệu.
+
+\begin{lstlisting}[caption={Sơ đồ gọi API qua service layer}]
+flowchart LR
+  Screen[Screen] --> Store[Zustand Store]
+  Store --> Service[Service Layer]
+  Service --> Client[apiClient]
+  Client --> Backend[Backend API]
+  Backend --> Client
+  Client --> Service
+  Service --> Store
+  Store --> Screen
+\end{lstlisting}
+
+\subsection{Luồng nghiệp vụ chính: AI Chat sinh tài liệu}
+
+Màn hình \nolinkurl{features/home-chat/HomeChatScreen.tsx} là trung tâm của nghiệp vụ sinh tài liệu. Khi người dùng vào route \texttt{/home-chat}, ứng dụng kiểm tra trạng thái đăng nhập để xác định định danh làm việc: \texttt{UserId} nếu đã đăng nhập hoặc \texttt{GuestKey} nếu ở chế độ khách. Sau đó, \texttt{chat-store.ts} tải danh sách session, cho phép người dùng tạo session mới hoặc chọn một session đã có.
+
+Trong mỗi session, người dùng chọn file Python thông qua Expo Document Picker. Ứng dụng kiểm tra loại file, lấy URI nội bộ, cho phép chọn định dạng đầu ra gồm PDF, Word hoặc Markdown, rồi gọi \texttt{chatMessageService.uploadFromUri}. Service này tạo FormData gồm file, session, định dạng tài liệu và định danh người dùng/khách, sau đó gửi lên backend thông qua \texttt{apiClient}. Backend tiếp nhận file, chuyển cho AI service xử lý và trả về thông tin tin nhắn người dùng, tin nhắn trợ lý, tiêu đề session và file tài liệu kết quả.
+
+Sau khi nhận phản hồi, \texttt{chat-store.ts} cập nhật danh sách message trong state. Giao diện append tin nhắn mới vào khung chat, hiển thị nội dung tài liệu hoặc liên kết file kết quả bằng \texttt{DocumentCard}. Người dùng có thể xem trước tài liệu ở màn hình preview, tải xuống hoặc chia sẻ tùy nền tảng. Nếu backend trả lỗi giới hạn tần suất như HTTP 429, UI cần hiển thị thông báo rõ ràng để người dùng chờ hoặc đăng nhập/nâng quyền tùy chính sách quota của hệ thống.
+
+\begin{lstlisting}[caption={Sơ đồ upload file .py và sinh tài liệu}]
+sequenceDiagram
+  participant U as User
+  participant H as HomeChatScreen
+  participant CS as chat-store
+  participant DP as DocumentPicker
+  participant CMS as chat-message.service
+  participant C as apiClient
+  participant B as Backend
+  participant AI as AI Service
+  U->>H: Vao /home-chat
+  H->>CS: Load sessions by UserId/GuestKey
+  U->>H: Tao/chon session
+  U->>H: Chon dinh dang PDF/Word/Markdown
+  H->>DP: Pick file .py
+  DP-->>H: File URI
+  H->>CS: uploadDocument(file, type)
+  CS->>CMS: uploadFromUri(uri, session, type)
+  CMS->>C: POST FormData
+  C->>B: Upload request
+  B->>AI: Sinh tai lieu tu ma Python
+  AI-->>B: Noi dung va file ket qua
+  B-->>C: UserMessage, AssistantMessage, SessionTitle
+  C-->>CMS: ApiResponse UploadDocumentResult
+  CMS-->>CS: Result
+  CS-->>H: Append messages
+  H-->>U: Hien thi DocumentCard va preview
+\end{lstlisting}
+
+\subsection{Quản trị hệ thống và báo cáo}
+
+Phân hệ quản trị trong \texttt{fe-app} được tổ chức theo route động \texttt{/manage/system/[module]}. Thay vì viết riêng hoàn toàn từng màn hình quản trị, ứng dụng sử dụng \texttt{features/manage/registry.tsx} để ánh xạ tên module trên route sang màn hình danh sách, màn hình chi tiết và cấu hình tương ứng. Cách làm này giúp mở rộng module quản trị mới nhanh hơn, đồng thời giữ cấu trúc điều hướng nhất quán.
+
+Component \texttt{components/table/ManageDataTable.tsx} đóng vai trò bảng dữ liệu tái sử dụng cho các module quản trị. Bảng này hỗ trợ các thao tác phổ biến như load danh sách, tìm kiếm, lọc, phân trang, chọn dòng, mở form thêm/sửa, xóa, khóa/mở khóa hoặc các hành động đặc thù. Ví dụ với module User, người quản trị có thể xem danh sách tài khoản, tìm kiếm theo từ khóa, lọc trạng thái, thêm người dùng mới, cập nhật thông tin, khóa tài khoản hoặc reset mật khẩu.
+
+Phân hệ report phục vụ tổng hợp và xử lý báo cáo. Các chức năng chính gồm lọc dữ liệu theo tiêu chí, phân trang danh sách, tạo mới/cập nhật báo cáo, nộp báo cáo, duyệt báo cáo, hủy hoặc từ chối theo batch và xuất Excel. Việc đặt report trong nhóm \texttt{app/(main)} cho phép tái sử dụng layout chính, quyền truy cập và service layer hiện có.
+
+\begin{lstlisting}[caption={Sơ đồ quản trị động bằng registry}]
+flowchart TD
+  Route[/manage/system/[module]/] --> Registry[features/manage/registry.tsx]
+  Registry --> Config[Module config]
+  Config --> ListScreen[List screen]
+  Config --> DetailScreen[Detail/Edit screen]
+  ListScreen --> Table[ManageDataTable]
+  Table --> Service[Manage services]
+  Service --> ApiClient[apiClient]
+  ApiClient --> Backend[Backend management APIs]
+\end{lstlisting}
+
+\subsection{Portal công khai}
+
+Portal công khai là phần giao diện dành cho người dùng chưa đăng nhập hoặc khách truy cập tìm hiểu hệ thống. Khu vực này sử dụng \texttt{PortalShell} để hiển thị layout riêng, thường gồm header, banner, nội dung giới thiệu, tin tức, liên hệ và góp ý. Portal giúp hệ thống có điểm vào thân thiện, cung cấp thông tin sản phẩm, hướng dẫn sử dụng và kênh phản hồi trước khi người dùng chuyển sang khu vực ứng dụng chính.
+
+\begin{table}[H]
+  \centering
+  \caption{So sánh Portal và Main App trong \texttt{fe-app}}
+  \begin{tabular}{p{4cm} p{4.5cm} p{4.5cm}}
+    \toprule
+    \textbf{Tiêu chí} & \textbf{Portal} & \textbf{Main App} \\
+    \midrule
+    Mục tiêu & Giới thiệu hệ thống, cung cấp thông tin công khai và nhận phản hồi. & Thực hiện nghiệp vụ chính như AI chat, quản trị, dashboard và báo cáo. \\
+    Người dùng & Khách truy cập, người dùng tiềm năng. & Người dùng đăng nhập hoặc guest sử dụng chức năng tạo tài liệu. \\
+    Layout & \texttt{PortalShell}, banner, news, contact, feedback. & \texttt{MainShell}, app header, menu, notification, content area. \\
+    Dữ liệu & Chủ yếu là nội dung công khai như tin tức, giới thiệu, liên hệ. & Dữ liệu cá nhân, session chat, tài liệu, báo cáo và dữ liệu quản trị. \\
+    Phân quyền & Ít hoặc không yêu cầu đăng nhập. & Kiểm tra token, user, permission và quyền thao tác. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Đánh giá}
+
+Về ưu điểm, \texttt{fe-app} có kiến trúc tách lớp tương đối rõ ràng giữa route, feature, store, service và model. Việc sử dụng component tái sử dụng như \texttt{MainShell} và \texttt{ManageDataTable} giúp giao diện nhất quán và giảm lặp mã. Service layer và \texttt{apiClient} giúp tập trung logic gọi API, gắn token, xử lý timeout và lỗi. Ứng dụng cũng hỗ trợ cả guest mode và login mode, phù hợp với nhu cầu dùng thử lẫn sử dụng lâu dài. Đối với quản trị, cơ chế route động kết hợp registry giúp mở rộng module mới thuận tiện hơn.
+
+Một số hạn chế cần lưu ý là một vài text hoặc comment trong mã nguồn có thể gặp vấn đề encoding tiếng Việt, ảnh hưởng đến khả năng đọc hiểu và bảo trì. API base URL nếu đang hard-code trong mã nguồn nên được chuyển sang biến môi trường để dễ cấu hình theo môi trường dev, staging và production. Luồng native upload cần kiểm tra kỹ cách ghép URL, đặc biệt trường hợp thiếu hoặc thừa dấu \texttt{/}. Ngoài ra, dự án cần bổ sung test tự động rõ ràng hơn cho store, service và các luồng nghiệp vụ quan trọng như login, upload file và xử lý lỗi 401/403/429.
+
+Hướng phát triển tiếp theo gồm chuẩn hóa i18n và encoding, đưa toàn bộ cấu hình nhạy cảm về file môi trường, tăng cường test tự động, cải thiện xử lý offline/retry khi mạng không ổn định, tối ưu thông báo lỗi cho người dùng và rà soát bảo mật cấu hình trước khi triển khai production. Bên cạnh đó, có thể mở rộng preview tài liệu, đồng bộ lịch sử giữa nhiều thiết bị và bổ sung cơ chế quota rõ ràng hơn cho guest mode.
+
+\section{Thiết kế API RESTful}
+
+Hệ thống hiện cung cấp các nhóm API chính sau:
+
+\begin{table}[H]
+  \centering
+  \caption{Danh sách API chính của hệ thống hiện tại}
+  \begin{tabular}{p{1.6cm} p{5.5cm} p{2cm} p{5cm}}
+    \toprule
+    \textbf{Method} & \textbf{Endpoint} & \textbf{Auth} & \textbf{Mô tả} \\
+    \midrule
+    POST & \texttt{/api/auth/Login} & -- & Đăng nhập thường, nhận JWT \\
+    POST & \texttt{/api/auth/Register} & -- & Đăng ký tài khoản \\
+    POST & \texttt{/api/auth/ForgotPassword} & -- & Gửi OTP đặt lại mật khẩu \\
+    POST & \texttt{/api/auth/VerifyForgotPasswordOtp} & -- & Xác minh OTP quên mật khẩu \\
+    POST & \texttt{/api/auth/ResetPasswordByOtp} & -- & Đặt lại mật khẩu bằng reset token \\
+    GET & \texttt{/api/auth/sso/login} & -- & Chuyển hướng sang GitHub OAuth \\
+    GET & \texttt{/api/auth/sso/callback} & -- & Callback đăng nhập GitHub SSO \\
+    GET/POST/PUT/DELETE & \texttt{/api/ai/Chat/Session} & Guest/User & CRUD phiên AI chat \\
+    GET & \texttt{/api/ai/Chat/Message} & Guest/User & Lấy message theo session \\
+    POST & \texttt{/api/ai/Chat/Message/Upload} & Guest/User & Upload file \texttt{.py} và sinh tài liệu \\
+    GET & \texttt{/api/dashboard} & User/Admin & Lấy dữ liệu dashboard \\
+    GET/POST/PUT/DELETE & \texttt{/api/report/Report} & User/Admin & CRUD báo cáo tổng hợp \\
+    GET & \texttt{/api/report/Report/Synthesize} & User/Admin & Tổng hợp số liệu báo cáo \\
+    PUT & \texttt{/api/report/Report/Submit}, \texttt{/Cancel}, \texttt{/Approve} & User/Admin & Nộp, hủy, duyệt báo cáo \\
+    POST & \texttt{/api/report/Report/ExportExcel} & User/Admin & Xuất Excel \\
+    GET/POST/PUT/DELETE & \texttt{/api/system/*} & Admin & Quản trị người dùng, role, permission, menu, param, log, news, contact, feedback, notification \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:api}
+\end{table}
+
+\section{Bảo mật và vận hành}
+
+\begin{itemize}
+  \item \textbf{Authentication}: JWT cho người dùng đăng nhập; \texttt{GuestKey} cho khách chưa đăng nhập.
+  \item \textbf{Authorization}: RBAC tại backend thông qua nhóm \texttt{SysRole}, \texttt{SysPermission},
+    \texttt{SysFunction}, \texttt{SysOperation}.
+  \item \textbf{Upload Validation}: Chỉ chấp nhận file \texttt{.py}; kiểm tra file rỗng và giới hạn
+    dung lượng trước khi gọi AI.
+  \item \textbf{Quota Control}: Giới hạn số lượt upload, tổng token và dung lượng file bằng tham số
+    hệ thống, áp dụng khác nhau cho guest và user.
+  \item \textbf{Realtime Notification}: SignalR đẩy thông báo về kết quả sinh tài liệu cho người dùng
+    đã đăng nhập.
+  \item \textbf{Audit \& Error Logging}: Các bảng \texttt{ActionLog} và \texttt{ErrorLog} hỗ trợ theo dõi
+    thao tác và chẩn đoán lỗi.
+  \item \textbf{Externalized Storage}: File mã nguồn và tài liệu sinh ra được tách khỏi API server,
+    lưu trên Supabase Storage để dễ mở rộng và chia sẻ liên kết tải xuống.
+\end{itemize}
+
+\section{Trạng thái triển khai hiện tại}
+
+\begin{table}[H]
+  \centering
+  \caption{Mức độ hoàn thiện các phân hệ chính}
+  \begin{tabular}{p{4cm} p{3cm} p{6cm}}
+    \toprule
+    \textbf{Phân hệ} & \textbf{Trạng thái} & \textbf{Ghi chú} \\
+    \midrule
+    AI Chat \& Session History & Hoàn thành & Web và mobile đều có luồng tạo session, upload file, xem lịch sử. \\
+    Sinh tài liệu đa định dạng & Hoàn thành & Hỗ trợ Markdown, Word, PDF từ cùng một đầu ra AI. \\
+    Portal public & Hoàn thành & Có trang chủ, giới thiệu, tin tức, liên hệ, góp ý, chính sách, điều khoản. \\
+    Authentication & Hoàn thành & Có login/register, OTP quên mật khẩu, GitHub SSO. \\
+    Dashboard & Hoàn thành & Dashboard nội bộ dựng bằng ApexCharts, không phụ thuộc PowerBI. \\
+    Quản trị hệ thống & Hoàn thành & Đã có user/role/permission/menu/param/log/news/contact/feedback. \\
+    Report Summary & Hoàn thành & Có tạo, sửa, tổng hợp, nộp, duyệt, xuất Excel. \\
+    Category Management & Đang hoàn thiện & Frontend web đã có màn hình; phần đồng bộ backend cần hoàn thiện thêm. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =============================================================
+%  CHƯƠNG 6: ĐÁNH GIÁ KẾT QUẢ
+% =============================================================
+\chapter{Đánh giá kết quả}
+
+\section{Đánh giá chất lượng mô hình AI}
+
+\todo{Bổ sung kết quả đánh giá mô hình sau khi fine-tuning hoàn thành}
+
+Theo script \texttt{training/evaluate.py}, chất lượng tài liệu sinh ra hiện được đánh giá theo ba chỉ số:
+\textbf{BLEU}, \textbf{ROUGE-L} và \textbf{Exact Match}. Kết quả đánh giá có thể được log lại lên MLflow
+nếu chạy với tùy chọn \texttt{--log-mlflow}.
+
+\begin{table}[H]
+  \centering
+  \caption{Kết quả đánh giá mô hình (sơ bộ)}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Chỉ số} & \textbf{CodeLlama gốc} & \textbf{Sau fine-tune} \\
+    \midrule
+    BLEU-4         & \todo{X} & \todo{X} \\
+    ROUGE-L        & \todo{X} & \todo{X} \\
+    Exact Match    & \todo{X} & \todo{X} \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:model_eval}
+\end{table}
+
+\section{Đánh giá hệ thống Web/App}
+
+\subsection{Chức năng}
+
+Bảng dưới đây tổng hợp kết quả kiểm thử chức năng theo hệ thống hiện tại:
+
+\begin{table}[H]
+  \centering
+  \caption{Kết quả kiểm thử chức năng}
+  \begin{tabular}{p{6cm} p{3cm} p{4cm}}
+    \toprule
+    \textbf{Chức năng} & \textbf{Trạng thái} & \textbf{Ghi chú} \\
+    \midrule
+    Đăng ký / Đăng nhập / Đăng xuất & Hoàn thành & Web và mobile \\
+    Quên mật khẩu qua OTP & Hoàn thành & Có gửi mail, xác minh OTP và reset password \\
+    GitHub SSO & Hoàn thành & Hỗ trợ callback riêng cho web/app \\
+    Tạo session chat và quản lý lịch sử & Hoàn thành & Có cho guest và user \\
+    Upload file \texttt{.py} và sinh tài liệu & Hoàn thành & Hỗ trợ Markdown, Word, PDF \\
+    Preview / tải xuống tài liệu & Hoàn thành & Web có modal preview, app có màn hình preview riêng \\
+    Dashboard thống kê & Hoàn thành & Biểu đồ và số liệu tổng quan \\
+    Thông báo realtime & Hoàn thành & SignalR cho người dùng đã đăng nhập \\
+    Quản lý người dùng và RBAC & Hoàn thành & User, Role, Permission, Menu, Param \\
+    Phân hệ báo cáo tổng hợp & Hoàn thành & Create, update, submit, approve, export Excel \\
+    Mobile App & Hoàn thành mức MVP & Có portal, auth, chat, dashboard, settings, manage/report \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Hiệu năng}
+
+\todo{Bổ sung kết quả đo thời gian phản hồi API, throughput và thời gian sinh tài liệu sau khi benchmark hoàn chỉnh}
+
+\subsection{Trải nghiệm người dùng}
+
+\todo{Bổ sung kết quả khảo sát người dùng (SUS score hoặc tương đương) sau khi triển khai demo}
+
+\section{Những hạn chế và hướng cải thiện}
+
+\begin{itemize}
+  \item Mô hình hiện tại mới xử lý trực tiếp file \texttt{.py}; chưa hỗ trợ nhiều ngôn ngữ trong luồng upload thực tế.
+  \item Một số nội dung tài liệu sinh ra vẫn cần tăng chiều sâu ở phần ví dụ sử dụng hoặc mô tả edge case.
+  \item Quản lý danh mục \texttt{Province/Nationality/Ward} trên web chưa hoàn tất tích hợp backend.
+  \item Hệ thống có nhiều tích hợp ngoài như GitHub OAuth, email OTP, Supabase Storage nên cần tăng cường monitoring khi triển khai production.
+  \item Cần bổ sung thêm test hiệu năng và test tải cho AI module khi nhiều người dùng upload đồng thời.
+\end{itemize}
+
+% =============================================================
+%  CHƯƠNG 7: KẾT LUẬN
+% =============================================================
+\chapter{Kết luận}
+
+\section{Kết quả đạt được}
+
+Đề tài đã hoàn thành những kết quả chính sau:
+
+\begin{enumerate}
+  \item \textbf{Xây dựng pipeline thu thập dữ liệu} từ GitHub với cấu trúc AST Schema chuẩn hóa,
+    tạo nền tảng cho việc fine-tune mô hình chất lượng cao.
+  \item \textbf{Fine-tune CodeLlama-7b-Instruct-hf} sử dụng QLoRA, SFTTrainer và MLflow, tạo được
+    pipeline huấn luyện và phục vụ mô hình tương đối hoàn chỉnh cho bài toán sinh docstring từ mã nguồn Python.
+  \item \textbf{Phát triển nền tảng Web/App theo mô hình AI chat} cho phép tạo session, upload file
+    Python và nhận tài liệu tự động ở các định dạng Markdown, Word và PDF.
+  \item \textbf{Xây dựng phân hệ quản trị và báo cáo} gồm RBAC, dashboard thống kê, notification,
+    action log, error log và report summary.
+  \item \textbf{Tích hợp AI Service theo kiến trúc tách lớp} với ASP.NET Core backend, FastAPI AI module,
+    PostgreSQL và Supabase Storage, đảm bảo dễ mở rộng và bảo trì.
+\end{enumerate}
+
+\section{Hướng phát triển}
+
+\begin{itemize}
+  \item Mở rộng hỗ trợ thêm ngôn ngữ lập trình: JavaScript/TypeScript, Java, C\#.
+  \item Áp dụng RLHF (Reinforcement Learning from Human Feedback) để cải thiện chất lượng liên tục.
+  \item Tối ưu trải nghiệm AI chat cho toàn bộ dự án thay vì từng file đơn lẻ.
+  \item Hoàn thiện đồng bộ backend cho các module category và tăng độ phủ test tự động.
+  \item Triển khai lên cloud (AWS / GCP) với auto-scaling cho AI Service và storage monitoring.
+\end{itemize}
+
+% ===== REFERENCES =====
+\begin{thebibliography}{99}
+
+\bibitem{vaswani2017attention}
+Vaswani, A., Shazeer, N., Parmar, N., et al. (2017).
+\textit{Attention Is All You Need}.
+Advances in Neural Information Processing Systems (NeurIPS), 30.
+
+\bibitem{roziere2023code}
+Rozière, B., Gehring, J., Gloeckle, F., et al. (2023).
+\textit{Code Llama: Open Foundation Models for Code}.
+arXiv preprint arXiv:2308.12950.
+
+\bibitem{hu2021lora}
+Hu, E. J., Shen, Y., Wallis, P., et al. (2021).
+\textit{LoRA: Low-Rank Adaptation of Large Language Models}.
+arXiv preprint arXiv:2106.09685.
+
+\bibitem{dettmers2023qlora}
+Dettmers, T., Pagnoni, A., Holtzman, A., \& Zettlemoyer, L. (2023).
+\textit{QLoRA: Efficient Finetuning of Quantized LLMs}.
+arXiv preprint arXiv:2305.14314.
+
+\bibitem{papineni2002bleu}
+Papineni, K., Roukos, S., Ward, T., \& Zhu, W. J. (2002).
+\textit{BLEU: a Method for Automatic Evaluation of Machine Translation}.
+Proceedings of ACL, 311--318.
+
+\bibitem{lin2004rouge}
+Lin, C. Y. (2004).
+\textit{ROUGE: A Package for Automatic Evaluation of Summaries}.
+Text Summarization Branches Out, 74--81.
+
+\bibitem{zhang2020bertscore}
+Zhang, T., Kishore, V., Wu, F., et al. (2020).
+\textit{BERTScore: Evaluating Text Generation with BERT}.
+ICLR 2020.
+
+\bibitem{microsoft2024aspnet}
+Microsoft. (2024).
+\textit{ASP.NET Core 8 Documentation}.
+\url{https://docs.microsoft.com/aspnet/core}
+
+\bibitem{angular2024}
+Google. (2024).
+\textit{Angular 17 Documentation}.
+\url{https://angular.io/docs}
+
+\bibitem{postgresql2024}
+PostgreSQL Global Development Group. (2024).
+\textit{PostgreSQL 16 Documentation}.
+\url{https://www.postgresql.org/docs/16/}
+
+\end{thebibliography}
+
+\end{document}

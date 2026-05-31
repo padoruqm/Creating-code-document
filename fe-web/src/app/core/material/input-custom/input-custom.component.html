@@ -1,0 +1,79 @@
+<div class="validation-div">
+       <nz-input-number [(ngModel)]="value"
+                        style="width: 100%;padding-inline-end: 18px !important;"
+                        [nzMin]="minValue"
+                        [nzMax]="Max"
+                        [nzFormatter]="formatter"
+                        [nzPlaceHolder]="Placeholder"
+                        class="text-right"
+                        *ngIf="Type == 'NUMBER'"
+                        (blur)="onBlur(value)"
+                        (keydown.enter)="KeypressEnter(value)"
+                        (ngModelChange)="onChange(value)"
+                        (keydown)="onKeyDown(value)"
+                        [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+                        [disabled]="Disabled">
+       </nz-input-number>
+       <input nz-input
+              type="text"
+              class="text-left"
+              [attr.placeholder]="Placeholder"
+              [(ngModel)]="value"
+              (blur)="onBlur(value)"
+              (keydown.enter)="KeypressEnter(value)"
+              (changeModel)="onChange(value)"
+              (keydown)="onKeyDown(value)"
+              [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+              [disabled]="Disabled"
+              *ngIf="Type == 'TEXT'" />
+       <textarea nz-input
+                 rows="{{Rows}}"
+                 class="text-left"
+                 [attr.placeholder]="Placeholder"
+                 [(ngModel)]="value"
+                 (blur)="onBlur(value)"
+                 (keydown.enter)="KeypressEnter(value)"
+                 (changeModel)="onChange(value)"
+                 (keydown)="onKeyDown(value)"
+                 [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+                 [disabled]="Disabled"
+                 *ngIf="Type == 'TEXTAREA'"
+                 [style.height]="Height"
+                 [nzAutosize]="Autosize"></textarea>
+       <!-- <input nz-input
+         type="password"
+         class="text-left"
+         [attr.placeholder]="Placeholder"
+         [(ngModel)]="value"
+         (blur)="onBlur(value)"
+         (keydown.enter)="KeypressEnter(value)"
+         (changeModel)="onChange(value)"
+         (keydown)="onKeyDown(value)"
+         [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+         [disabled]="Disabled"
+         *ngIf="Type == 'PASSWORD'" /> -->
+       <nz-input-group *ngIf="Type == 'PASSWORD'"
+                       [nzSuffix]="suffixTemplate">
+              <input nz-input
+                     [type]="IsShowPassword ? 'text' : 'password'"
+                     class="text-left"
+                     [attr.placeholder]="Placeholder"
+                     [(ngModel)]="value"
+                     (blur)="onBlur(value)"
+                     (keydown.enter)="KeypressEnter(value)"
+                     (changeModel)="onChange(value)"
+                     (keydown)="onKeyDown(value)"
+                     [ngClass]="{'error_border-color': ErrorEntity, 'warning_border-color': IsWarning}"
+                     [disabled]="Disabled"
+                     *ngIf="Type == 'PASSWORD'" />
+       </nz-input-group>
+       <ng-template #suffixTemplate>
+              <!-- <span nz-icon
+          [nzType]="IsShowPassword ? 'eye-invisible' : 'eye'"
+          (click)="IsShowPassword = !IsShowPassword"></span> -->
+              <app-fontawesome [name]="IsShowPassword ? 'eye-slash' : 'eye'"
+                               (click)="IsShowPassword = !IsShowPassword"></app-fontawesome>
+       </ng-template>
+       <span style="color:rgba(220, 53, 69, 0.8); position: relative;"
+             *ngIf="ErrorEntity">{{ErrorEntity}}</span>
+</div>

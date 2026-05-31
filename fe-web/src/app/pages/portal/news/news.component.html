@@ -1,0 +1,105 @@
+<section class="news-hero">
+  <div class="hero-orb"></div>
+  <div class="hero-grid"></div>
+  <div portalReveal class="container news-hero-content">
+    <span class="section-badge hero-badge">Tin tức</span>
+    <h1 class="news-hero-title">Cập nhật & Tin tức</h1>
+    <p class="news-hero-sub">Những thông tin mới nhất về sản phẩm, tính năng và câu chuyện từ cộng đồng</p>
+    <div class="news-search-wrap">
+      <span class="search-icon">
+        <app-fontawesome name="magnifying-glass"></app-fontawesome>
+      </span>
+      <input
+        type="text"
+        class="news-search-input"
+        placeholder="Tìm kiếm bài viết..."
+        [(ngModel)]="searchText"
+        (input)="onSearch()"
+      />
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" fill="none">
+      <path d="M0 30C360 60 720 0 1440 30V60H0V30Z" fill="#f8fafc" />
+    </svg>
+  </div>
+</section>
+
+<div class="news-body bg-light-section">
+  <div class="container py-5">
+    <div portalReveal class="category-tabs">
+      <button type="button" class="cat-tab" [class.active]="!selectedCategoryId" (click)="selectCategory(null)">
+        Tất cả
+      </button>
+      <button
+        *ngFor="let c of categories"
+        type="button"
+        class="cat-tab"
+        [class.active]="selectedCategoryId === c.id"
+        (click)="selectCategory(c.id)"
+      >
+        {{ c.name }}
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="news-loading">
+      <app-fontawesome name="spinner" style="font-size: 2rem; color: #1a73e8; animation: spin 1s linear infinite"></app-fontawesome>
+      <p>Đang tải bài viết...</p>
+    </div>
+
+    <div *ngIf="!loading && filteredNews.length === 0" class="news-empty">
+      <app-fontawesome name="newspaper" style="font-size: 3rem; color: #cbd5e1"></app-fontawesome>
+      <p>Không tìm thấy bài viết nào.</p>
+    </div>
+
+    <div class="news-grid" *ngIf="!loading && filteredNews.length > 0">
+      <div
+        *ngFor="let n of filteredNews; let i = index"
+        portalReveal
+        class="news-card"
+        [style.--reveal-delay]="((i % 6) * 0.07) + 's'"
+        (click)="openNews(n.Id)"
+      >
+        <div class="news-card-thumb-wrap">
+          <span class="news-typical-badge" *ngIf="n.IsTypical">Nổi bật</span>
+          <img class="news-card-thumb" [src]="n.thumbnail" [alt]="n.Title" loading="lazy" />
+        </div>
+        <div class="news-card-body">
+          <span class="news-category-tag" *ngIf="n.MasterData?.Name">{{ n.MasterData.Name }}</span>
+          <h4 class="news-title">{{ n.Title }}</h4>
+          <p class="news-desc">{{ n.excerpt }}</p>
+        </div>
+        <div class="news-card-footer">
+          <span class="news-author">
+            <app-fontawesome name="user-circle" style="margin-right: 4px; font-size: 0.8rem"></app-fontawesome>
+            {{ n.Author || 'Admin' }}
+          </span>
+          <span class="news-date">
+            <app-fontawesome name="calendar-days" style="margin-right: 4px; font-size: 0.8rem"></app-fontawesome>
+            {{ n.ActiveAt | date:'dd/MM/yyyy' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-pagination" *ngIf="!loading && totalPages > 1">
+      <button type="button" class="page-btn page-nav" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+        Trước
+      </button>
+
+      <button
+        *ngFor="let page of visiblePages"
+        type="button"
+        class="page-btn"
+        [class.active]="page === currentPage"
+        (click)="changePage(page)"
+      >
+        {{ page }}
+      </button>
+
+      <button type="button" class="page-btn page-nav" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+        Tiếp
+      </button>
+    </div>
+  </div>
+</div>

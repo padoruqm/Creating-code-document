@@ -1,0 +1,19 @@
+/* Cấu hình cho testing (ng test) */
+{
+  "compilerOptions": {
+    /* Output riêng cho test */
+    "outDir": "./dist/out-tsc/spec",
+    /* Load types cho Jasmine (test framework mặc định của Angular) */
+    "types": [
+      "jasmine", // Jasmine test framework
+      "node" // Node.js types
+    ]
+  },
+  /* Kế thừa từ tsconfig.json */
+  "extends": "./tsconfig.json",
+  /* Include các file test */
+  "include": [
+    "src/**/*.spec.ts", // Tất cả file .spec.ts
+    "src/**/*.d.ts" // Type definitions
+  ]
+}

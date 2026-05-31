@@ -1,0 +1,19 @@
+import React from 'react';
+import { Redirect, useLocalSearchParams } from 'expo-router';
+
+export default function LegacyUserChatSessionScreen() {
+  const { sessionId } = useLocalSearchParams<{ sessionId?: string }>();
+
+  if (!sessionId) {
+    return <Redirect href="/home-chat" />;
+  }
+
+  return (
+    <Redirect
+      href={{
+        pathname: '/home-chat',
+        params: { sessionId },
+      }}
+    />
+  );
+}

@@ -1,0 +1,66 @@
+<div class="editable-select-wrapper">
+  <!-- Hiển thị giá trị -->
+  <div *ngIf="isEdit"
+       class="validation-div"
+       (click)="enableEdit()">
+    {{ value ? value[bindLabel] : placeholder }}
+  </div>
+  <nz-select style="width: 100%;"
+             *ngIf="!isEdit"
+             #inputRef
+             [name]="labelNG"
+             #labelNG="ngModel"
+             [compareWith]="compareFn"
+             [(ngModel)]="value"
+             [bindLabel]="bindLabel"
+             [bindValue]="bindValue"
+             [selectedItems]="selectedItems"
+             [nzAllowClear]="clearable"
+             (nzOnSearch)="onSearch($event)"
+             (nzOpen)="onOpen()"
+             nz-tooltip
+             [nzPlaceHolder]="placeholder"
+             [nzMode]="multiple?'multiple':'default'"
+             [nzDisabled]="disabled"
+             (nzScrollToBottom)="onScrollToEnd()"
+             [nzLoading]="isLoading"
+             (nzFocus)="focus.emit($event); onTouched();"
+             [nzOpen]="!isEdit"
+             (nzChange)="onChange($event)"
+             (nzOpenChange)="onOpenChange($event)"
+             (ngModelChange)="onChange($event)"
+             [nzNotFoundContent]="'Không có dữ liệu'"
+             [ngClass]="{'error': ErrorEntity !== null}"
+             (nzOpenChange)="onOpen()"
+             nzShowSearch>
+    <nz-option *ngFor="let o of listBuffer"
+               [nzValue]="o"
+               [nzLabel]="o[bindLabel]"
+               nz-tooltip
+               nzTooltipTitle="{{o[bindLabel]}}">
+    </nz-option>
+  </nz-select>
+  <!-- Select editable (nzOpenChange)="onOpenChange($event)"-->
+  <!-- <nz-select *ngIf="!isEdit"
+             #inputRef
+             style="width: 100%;"
+             [compareWith]="compareFn"
+             [(ngModel)]="value"
+             [nzPlaceHolder]="placeholder"
+             [nzMode]="multiple ? 'multiple' : 'default'"
+             [nzAllowClear]="clearable"
+             [nzDisabled]="disabled"
+             [nzOpen]="!isEdit"
+             (nzBlur)="onBlurSelect()"
+             (nzFocus)="focus.emit($event)"
+             (nzScrollToBottom)="onScrollToEnd()"             
+             (nzChange)="onChange($event)"
+             (ngModelChange)="onChange($event)"
+             (nzOnSearch)="onSearch($event)"
+             nzShowSearch>
+    <nz-option *ngFor="let o of listBuffer"
+               [nzValue]="o"
+               [nzLabel]="o[bindLabel]">
+    </nz-option>
+  </nz-select> -->
+</div>

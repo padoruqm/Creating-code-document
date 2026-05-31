@@ -1,0 +1,68 @@
+<!--begin::Authentication - Sign-in -->
+<div class="d-flex flex-column flex-center flex-lg-row flex-column-fluid"
+     [ngStyle]="{'background-image':'linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../assets/media/misc/background.png)','background-size': 'cover','background-position': 'center'}">
+  <!--begin::Aside-->
+  <div class="d-flex flex-column-fluid flex-lg-row-auto justify-content-center justify-content-lg-end p-12">
+    <!--begin::Content-->
+    <div class="d-flex flex-column flex-center pb-0 pb-lg-10 p-10 w-100">
+      <!--begin::Image-->
+      <img class="theme-light-show mx-auto mw-100 w-100px w-lg-200px mb-3"
+           src="./assets/media/logos/logo_custom_trimmed.png"
+           alt="" />
+      <img class="theme-dark-show mx-auto mw-100 w-100px w-lg-200px mb-3"
+           src="./assets/media/logos/logo_custom_trimmed.png"
+           alt="" />
+      <!--end::Image-->
+
+      <!--begin::Title-->
+      <h1 class="text-warning fw-bold text-center mb-3">
+        HỆ THỐNG AI TẠO SINH 
+      </h1>
+      <!--end::Title-->
+
+      <!--begin::Text-->
+      <div class="text-white fs-base text-center">
+        <h3 class="text-white fw-bolder mb-0">
+          <!-- CÔNG TY CỔ PHẦN DQSOFT -->
+          TÀI LIỆU DOCUMENT CHO CODE
+        </h3>
+        <!-- <h5 class="text-white fw-bolder mb-0">
+          VIETNAM NATIONAL COAL AND MINERAL INDUSTRIES HOLDING CORPORATION LIMITED
+        </h5> -->
+      </div>
+      <!--end::Text-->
+    </div>
+    <!--end::Content-->
+  </div>
+  <!--begin::Aside-->
+
+  <!--begin::Body-->
+  <div class="d-flex flex-column-fluid flex-lg-row-auto justify-content-center justify-content-lg-end p-12">
+    <!--begin::Wrapper-->
+    <div class="bg-body d-flex flex-column flex-center rounded-2 w-md-600px p-10">
+      <!--begin::Content-->
+      <div class="d-flex flex-center flex-column align-items-stretch h-lg-100 w-md-500px">
+        <!--begin::Wrapper-->
+        <div class="d-flex flex-center flex-column flex-column-fluid ">
+
+          <!--begin::Form-->
+          <router-outlet></router-outlet>
+          <!--end::Form-->
+
+          <!--begin::Footer-->
+          <div class="text-gray-600 text-center fw-semibold fs-6">
+            2026 © BẢN QUYỀN THUỘC VỀ DQSOFT
+          </div>
+          <!--end::Footer-->
+
+        </div>
+        <!--end::Wrapper-->
+
+      </div>
+      <!--end::Content-->
+    </div>
+    <!--end::Wrapper-->
+  </div>
+  <!--end::Body-->
+</div>
+<!--end::Authentication - Sign-in-->

@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.feedback-toolbar {
+  margin-bottom: 16px;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar-search {
+  width: 100%;
+}
+
+:host ::ng-deep .toolbar-search .ant-input-affix-wrapper {
+  min-height: 32px;
+}
+
+:host ::ng-deep select-custom .custom-select,
+:host ::ng-deep select-custom .ng-select,
+:host ::ng-deep select-custom .ant-select,
+:host ::ng-deep .toolbar-search .ant-input-group,
+:host ::ng-deep .toolbar-search .ant-input-group-wrapper {
+  width: 100%;
+}
+
+@media (max-width: 991.98px) {
+  .toolbar-actions {
+    width: 100%;
+  }
+}

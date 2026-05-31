@@ -1,0 +1,107 @@
+<section class="feedback-hero">
+  <div class="hero-orb"></div>
+  <div class="hero-grid"></div>
+  <div portalReveal class="container feedback-hero-content">
+    <span class="section-badge hero-badge">Phản hồi</span>
+    <h1 class="feedback-hero-title">Đánh giá từ người dùng</h1>
+    <p class="feedback-hero-sub">Tổng hợp phản hồi thực tế từ khách hàng và người dùng đã trải nghiệm nền tảng.</p>
+    <div class="feedback-search-wrap">
+      <span class="search-icon">
+        <app-fontawesome name="magnifying-glass"></app-fontawesome>
+      </span>
+      <input
+        type="text"
+        class="feedback-search-input"
+        placeholder="Tìm theo nội dung hoặc người gửi..."
+        [(ngModel)]="searchText"
+        (input)="onSearch()"
+      />
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" fill="none">
+      <path d="M0 30C360 60 720 0 1440 30V60H0V30Z" fill="#f8fafc" />
+    </svg>
+  </div>
+</section>
+
+<div class="feedback-body bg-light-section">
+  <div class="container py-5">
+    <div portalReveal class="type-tabs">
+      <button type="button" class="type-tab" [class.active]="!selectedTypeId" (click)="selectType(null)">
+        Tất cả
+      </button>
+      <button
+        *ngFor="let item of feedbackTypes"
+        type="button"
+        class="type-tab"
+        [class.active]="selectedTypeId === item.Id"
+        (click)="selectType(item.Id)"
+      >
+        {{ item.Name }}
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="feedback-loading">
+      <app-fontawesome name="spinner" style="font-size: 2rem; color: #1a73e8; animation: spin 1s linear infinite"></app-fontawesome>
+      <p>Đang tải phản hồi...</p>
+    </div>
+
+    <div *ngIf="!loading && feedbacks.length === 0" class="feedback-empty">
+      <app-fontawesome name="comments" style="font-size: 3rem; color: #cbd5e1"></app-fontawesome>
+      <p>Chưa có phản hồi phù hợp.</p>
+    </div>
+
+    <div class="feedback-grid" *ngIf="!loading && feedbacks.length > 0">
+      <article portalReveal class="feedback-card" *ngFor="let item of feedbacks; let i = index" [style.--reveal-delay]="((i % 6) * 0.07) + 's'">
+        <div class="feedback-card__head">
+          <div class="feedback-card__avatar">
+            {{ getAvatarInitial(item) }}
+          </div>
+          <div class="feedback-card__meta">
+            <h3>{{ getDisplayName(item) }}</h3>
+            <p>{{ item.Type?.Name || 'Đánh giá người dùng' }}</p>
+          </div>
+        </div>
+
+        <div class="feedback-card__stars" [attr.aria-label]="'Đánh giá ' + item.Star + ' sao'">
+          <app-fontawesome
+            *ngFor="let star of starOptions"
+            [name]="'star'"
+            [style.color]="star <= item.Star ? '#f59e0b' : '#cbd5e1'"
+          ></app-fontawesome>
+        </div>
+
+        <p class="feedback-card__content">{{ item.Content }}</p>
+
+        <div class="feedback-card__footer">
+          <span class="feedback-flag" *ngIf="item.IsRecommend">
+            <app-fontawesome name="thumbs-up" style="margin-right: 6px"></app-fontawesome>
+            Sẵn sàng giới thiệu
+          </span>
+          <span class="feedback-date">{{ item.CreatedAt | date:'dd/MM/yyyy' }}</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="feedback-pagination" *ngIf="!loading && totalPages > 1">
+      <button type="button" class="page-btn page-nav" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+        Trước
+      </button>
+
+      <button
+        *ngFor="let page of visiblePages"
+        type="button"
+        class="page-btn"
+        [class.active]="page === currentPage"
+        (click)="changePage(page)"
+      >
+        {{ page }}
+      </button>
+
+      <button type="button" class="page-btn page-nav" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+        Tiếp
+      </button>
+    </div>
+  </div>
+</div>

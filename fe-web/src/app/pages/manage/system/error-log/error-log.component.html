@@ -1,0 +1,59 @@
+<div class="card">
+  <div class="card-body">
+    <div nz-row [nzGutter]="8">
+      <div nz-col [nzSpan]="18"></div>
+      <div nz-col [nzSpan]="6">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input nz-input
+                 type="text"
+                 [(ngModel)]="search.Filter"
+                 (keydown.enter)="Search(search, false)"
+                 placeholder="Tìm kiếm theo action, message" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <span nz-icon nzType="search"></span>
+        </ng-template>
+      </div>
+    </div>
+
+    <nz-table #rowData
+              nzShowSizeChanger
+              nzBordered
+              [nzData]="Entities"
+              [nzTotal]="total"
+              [nzPageIndex]="pageIndex"
+              [nzPageSize]="pageSize"
+              [nzShowTotal]="rangeTemplate"
+              [nzFrontPagination]="false"
+              [nzTableLayout]="'fixed'"
+              [nzScroll]="scrollTable"
+              (nzQueryParams)="onQueryParamsChange($event, search)">
+      <thead>
+        <tr>
+          <th nzWidth="50px">TT</th>
+          <th nzWidth="180px">Action</th>
+          <th nzWidth="300px">Message</th>
+          <th nzWidth="300px">Inner Exception</th>
+          <th nzWidth="160px">Thời gian</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData.data; let i = index">
+          <td nzAlign="center">{{ pageSize * (pageIndex - 1) + i + 1 }}</td>
+          <td>{{ data?.Action }}</td>
+          <td>
+            <div class="message-clamp">{{ data?.Message }}</div>
+          </td>
+          <td>
+            <div class="message-clamp">{{ data?.InnerException }}</div>
+          </td>
+          <td nzAlign="center">{{ data.CreatedAt | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+    <ng-template #rangeTemplate let-range="range" let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+    </ng-template>
+  </div>
+</div>

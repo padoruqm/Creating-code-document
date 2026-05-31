@@ -1,0 +1,5 @@
+﻿//Version2-old
+Scaffold-DbContext "Name=ConnectionStrings:DefaultConnection" Npgsql.EntityFrameworkCore.PostgreSQL -Context CdgContext -OutputDir Models -ContextDir Persistence -f -UseDatabaseNames
+
+//version using
+Scaffold-DbContext "Name=ConnectionStrings:DefaultConnection" Npgsql.EntityFrameworkCore.PostgreSQL -Context CdgContext -OutputDir Models -ContextDir Persistence -f -UseDatabaseNames -Schemas public

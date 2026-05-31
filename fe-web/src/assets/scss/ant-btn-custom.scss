@@ -1,0 +1,197 @@
+$color-primary: #0d6efd;
+$color-primary-hover: #0b5ed7;
+$color-primary-active: #0a58ca;
+$color-primary-disabled-bg: #0d6efd;
+$color-primary-disabled-border: #0d6efd;
+$color-primary-disabled-text: #fff;
+
+$color-secondary: #6c757d;
+$color-secondary-hover: #868e96;
+$color-secondary-active: #495057;
+$color-secondary-disabled-bg: #f8f9fa;
+$color-secondary-disabled-border: #dee2e6;
+$color-secondary-disabled-text: #adb5bd;
+
+$color-success: #52c41a;
+$color-success-hover: #73d13d;
+$color-success-active: #389e0d;
+$color-success-disabled-bg: #f6ffed;
+$color-success-disabled-border: #d9d9d9;
+$color-success-disabled-text: #8c8c8c;
+
+$color-danger: #dc3545;
+$color-danger-hover: #bb2d3b;
+$color-danger-active: #a52834;
+$color-danger-disabled-bg: #dc3545;
+$color-danger-disabled-border: #dc3545;
+$color-danger-disabled-text: #fff;
+
+$color-warning: #fa8c16;
+$color-warning-hover: #ffa940;
+$color-warning-active: #d46b08;
+$color-warning-disabled-bg: #fff7e6;
+$color-warning-disabled-border: #ffd591;
+$color-warning-disabled-text: #8c8c8c;
+
+$color-info: #0dcaf0;
+$color-info-hover: #31d2f2;
+$color-info-active: #0aa2c0;
+$color-info-disabled-bg: #cff4fc;
+$color-info-disabled-border: #b6effb;
+$color-info-disabled-text: #6c757d;
+
+$color-light: #f8f9fa;
+$color-light-hover: #e2e6ea;
+$color-light-active: #dae0e5;
+$color-light-disabled-bg: #f8f9fa;
+$color-light-disabled-border: #f8f9fa;
+$color-light-disabled-text: #6c757d;
+
+$color-dark: #212529;
+$color-dark-hover: #1c1f23;
+$color-dark-active: #0a0c0d;
+$color-dark-disabled-bg: #d6d8d9;
+$color-dark-disabled-border: #d6d8d9;
+$color-dark-disabled-text: #6c757d;
+
+$color-link: #0d6efd;
+$color-link-hover: #0a58ca;
+$color-link-active: #0a58ca;
+$color-link-disabled-bg: transparent;
+$color-link-disabled-border: transparent;
+$color-link-disabled-text: #6c757d;
+
+$color-excel: #217346;
+$color-excel-hover: #2e8b57;
+$color-excel-active: #195c38;
+$color-excel-disabled-bg: #e6f4ea;
+$color-excel-disabled-border: #b7d7c1;
+$color-excel-disabled-text: #8c8c8c;
+
+$color-word: #2b579a;
+$color-word-hover: #3c6dc5;
+$color-word-active: #1e3f73;
+$color-word-disabled-bg: #f0f4fa;
+$color-word-disabled-border: #c6d4e9;
+$color-word-disabled-text: #8c8c8c;
+
+$color-powerpoint: #d24726;
+$color-powerpoint-hover: #e55b39;
+$color-powerpoint-active: #a7351d;
+$color-powerpoint-disabled-bg: #fceae6;
+$color-powerpoint-disabled-border: #f5c4b8;
+$color-powerpoint-disabled-text: #8c8c8c;
+
+$color-outlook: #0072c6;
+$color-outlook-hover: #1890ff;
+$color-outlook-active: #005a9e;
+$color-outlook-disabled-bg: #e6f4fa;
+$color-outlook-disabled-border: #b3d7f2;
+$color-outlook-disabled-text: #8c8c8c;
+
+$color-teams: #6264a7;
+$color-teams-hover: #7a7bd1;
+$color-teams-active: #464775;
+$color-teams-disabled-bg: #f0f0f9;
+$color-teams-disabled-border: #c8c9e9;
+$color-teams-disabled-text: #8c8c8c;
+
+$color-pdf: #d93831;
+$color-pdf-hover: #f25c54;
+$color-pdf-active: #b22222;
+$color-pdf-disabled-bg: #fdecea;
+$color-pdf-disabled-border: #f5c2c0;
+$color-pdf-disabled-text: #8c8c8c;
+
+// 🧩 Mixin tạo button
+@mixin ant-btn-theme($name, $color, $hover, $active, $disabled-bg, $disabled-border, $disabled-text) {
+  .ant-btn-#{$name} {
+    color: #fff;
+    border-color: $color;
+    background: $color;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.045);
+
+    &:hover,
+    &:focus {
+      color: #fff;
+      border-color: $hover;
+      background: $hover;
+    }
+
+    &:active {
+      color: #fff;
+      border-color: $active;
+      background: $active;
+    }
+
+    &[disabled] {
+      color: $disabled-text;
+      border-color: $disabled-border;
+      background-color: $disabled-bg;
+      text-shadow: none;
+      box-shadow: none;
+
+      &:hover,
+      &:focus,
+      &:active {
+        color: $disabled-text;
+        border-color: $disabled-border;
+        background-color: $disabled-bg;
+      }
+    }
+  }
+
+  // group style
+  .ant-btn-group .ant-btn-#{$name} {
+    &:not(:first-child):not(:last-child) {
+      border-right-color: $hover;
+      border-left-color: $hover;
+
+      &:disabled {
+        border-color: $disabled-border;
+      }
+    }
+
+    &:first-child:not(:last-child) {
+      border-right-color: $hover;
+
+      &[disabled] {
+        border-right-color: $disabled-border;
+      }
+    }
+
+    +.ant-btn-#{$name} {
+      border-left-color: $hover;
+    }
+
+    &:last-child:not(:first-child) {
+      border-left-color: $hover;
+
+      &[disabled] {
+        border-left-color: $disabled-border;
+      }
+    }
+
+    +.ant-btn-#{$name}[disabled] {
+      border-left-color: $disabled-border;
+    }
+  }
+}
+
+// 🚀 Gọi mixin cho từng loại nút
+@include ant-btn-theme("primary", $color-primary, $color-primary-hover, $color-primary-active, $color-primary-disabled-bg, $color-primary-disabled-border, $color-primary-disabled-text);
+@include ant-btn-theme("secondary", $color-secondary, $color-secondary-hover, $color-secondary-active, $color-secondary-disabled-bg, $color-secondary-disabled-border, $color-secondary-disabled-text);
+@include ant-btn-theme("success", $color-success, $color-success-hover, $color-success-active, $color-success-disabled-bg, $color-success-disabled-border, $color-success-disabled-text);
+@include ant-btn-theme("danger", $color-danger, $color-danger-hover, $color-danger-active, $color-danger-disabled-bg, $color-danger-disabled-border, $color-danger-disabled-text);
+@include ant-btn-theme("warning", $color-warning, $color-warning-hover, $color-warning-active, $color-warning-disabled-bg, $color-warning-disabled-border, $color-warning-disabled-text);
+@include ant-btn-theme("info", $color-info, $color-info-hover, $color-info-active, $color-info-disabled-bg, $color-info-disabled-border, $color-info-disabled-text);
+@include ant-btn-theme("light", $color-light, $color-light-hover, $color-light-active, $color-light-disabled-bg, $color-light-disabled-border, $color-light-disabled-text);
+@include ant-btn-theme("dark", $color-dark, $color-dark-hover, $color-dark-active, $color-dark-disabled-bg, $color-dark-disabled-border, $color-dark-disabled-text);
+@include ant-btn-theme("link", $color-link, $color-link-hover, $color-link-active, $color-link-disabled-bg, $color-link-disabled-border, $color-link-disabled-text);
+@include ant-btn-theme("excel", $color-excel, $color-excel-hover, $color-excel-active, $color-excel-disabled-bg, $color-excel-disabled-border, $color-excel-disabled-text);
+@include ant-btn-theme("word", $color-word, $color-word-hover, $color-word-active, $color-word-disabled-bg, $color-word-disabled-border, $color-word-disabled-text);
+@include ant-btn-theme("powerpoint", $color-powerpoint, $color-powerpoint-hover, $color-powerpoint-active, $color-powerpoint-disabled-bg, $color-powerpoint-disabled-border, $color-powerpoint-disabled-text);
+@include ant-btn-theme("outlook", $color-outlook, $color-outlook-hover, $color-outlook-active, $color-outlook-disabled-bg, $color-outlook-disabled-border, $color-outlook-disabled-text);
+@include ant-btn-theme("teams", $color-teams, $color-teams-hover, $color-teams-active, $color-teams-disabled-bg, $color-teams-disabled-border, $color-teams-disabled-text);
+@include ant-btn-theme("pdf", $color-pdf, $color-pdf-hover, $color-pdf-active, $color-pdf-disabled-bg, $color-pdf-disabled-border, $color-pdf-disabled-text);

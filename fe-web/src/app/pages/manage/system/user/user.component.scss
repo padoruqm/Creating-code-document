@@ -1,0 +1,115 @@
+::ng-deep {
+  .control-container {
+    button {
+      margin-right: 10px;
+
+      span {
+        vertical-align: middle;
+      }
+    }
+  }
+
+  nz-date-picker {
+    margin: 0 8px 12px 0;
+  }
+}
+
+/* System Tree */
+.system-tree {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+
+  ul {
+    list-style: none;
+    padding-left: 18px;
+    margin: 0;
+  }
+
+  li {
+    margin: 0;
+
+    .tree-item {
+      display: flex;
+      align-items: center;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 13px;
+      border-radius: 4px;
+      user-select: none;
+
+      &:hover {
+        background: #e6f4ff;
+      }
+    }
+
+    &.selected > .tree-item {
+      background: #1677ff;
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Custom CSS */
+.sidebar {
+  padding-right: 16px;
+  border-right: 1px solid #ddd;
+}
+
+tr.active td {
+  background: #b0e0e6 !important;
+}
+
+::ng-deep .padding-right {
+  padding-right: 2px !important;
+}
+
+::ng-deep .padding-left {
+  padding-left: 2px !important;
+}
+
+::ng-deep .ant-tree-iconEle {
+  margin-top: -1px !important;
+}
+
+::ng-deep nz-tree-node-title {
+  padding: 0px !important;
+}
+
+::ng-deep .ant-collapse-header {
+  padding: 5px 15px !important;
+}
+
+::ng-deep .ant-tree-title {
+  font-size: 13px !important;
+  font-weight: bold !important;
+}
+
+nz-tree {
+  border: 1px solid #f0f0f0;
+}
+
+::ng-deep .ant-tree .cdk-virtual-scroll-viewport {
+  overflow-y: auto;
+  /* giữ scroll dọc */
+  overflow-x: auto;
+  /* thêm scroll ngang */
+  white-space: nowrap;
+  /* node không xuống dòng */
+}
+
+/* đặt ở styles.scss để chắc chắn áp dụng cho innerHTML */
+::ng-deep .search-highlight,
+.ant-tree-title-search-value {
+  color: red !important;
+  font-weight: 600;
+}
+
+/* cho nodes kiểu TypeTree == 2 (nếu muốn) */
+.muted {
+  font-style: italic;
+  color: #888;
+}

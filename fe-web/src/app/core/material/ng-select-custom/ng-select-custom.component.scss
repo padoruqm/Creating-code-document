@@ -1,0 +1,32 @@
+.error {
+    /* background-color: #dc3545 !important; */
+    //color: #fff !important;
+}
+
+.error > span {
+    /* background: #dc3545 !important; */
+    border-color: #dc3545 !important;
+}
+::ng-deep .error > nz-select-top-control {
+    /* background: #dc3545 !important; */
+    border-color: #dc3545 !important;
+}
+.error input {
+    /* background-color: #dc3545;
+    color: #fff; */
+}
+
+.error:hover + .invalid {
+    display: block !important;
+}
+
+::ng-deep .ng-select .ng-select-container {
+    border-radius: 2px !important ;
+    line-height: 1.5715 !important ;
+    min-height: 32px !important ;
+    height: 32px !important ;
+}
+
+::ng-deep .error .ng-select-container {
+    border: 1px solid #dc3545 !important;
+}

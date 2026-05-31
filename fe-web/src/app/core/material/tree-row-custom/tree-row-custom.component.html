@@ -1,0 +1,63 @@
+<ng-container *ngIf="parentExpanded">
+  <ng-container *ngFor="let item of items; let i = index">
+    <!-- render dòng hiện tại -->
+    <tr>
+      <td nzLeft>{{ item?.IndexChar || (i + 1) }}</td>
+
+      <td nzLeft
+          [style.padding-left.px]="level * 16"
+          [nzShowExpand]="!!item?.InverseParent?.length"
+          [(nzExpand)]="item.IsSelected"
+          (nzExpandChange)="Collapse(item, item.IsSelected)">
+        {{ item?.Title || item?.OrgName }}
+      </td>
+
+      <td nzLeft>{{ item?.Description }}</td>
+      <td nzAlign="center">{{ item?.RowName }}</td>
+
+      <td nzAlign="center">
+        <input-custom [(ngModel)]="item.PointStandard"
+                      [Placeholder]="''"
+                      [Type]="'NUMBER'"></input-custom>
+      </td>
+
+      <td nzAlign="center">
+        <input-custom [(ngModel)]="item.PointSelf"
+                      [Placeholder]="''"
+                      [Type]="'NUMBER'"></input-custom>
+      </td>
+
+      <td nzAlign="center">
+        <input-custom [(ngModel)]="item.PointTkv"
+                      [Placeholder]="''"
+                      [Type]="'NUMBER'"></input-custom>
+      </td>
+
+      <td nzAlign="center">
+        <input-custom [(ngModel)]="item.Explanation"
+                      [Placeholder]="'Giải trình'"
+                      [Type]="'TEXT'"></input-custom>
+      </td>
+    </tr>
+    <!-- render con đệ quy (nếu có) -->
+    <ng-container *ngIf="item?.InverseParent?.length">
+      <ng-container *ngTemplateOutlet="recursiveRows; context: {
+          $implicit: item.InverseParent,
+          level: level + 1,
+          parentExpanded: item.IsSelected
+        }">
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</ng-container>
+
+<!-- 🧩 Template đệ quy -->
+<ng-template #recursiveRows
+             let-items
+             let-level="level"
+             let-parentExpanded="parentExpanded">
+  <tree-row-custom [items]="items"
+                   [level]="level"
+                   [parentExpanded]="parentExpanded">
+  </tree-row-custom>
+</ng-template>

@@ -1,0 +1,152 @@
+/* Host fill toàn bộ chiều ngang */
+:host {
+  display: flex;
+  align-items: stretch;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.navbar-wrapper {
+  min-width: 0;
+}
+
+/* Marquee background layer */
+.marquee-bg {
+  z-index: 0;
+  background: #2563eb;          /* blue-600 — xanh primary, solid, không gradient */
+  display: flex;
+  align-items: center;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-text {
+  white-space: nowrap;
+  //color: rgba(255, 255, 255, 0.82);
+  color: white;
+  font-size: 14px;
+  // font-weight: 500;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding-right: 80px;
+}
+
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Action items đè lên marquee */
+.action-items {
+  z-index: 2;
+  background: #2563eb;          /* cùng màu → liền mạch */
+  padding-left: 14px;
+  padding-right: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Text trên nền xanh */
+.navbar-clock-text { color: rgba(255, 255, 255, 0.9); }
+.navbar-icon-text  { color: rgba(255, 255, 255, 0.75) !important; }
+.navbar-sub-text   { color: rgba(255, 255, 255, 0.55); }
+.navbar-main-text  { color: #ffffff; }
+
+/* Override Metronic bg-hover-light trên nền xanh */
+::ng-deep .action-items .btn-custom:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.navbar-user-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+  }
+}
+
+.navbar-guest-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.navbar-guest-btn {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 2px;
+  }
+}
+
+.navbar-guest-btn--secondary {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 22px rgba(15, 23, 42, 0.1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 28px rgba(15, 23, 42, 0.16);
+  }
+}
+
+.navbar-guest-btn--primary {
+  color: #1d4ed8;
+  background: linear-gradient(135deg, #ffffff, #eff6ff);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  &:hover {
+    color: #1e40af;
+    background: linear-gradient(135deg, #ffffff, #dbeafe);
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* Chuông màu vàng */
+::ng-deep .action-items .navbar-icon-text {
+  color: #facc15 !important;
+}
+
+@media (max-width: 767.98px) {
+  .navbar-guest-actions {
+    gap: 8px;
+    padding: 4px;
+  }
+
+  .navbar-guest-btn {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}

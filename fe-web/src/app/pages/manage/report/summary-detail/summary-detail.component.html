@@ -1,0 +1,176 @@
+<nz-spin [nzSpinning]="isLoading$ | async">
+
+  <!-- ── Top action bar -->
+  <div class="summary-detail-toolbar mb-3">
+    <div class="summary-detail-toolbar__left">
+      <button nz-button nzSize="small" (click)="GoBack()">
+        <app-fontawesome name="arrow-left" class="me-1"></app-fontawesome>Quay lại
+      </button>
+
+      <span class="fw-bold fs-6 ms-1">{{ isNew ? 'Tạo báo cáo mới' : (report?.Name || '—') }}</span>
+
+      <nz-tag *ngIf="!isNew" [nzColor]="getStatusConfig(report?.Status).Color" class="ms-1">
+        {{ getStatusConfig(report?.Status).Name }}
+      </nz-tag>
+    </div>
+
+    <div class="summary-detail-toolbar__right">
+      <button nz-button nzType="primary" nzSize="small"
+              [nzLoading]="isLoadingAction"
+              [disabled]="!canEdit"
+              (click)="SaveAll()">
+        <app-fontawesome name="floppy-disk" class="me-1"></app-fontawesome>Lưu
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Thông tin báo cáo-->
+  <div class="card mb-4">
+    <div class="card-header py-2">
+      <span class="fw-semibold">Thông tin báo cáo</span>
+    </div>
+    <div class="card-body">
+      <div nz-row [nzGutter]="[16, 12]">
+
+        <!-- Tên báo cáo -->
+        <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="12" [nzLg]="12">
+          <label class="form-label fw-semibold mb-1">
+            Tên báo cáo <span class="text-danger">*</span>
+          </label>
+          <input-custom [(ngModel)]="report.Name"
+                        [ErrorEntity]="GetErrors(report.Errors, 'Name')"
+                        [Placeholder]="'Nhập tên báo cáo'"
+                        [Type]="'TEXT'"
+                        [Disabled]="!canEdit">
+          </input-custom>
+        </div>
+
+        <!-- Loại báo cáo -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="4" [nzLg]="4">
+          <label class="form-label fw-semibold mb-1">Loại báo cáo</label>
+          <select-custom [bindValue]="'Id'"
+                         [bindLabel]="'Name'"
+                         [placeholder]="'Chọn loại'"
+                         [IsService]="false"
+                         [ListItem]="listTypeReport"
+                         [ErrorEntity]="GetErrors(report.Errors, 'TypeReport')"
+                         [disabled]="!canEdit"
+                         [initValue]="report.TypeReportCommon"
+                         [(ngModel)]="report.TypeReportCommon"
+                         (changeModel)="report.TypeReport = $event?.Id; report.Period = null; report.PeriodCommon = null">
+          </select-custom>
+        </div>
+
+        <!-- Kỳ -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="4" [nzLg]="4">
+          <label class="form-label fw-semibold mb-1">Kỳ</label>
+          <select-custom [bindValue]="'Id'"
+                         [bindLabel]="'Name'"
+                         [placeholder]="'Chọn kỳ'"
+                         [IsService]="false"
+                         [ListItem]="currentPeriodList"
+                         [ErrorEntity]="GetErrors(report.Errors, 'Period')"
+                         [disabled]="!canEdit || report.TypeReport === 3 || !report.TypeReport"
+                         [initValue]="report.PeriodCommon"
+                         [(ngModel)]="report.PeriodCommon"
+                         (changeModel)="report.Period = $event?.Id">
+          </select-custom>
+        </div>
+
+        <!-- Năm -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="4" [nzLg]="4">
+          <label class="form-label fw-semibold mb-1">Năm</label>
+          <select-custom [bindValue]="'Id'"
+                         [bindLabel]="'Name'"
+                         [placeholder]="'Chọn năm'"
+                         [IsService]="false"
+                         [ErrorEntity]="GetErrors(report.Errors, 'Year')"
+                         [ListItem]="listYears"
+                         [disabled]="!canEdit"
+                         [initValue]="report.YearCommon"
+                         [(ngModel)]="report.YearCommon"
+                         (changeModel)="report.Year = $event?.Id">
+          </select-custom>
+        </div>
+
+        <!-- Ghi chú -->
+        <div nz-col [nzSpan]="24">
+          <label class="form-label fw-semibold mb-1">Ghi chú</label>
+          <input-custom [(ngModel)]="report.Note"
+                        [Placeholder]="'Nhập ghi chú...'"
+                        [Type]="'TEXTAREA'"
+                        [Rows]="3"
+                        [Disabled]="!canEdit">
+          </input-custom>
+        </div>
+
+        <!-- <div nz-col [nzSpan]="24" *ngIf="report?.SubmittedAt">
+          <div class="alert alert-info py-2 mb-0 small">
+            <app-fontawesome name="circle-check" class="me-1"></app-fontawesome>
+            Đã nộp bởi <strong>{{ report.SubmittedBy }}</strong>
+            lúc {{ report.SubmittedAt | date:'dd/MM/yyyy HH:mm' }}
+          </div>
+        </div> -->
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Bảng số liệu -->
+  <div class="card">
+    <div class="card-header py-2 summary-detail-table-toolbar">
+      <div class="summary-detail-table-toolbar__actions">
+        <button nz-button nzType="primary" nzSize="small"
+                [disabled]="!canSynthesize"
+                [nzLoading]="isLoadingAction"
+                nz-tooltip="{{ canSynthesize ? 'Tổng hợp số liệu từ hệ thống' : 'Không thể tổng hợp sau khi đã nộp' }}"
+                (click)="Synthesize()">
+          <app-fontawesome name="aperture"></app-fontawesome>
+        </button>
+        <nz-input-group [nzSuffix]="suffixSearch" style="max-width:260px">
+          <input nz-input nzSize="small" type="text" [(ngModel)]="detailFilter"
+                 placeholder="Tìm chỉ tiêu..." />
+        </nz-input-group>
+        <ng-template #suffixSearch>
+          <span nz-icon nzType="search"></span>
+        </ng-template>
+      </div>
+    </div>
+    <div class="card-body p-0 summary-detail-table-wrap">
+      <nz-table #detailTable
+                nzSize="small"
+                nzBordered
+                [nzData]="filteredDetails"
+                [nzFrontPagination]="false"
+                [nzShowPagination]="false"
+                [nzScroll]="detailTableScroll"
+                class="summary-detail-table">
+        <thead>
+          <tr>
+            <th nzWidth="60px" nzAlign="center">STT</th>
+            <th nzWidth="280px">Chỉ tiêu</th>
+            <th nzWidth="140px" nzAlign="right">Giá trị</th>
+            <th nzWidth="100px" nzAlign="center">Đơn vị</th>
+            <th nzWidth="400px">Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of filteredDetails; let i = index">
+            <td nzAlign="center">{{ i + 1 }}</td>
+            <td [innerHTML]="d.IndicatorName | highlight: detailFilter"></td>
+            <td nzAlign="center" class="fw-semibold">{{ d.Value | number }}</td>
+            <td nzAlign="center" class="text-muted">{{ d.Unit }}</td>
+            <td>
+              <input-custom [(ngModel)]="d.Note"
+                            [Placeholder]="'Nhập ghi chú...'"
+                            [Type]="'TEXT'"
+                            [Disabled]="!canEdit || report?.Status === 1 || report?.Status === 2 || report?.Status === -1">
+              </input-custom>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+
+</nz-spin>

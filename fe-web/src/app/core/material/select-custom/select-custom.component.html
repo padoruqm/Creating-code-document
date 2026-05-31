@@ -1,0 +1,32 @@
+<nz-select style="width: 100%;"
+           [name]="labelNG"
+           #labelNG="ngModel"
+           [compareWith]="compareFn"
+           [(ngModel)]="value"
+           [bindLabel]="bindLabel"
+           [bindValue]="bindValue"
+           [selectedItems]="selectedItems"
+           [nzAllowClear]="clearable"
+           (nzOnSearch)="onSearch($event)"
+           (nzOpen)="onOpen()"
+           nz-tooltip
+           [nzPlaceHolder]="placeholder"
+           [nzMode]="multiple?'multiple':'default'"
+           [nzDisabled]="disabled"
+           (nzScrollToBottom)="onScrollToEnd()"
+           [nzLoading]="isLoading"
+           (nzFocus)="focus.emit($event); onTouched();"
+           (ngModelChange)="onChange($event)"
+           [nzNotFoundContent]="'Không có dữ liệu'"
+           [ngClass]="{'error': ErrorEntity !== null}"
+           (nzOpenChange)="onOpen()"
+           nzShowSearch>
+  <nz-option *ngFor="let o of listBuffer"
+             [nzValue]="o"
+             [nzLabel]="o[bindLabel]"
+             nz-tooltip
+             nzTooltipTitle="{{o[bindLabel]}}">
+  </nz-option>
+</nz-select>
+<span style="color:rgba(220, 53, 69, 0.8); position: relative;"
+      *ngIf="ErrorEntity">{{ErrorEntity}}</span>

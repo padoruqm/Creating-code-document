@@ -1,0 +1,12 @@
+.message-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  /* số dòng tối đa */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  /* optional */
+  line-height: 1.5;
+  max-height: calc(1.5em * 3);
+}

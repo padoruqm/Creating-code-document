@@ -1,0 +1,261 @@
+<div class="container-xxl py-6">
+
+  <ng-container *ngIf="currentUser; else notLoggedIn">
+
+    <div class="card mb-5 shadow-sm overflow-hidden profile-shell">
+      <div class="profile-cover">
+        <div class="profile-cover__badge">Trang cá nhân</div>
+      </div>
+
+      <div class="card-body profile-shell__body">
+        <div class="profile-hero">
+          <div class="profile-avatar-wrapper">
+            <div class="profile-avatar">
+              <img *ngIf="currentUser.AvatarUrl"
+                   [src]="currentUser.AvatarUrl"
+                   alt="avatar"
+                   class="w-100 h-100 object-fit-cover" />
+              <div *ngIf="!currentUser.AvatarUrl"
+                   class="w-100 h-100 d-flex align-items-center justify-content-center">
+                <span class="fw-bold profile-avatar__initial">
+                  {{ currentUser.FullName?.charAt(0) | uppercase }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-hero__main">
+            <div class="profile-hero__top">
+              <div class="profile-hero__content">
+                <div class="profile-hero__eyebrow">Hồ sơ cá nhân</div>
+                <h3 class="profile-hero__name">{{ currentUser.FullName || 'Người dùng hệ thống' }}</h3>
+                <div class="profile-hero__subline">
+                  <span class="profile-hero__handle">&#64;{{ currentUser.UserName || 'user' }}</span>
+                  <span class="profile-hero__dot"></span>
+                  <span class="profile-hero__email">{{ currentUser.Email || '—' }}</span>
+                </div>
+              </div>
+
+              <div class="profile-hero__actions" *ngIf="!isEditing">
+                <button nz-button nzType="primary" nzSize="small" (click)="startEdit()">
+                  <app-fontawesome name="pen" class="me-1"></app-fontawesome>Chỉnh sửa hồ sơ
+                </button>
+              </div>
+            </div>
+
+            <div class="profile-hero__meta">
+              <span class="profile-pill">
+                <app-fontawesome name="shield-halved"></app-fontawesome>
+                {{ currentUser.IsAdmin ? 'Quản trị viên' : 'Người dùng' }}
+              </span>
+              <span class="profile-pill">
+                <app-fontawesome name="phone"></app-fontawesome>
+                {{ currentUser.PhoneNumber || 'Chưa cập nhật số điện thoại' }}
+              </span>
+              <span class="profile-pill" [ngClass]="currentUser.IsLock ? 'profile-pill--danger' : 'profile-pill--success'">
+                <app-fontawesome [name]="currentUser.IsLock ? 'lock' : 'circle-check'"></app-fontawesome>
+                {{ currentUser.IsLock ? 'Đã khóa' : 'Đang hoạt động' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="!isEditing">
+      <div class="profile-content-grid">
+        <div class="card shadow-sm h-100 profile-detail-card">
+          <div class="card-header border-0 pt-5 pb-2 bg-transparent">
+            <h6 class="card-title fw-bold mb-0 profile-section-title">
+                <app-fontawesome name="user" class="text-primary me-2"></app-fontawesome>Thông tin cá nhân
+            </h6>
+        </div>
+          <div class="card-body pt-3">
+            <div class="profile-list">
+              <div class="profile-list__item">
+                <span class="profile-list__label">Họ và tên</span>
+                <span class="profile-list__value">{{ currentUser.FullName || '—' }}</span>
+              </div>
+              <div class="profile-list__item">
+                <span class="profile-list__label">Ngày sinh</span>
+                <span class="profile-list__value">
+                  {{ currentUser.Birthday ? (currentUser.Birthday | date:'dd/MM/yyyy') : '—' }}
+                </span>
+              </div>
+              <div class="profile-list__item">
+                <span class="profile-list__label">Giới tính</span>
+                <span class="profile-list__value">
+                  {{ currentUser.SexId === true ? 'Nam' : currentUser.SexId === false ? 'Nữ' : '—' }}
+                </span>
+              </div>
+              <div class="profile-list__item profile-list__item--full">
+                <span class="profile-list__label">Địa chỉ</span>
+                <span class="profile-list__value">{{ currentUser.Address || 'Chưa cập nhật địa chỉ' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm h-100 profile-detail-card">
+          <div class="card-header border-0 pt-5 pb-2 bg-transparent">
+            <h6 class="card-title fw-bold mb-0 profile-section-title">
+                <app-fontawesome name="id-card" class="text-primary me-2"></app-fontawesome>Thông tin tài khoản
+            </h6>
+        </div>
+          <div class="card-body pt-3">
+            <div class="profile-list">
+              <div class="profile-list__item">
+                <span class="profile-list__label">Tên đăng nhập</span>
+                <span class="profile-list__value">{{ currentUser.UserName || '—' }}</span>
+              </div>
+              <div class="profile-list__item">
+                <span class="profile-list__label">Mã người dùng</span>
+                <span class="profile-list__value">{{ currentUser.Code || '—' }}</span>
+              </div>
+              <div class="profile-list__item profile-list__item--full">
+                <span class="profile-list__label">Email</span>
+                <span class="profile-list__value">{{ currentUser.Email || '—' }}</span>
+              </div>
+              <div class="profile-list__item">
+                <span class="profile-list__label">Số điện thoại</span>
+                <span class="profile-list__value">{{ currentUser.PhoneNumber || '—' }}</span>
+              </div>
+              <div class="profile-list__item">
+                <span class="profile-list__label">Trạng thái</span>
+                <span class="profile-list__value">
+                  <span class="profile-pill" [ngClass]="currentUser.IsLock ? 'profile-pill--danger' : 'profile-pill--success'">
+                    <app-fontawesome [name]="currentUser.IsLock ? 'lock' : 'circle-check'"></app-fontawesome>
+                    {{ currentUser.IsLock ? 'Đã khóa' : 'Đang hoạt động' }}
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="isEditing">
+      <div class="card shadow-sm profile-edit-card">
+        <div class="card-header border-0 pt-5 d-flex align-items-center flex-wrap gap-3 bg-transparent">
+          <h5 class="card-title fw-bold mb-0 profile-section-title">
+            <app-fontawesome name="pen-to-square" class="text-primary me-2"></app-fontawesome>Chỉnh sửa hồ sơ
+          </h5>
+          <button nz-button nzType="default" nzSize="small" class="ms-auto"
+                  (click)="cancelEdit()" [disabled]="isSaving">
+            <app-fontawesome name="xmark" class="me-1"></app-fontawesome>Hủy
+          </button>
+        </div>
+        <div class="card-body">
+
+          <div class="profile-upload-panel d-flex align-items-center gap-4 mb-5 pb-4 border-bottom">
+            <div class="profile-avatar-sm position-relative">
+              <img *ngIf="avatarPreview || editForm.AvatarUrl"
+                   [src]="avatarPreview || editForm.AvatarUrl"
+                   alt="avatar"
+                   class="w-100 h-100 object-fit-cover" />
+              <div *ngIf="!avatarPreview && !editForm.AvatarUrl"
+                   class="w-100 h-100 d-flex align-items-center justify-content-center">
+                <span class="fw-bold fs-3 text-primary">
+                  {{ editForm.FullName?.charAt(0) | uppercase }}
+                </span>
+              </div>
+              <nz-spin *ngIf="isUploadingAvatar" nzSimple
+                       class="position-absolute top-50 start-50 translate-middle">
+              </nz-spin>
+            </div>
+            <div>
+              <div class="fw-semibold text-gray-700 mb-1">Ảnh đại diện</div>
+              <label class="btn btn-sm btn-light-primary mb-1" [class.disabled]="isUploadingAvatar">
+                <app-fontawesome name="camera" class="me-1"></app-fontawesome>
+                {{ isUploadingAvatar ? 'Đang upload...' : 'Chọn ảnh' }}
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+                       class="d-none" (change)="onAvatarSelected($event)"
+                       [disabled]="isUploadingAvatar" />
+              </label>
+              <div class="text-muted fs-8">JPG, PNG, WEBP. Tối đa 5MB.</div>
+            </div>
+          </div>
+
+          <!-- Form fields -->
+          <div class="row g-4">
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Họ và tên</label>
+              <nz-input-group [nzPrefix]="prefixUser">
+                <input nz-input [(ngModel)]="editForm.FullName" placeholder="Nhập họ và tên" />
+              </nz-input-group>
+              <ng-template #prefixUser>
+                <app-fontawesome name="user" class="text-primary"></app-fontawesome>
+              </ng-template>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Số điện thoại</label>
+              <nz-input-group [nzPrefix]="prefixPhone">
+                <input nz-input [(ngModel)]="editForm.PhoneNumber" placeholder="Nhập số điện thoại" />
+              </nz-input-group>
+              <ng-template #prefixPhone>
+                <app-fontawesome name="phone" class="text-primary"></app-fontawesome>
+              </ng-template>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Email</label>
+              <nz-input-group [nzPrefix]="prefixEmail">
+                <input nz-input [(ngModel)]="editForm.Email" placeholder="Nhập email" />
+              </nz-input-group>
+              <ng-template #prefixEmail>
+                <app-fontawesome name="envelope" class="text-primary"></app-fontawesome>
+              </ng-template>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Ngày sinh</label>
+              <nz-date-picker style="width:100%" nzFormat="dd/MM/yyyy"
+                              [(ngModel)]="editForm.Birthday"
+                              nzPlaceHolder="Chọn ngày sinh">
+              </nz-date-picker>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Giới tính</label>
+              <div class="pt-2">
+                <nz-radio-group [(ngModel)]="editForm.SexId">
+                  <label nz-radio [nzValue]="true">Nam</label>
+                  <label nz-radio [nzValue]="false">Nữ</label>
+                </nz-radio-group>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold">Địa chỉ</label>
+              <textarea nz-input [(ngModel)]="editForm.Address" placeholder="Nhập địa chỉ"
+                        [nzAutosize]="{ minRows: 2, maxRows: 4 }">
+              </textarea>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-3 mt-5 pt-4 border-top">
+            <button nz-button nzType="default" (click)="cancelEdit()" [disabled]="isSaving">
+              Hủy
+            </button>
+            <button nz-button nzType="primary" (click)="saveProfile()" [nzLoading]="isSaving">
+              <app-fontawesome name="floppy-disk" class="me-1"></app-fontawesome>Lưu thay đổi
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </ng-container>
+
+  <ng-template #notLoggedIn>
+    <div class="d-flex flex-column align-items-center py-20 text-center">
+      <app-fontawesome name="lock" class="fs-1 text-muted mb-4"></app-fontawesome>
+      <h4 class="fw-bold text-gray-600 mb-2">Bạn chưa đăng nhập</h4>
+      <p class="text-muted">Vui lòng đăng nhập để xem thông tin hồ sơ.</p>
+      <a routerLink="/auth/login" class="btn btn-primary mt-2">Đăng nhập</a>
+    </div>
+  </ng-template>
+
+</div>

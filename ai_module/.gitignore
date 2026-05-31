@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+HUONG_DAN_DEPLOY_SERVER.md
+HUONG_DAN_TRAIN_KAGGLE.txt
+HUONG_DAN.txt
+kaggle_train_codellama_ast_vi.ipynb
+kaggle_train_vip_final.ipynb

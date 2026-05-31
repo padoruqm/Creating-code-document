@@ -1,0 +1,46 @@
+.sidebar-menu-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #ffffff;
+  padding-top: 4px;
+}
+
+.sidebar-menu-sticky::after {
+  content: '';
+  display: block;
+  height: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.sidebar-session-label {
+  letter-spacing: 0.5px;
+}
+
+.session-item {
+  transition: background 0.15s;
+  border-radius: 6px;
+
+  &:hover {
+    background: rgba(22, 119, 255, 0.06);
+
+    .session-delete-btn {
+      opacity: 1;
+    }
+  }
+}
+
+.session-delete-btn {
+  opacity: 0;
+  transition: opacity 0.15s;
+
+  &:hover {
+    color: #ff4d4f !important;
+  }
+}
+
+.session-active > .session-item {
+  background: rgba(22, 119, 255, 0.1);
+  color: #1677ff;
+}

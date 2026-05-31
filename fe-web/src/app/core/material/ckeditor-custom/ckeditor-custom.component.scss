@@ -1,0 +1,81 @@
+::ng-deep .error_border-color>span {
+  border-color: #f5222d;
+  border: solid 1px #f5222d !important;
+}
+
+.error_border-color {
+  border: 1px solid #f5222d;
+}
+
+@import 'ckeditor5/ckeditor5.css';
+// @import 'ckeditor5-premium-features/ckeditor5-premium-features.css';
+
+:root {
+  --ck-content-font-family: 'Arial', sans-serif;
+  --ck-sidebar-width: 270px;
+}
+
+.ckeditor-wrapper {
+  position: relative;
+  font-family: var(--ck-content-font-family);
+
+  .main-container {
+    width: 100%;
+  }
+
+  .editor-container {
+    &__editor-wrapper {
+      display: flex;
+      width: 100%;
+    }
+
+    &__sidebar {
+      min-width: var(--ck-sidebar-width);
+      max-width: var(--ck-sidebar-width);
+      margin-top: 28px;
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+
+    &__editor {
+      flex: 1;
+      min-width: 0;
+
+      .ck-editor__editable {
+        min-height: v-bind(height);
+      }
+
+      .ck-editor__editable[contenteditable="false"] {
+        background: #f5f5f5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .editor_container__word-count {
+    .ck-word-count {
+      display: flex;
+      height: 20px;
+      gap: var(--ck-spacing-small);
+      justify-content: flex-end;
+      font-size: var(--ck-font-size-base);
+      padding: var(--ck-spacing-small) var(--ck-spacing-standard);
+      border: 1px solid var(--ck-color-base-border);
+      border-radius: var(--ck-border-radius);
+      border-top: none;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+
+  .read-only-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #999;
+  }
+}

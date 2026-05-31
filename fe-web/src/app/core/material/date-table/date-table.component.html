@@ -1,0 +1,93 @@
+<div class="validation-div"
+     *ngIf="type!='month'&&type!='week'&&type!='datetime'&&!isEdit">
+  <nz-date-picker #inputRef
+                  [(ngModel)]="value"
+                  style="width: 100%;"
+                  [ngClass]="{'error_border-color': ErrorEntity}"
+                  [disabled]="disabled"
+                  [nzFormat]="format"
+                  [nzMode]="type"
+                  [nzOpen]="!isEdit"
+                  (nzOnOpenChange)="onChange($event)"
+                  (blur)="onBlur(value)"
+                  [nzAllowClear]="clear"
+                  [nzPlaceHolder]="placeholder"
+                  [nzDisabledDate]="disabledDate"
+                  (ngModelChange)="onChange($event)"
+                  (nzOnClear)="onChange(null)"></nz-date-picker>
+  <span style="color:rgba(220, 53, 69, 0.8)"
+        *ngIf="ErrorEntity">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="type==='month'&&!isEdit">
+  <nz-date-picker #inputRef
+                  [(ngModel)]="value"
+                  style="width: 100%;"
+                  [ngClass]="{'error_border-color': ErrorEntity}"
+                  [disabled]="disabled"
+                  [nzFormat]="'MM/yyyy'"
+                  [nzMode]="type"
+                  [nzOpen]="!isEdit"
+                  (blur)="onBlur(value)"
+                  [nzPlaceHolder]="placeholder"
+                  [nzDisabledDate]="disabledDate"
+                  (ngModelChange)="onChange($event)"
+                  (nzOnClear)="onChange(null)"></nz-date-picker>
+  <span style="color:rgba(220, 53, 69, 0.8)"
+        *ngIf="ErrorEntity&&!isCell">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="type==='week'&&!isEdit">
+  <nz-date-picker #inputRef
+                  [(ngModel)]="value"
+                  style="width: 100%;"
+                  [ngClass]="{'error_border-color': ErrorEntity}"
+                  [disabled]="disabled"
+                  [nzFormat]="'ww/yyyy'"
+                  [nzMode]="type"
+                  [nzOpen]="!isEdit"
+                  (blur)="onBlur(value)"
+                  [nzPlaceHolder]="placeholder"
+                  [nzDisabledDate]="disabledDate"
+                  (ngModelChange)="onChange($event)"
+                  (nzOnClear)="onChange(null)"></nz-date-picker>
+  <span style="color:rgba(220, 53, 69, 0.8)"
+        *ngIf="ErrorEntity&&!isCell">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="type==='datetime'&&!isEdit">
+  <nz-date-picker #inputRef
+                  [(ngModel)]="value"
+                  style="width: 100%;"
+                  [ngClass]="{'error_border-color': ErrorEntity}"
+                  [disabled]="disabled"
+                  [nzShowTime]="true"
+                  [nzFormat]="'yyyy-MM-dd HH:mm:ss'"
+                  [nzMode]="type"
+                  [nzOpen]="!isEdit"
+                  (blur)="onBlur(value)"
+                  [nzPlaceHolder]="placeholder"
+                  [nzDisabledDate]="disabledDate"
+                  (ngModelChange)="onChange($event)"
+                  (nzOnClear)="onChange(null)"></nz-date-picker>
+  <span style="color:rgba(220, 53, 69, 0.8)"
+        *ngIf="ErrorEntity&&!isCell">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="value&&isEdit"
+     (click)="enableEdit()">
+  {{type!='month'&&type!='week'&&type!='datetime' ?(value|date:'dd/MM/yyyy'):
+  type==='month'?(value|date:'MM/yyyy'):
+  type==='week'?(value|date:'ww/yyyy'):
+  type==='datetime'?(value|date:'yyyy-MM-dd HH:mm:ss'): '' }}
+</div>
+<div class="validation-placeholder"
+     *ngIf="!value&&isEdit"
+     (click)="enableEdit()">
+  {{placeholder?placeholder:
+  type!='month'&&type!='week'&&type!='datetime' ?'dd/MM/yyyy':
+  type==='month'?'MM/yyyy':
+  type==='week'?'ww/yyyy':
+  type==='datetime'?'yyyy-MM-dd HH:mm:ss': 'dd/MM/yyyy'
+  }}
+</div>

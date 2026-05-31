@@ -1,0 +1,10 @@
+<!-- <span [class]="'fa-'+ type + 'fa-' + name + class ? ' ' + class : ''"
+      [style.color]="color"
+      [style.background-color]="background"></span> -->
+<span [ngClass]="['fa-' + type, 'fa-' + name, class || '']"
+      [ngStyle]="{ 'color': color, 'background-color': background }">
+</span>
+<!-- <span class="fa-{{ type }} fa-{{ name }} {{ class || '' }}"
+      [style.color]="color"
+      [style.background-color]="background">
+</span> -->

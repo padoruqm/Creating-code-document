@@ -1,0 +1,27 @@
+<!--begin::Logo-->
+<a routerLink="/home-chat"
+   class="logo-link d-flex align-items-center justify-content-center w-100 h-100 px-3">
+  <!-- Full logo: visible when sidebar is expanded, hidden when minimized -->
+  <img alt="Logo"
+       src="./assets/media/logos/logo.svg"
+       class="logo-img app-sidebar-logo-default" />
+  <!-- Icon logo: hidden when expanded, visible when sidebar is minimized -->
+  <img alt="Logo"
+       src="./assets/media/logos/logo_custom_trimmed.png"
+       class="logo-img-icon app-sidebar-logo-minimize" />
+</a>
+<!--end::Logo-->
+
+<ng-container *ngIf="toggleEnabled">
+  <!--begin::Sidebar toggle-->
+  <div id="kt_app_sidebar_toggle"
+       class="app-sidebar-toggle btn btn-icon btn-shadow btn-sm btn-color-muted btn-active-color-primary body-bg h-30px w-30px position-absolute top-50 start-100 translate-middle rotate"
+       [ngClass]="toggleButtonClass"
+       data-kt-toggle="true"
+       [attr.data-kt-toggle-state]="toggleState"
+       data-kt-toggle-target="body"
+       [attr.data-kt-toggle-name]="toggleAttr">
+    <app-fontawesome name="angles-left" class="rotate-180"></app-fontawesome>
+  </div>
+  <!--end::Sidebar toggle-->
+</ng-container>

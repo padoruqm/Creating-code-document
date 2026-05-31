@@ -1,0 +1,50 @@
+# =========================
+# Environment / Secrets
+# =========================
+.env
+ai_module/.env
+
+# =========================
+# Backend (.NET)
+# =========================
+
+# Visual Studio local files (không commit)
+api/.vs/
+
+# Build
+api/**/bin/
+api/**/obj/
+
+# Logs
+api/**/*.log
+
+# User files
+*.user
+*.suo
+*.rsuser
+
+# Publish
+api/**/publish/
+
+# =========================
+# AppSettings / Secrets
+# =========================
+
+# Ignore all env configs
+api/**/appsettings.*.json
+api/**/appsettings.json
+
+# Keep base config
+!api/**/appsettings.example.json
+
+
+.history
+
+file_command_CSDL
+
+CLAUDE.md
+
+hand.txt
+
+run_project.sh
+

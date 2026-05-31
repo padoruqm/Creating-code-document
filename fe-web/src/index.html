@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <base href="/" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1" />
+  <!-- <link rel="shortcut icon"
+        href="./assets/media/logos/favicon.ico" /> -->
+  <link rel="shortcut icon"
+        href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+  <!-- SPLASH SCREEN-->
+  <link rel="stylesheet"
+        id="layout-styles-anchor"
+        href="./assets/splash-screen.css" />
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"
+        integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn"
+        crossorigin="anonymous">
+  <!-- The loading of KaTeX is deferred to speed up page rendering -->
+  <script defer
+          src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"
+          integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx"
+          crossorigin="anonymous"></script>
+</head>
+
+<body root
+      id="kt_body"
+      class="mat-typography">
+  <!-- <body root id="kt_body" class="mat-typography" direction="rtl" dir="rtl" style="direction: rtl"></body> -->
+  <!--begin::Theme mode setup on page load-->
+  <!-- <script>
+    if (document.documentElement) {
+      var defaultThemeMode = "system";
+
+      var hasKTName = document.body.hasAttribute("data-kt-name");
+      var lsKey = "kt_" + (hasKTName ? name + "_" : "") + "theme_mode_value"
+      var themeMode = localStorage.getItem(lsKey);
+      if (!themeMode) {
+        if (defaultThemeMode === "system") {
+          themeMode =
+            window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        } else {
+          themeMode = defaultThemeMode;
+        }
+      }
+
+      document.documentElement.setAttribute("data-bs-theme", themeMode);
+    }
+  </script> -->
+  <!--end::Theme mode setup on page load-->
+  <div id="splash-screen"
+       class="splash-screen">
+    <img src="./assets/media/logos/logo_custom.png"
+         alt="DQSOFT logo" />
+    <span>Loading ...</span>
+  </div>
+</body>
+
+</html>

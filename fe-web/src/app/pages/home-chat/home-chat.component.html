@@ -1,0 +1,223 @@
+<div class="chat-page d-flex flex-column h-100">
+
+  <!-- Header -->
+  <div class="chat-header d-flex align-items-center px-4 py-3 border-bottom">
+    <div class="d-flex align-items-center gap-2 chat-header__title">
+      <app-fontawesome name="robot" class="text-primary fs-4"></app-fontawesome>
+      <span class="fw-bold fs-5">AI Documentation Generator</span>
+    </div>
+    <div class="ms-auto d-flex align-items-center gap-2 chat-header__user">
+      <ng-container *ngIf="isLoggedIn; else guestBadge">
+        <span class="badge bg-success">
+          <app-fontawesome name="user" class="me-1"></app-fontawesome>
+          {{ currentUser?.FullName || currentUser?.UserName }}
+        </span>
+      </ng-container>
+      <ng-template #guestBadge>
+        <span class="badge bg-secondary">
+          <app-fontawesome name="user-secret" class="me-1"></app-fontawesome>Khách
+        </span>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <ng-container *ngIf="!sessionId">
+    <div class="d-flex flex-column align-items-center justify-content-center flex-grow-1 text-muted">
+      <app-fontawesome name="comments" class="fs-1 mb-3 opacity-25"></app-fontawesome>
+      <p class="fs-5">Chọn cuộc trò chuyện hoặc bấm <strong>New Chat</strong> để bắt đầu</p>
+      <ng-container *ngIf="!isLoggedIn">
+        <p class="fs-7 text-muted">
+          Đang dùng với tư cách <strong>Khách</strong>.
+          <a routerLink="/auth/login" class="text-primary">Đăng nhập</a> để lưu lịch sử lâu dài hơn.
+        </p>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <!-- Chat area -->
+  <ng-container *ngIf="sessionId">
+
+    <div class="chat-messages flex-grow-1 overflow-auto px-4 py-3"
+         [class.chat-messages--with-floating-input]="hasConversation"
+         #messageContainer>
+
+      <ng-container *ngIf="isLoading">
+        <div class="d-flex justify-content-center py-4">
+          <nz-spin nzSimple></nz-spin>
+        </div>
+      </ng-container>
+
+      <ng-container *ngFor="let msg of messages">
+
+        <!-- User message -->
+        <div *ngIf="msg.Role === 'user'" class="d-flex justify-content-end mb-3">
+          <div class="chat-bubble chat-bubble-user">
+            <div *ngIf="msg.FileName" class="d-flex align-items-center gap-2 mb-1">
+              <app-fontawesome name="file-code" class="text-warning"></app-fontawesome>
+              <a *ngIf="msg.FilePath; else plainName"
+                 [href]="msg.FilePath" target="_blank"
+                 class="text-white fw-semibold text-decoration-underline small">
+                {{ msg.FileName }}
+              </a>
+              <ng-template #plainName>
+                <span class="fw-semibold small">{{ msg.FileName }}</span>
+              </ng-template>
+            </div>
+            <div>{{ msg.Content }}</div>
+            <div class="chat-time text-end">{{ msg.CreatedAt | date:'HH:mm' }}</div>
+          </div>
+        </div>
+
+        <!-- Assistant message -->
+        <div *ngIf="msg.Role === 'assistant'" class="d-flex justify-content-start mb-3">
+          <div class="chat-avatar me-2">
+            <app-fontawesome name="robot"></app-fontawesome>
+          </div>
+          <div class="chat-bubble chat-bubble-assistant">
+
+            <!-- Nội dung tài liệu (text preview) -->
+            <pre class="doc-content mb-0">{{ msg.Content }}</pre>
+
+            <!-- Document card — chỉ hiện khi có file đính kèm -->
+            <div *ngIf="msg.FilePath" class="doc-card mt-3">
+              <div class="doc-card-header d-flex align-items-center gap-2">
+                <app-fontawesome [name]="GetDocIcon(msg)" class="doc-type-icon"
+                                 [style.color]="GetDocColor(msg)"></app-fontawesome>
+                <span class="doc-filename flex-grow-1 text-truncate" [title]="msg.FileName">
+                  {{ msg.FileName }}
+                </span>
+              </div>
+              <div class="doc-card-actions d-flex gap-2 mt-2 flex-wrap">
+
+                <!-- Xem trước -->
+                <button *ngIf="GetDocType(msg) === 'pdf' || GetDocType(msg) === 'docx' || GetDocType(msg) === 'md'"
+                        nz-button nzType="default" nzSize="small"
+                        (click)="ShowPreview(msg)">
+                  <app-fontawesome name="eye" class="me-1"></app-fontawesome>Xem trước
+                </button>
+
+                <!-- Tải về -->
+                <button nz-button nzType="primary" nzSize="small"
+                        (click)="DownloadFile(msg)">
+                  <app-fontawesome name="download" class="me-1"></app-fontawesome>Tải về
+                </button>
+
+              </div>
+            </div>
+
+            <div class="chat-time mt-2">{{ msg.CreatedAt | date:'HH:mm' }}</div>
+          </div>
+        </div>
+
+      </ng-container>
+
+      <!-- Typing indicator -->
+      <div *ngIf="isSending" class="d-flex justify-content-start mb-3">
+        <div class="chat-avatar me-2">
+          <app-fontawesome name="robot"></app-fontawesome>
+        </div>
+        <div class="chat-bubble chat-bubble-assistant">
+          <span class="typing-dots"><span></span><span></span><span></span></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Input area -->
+    <div class="chat-input-area border-top px-4 pt-3 pb-3"
+         [class.chat-input-area--floating]="hasConversation">
+
+      <div *ngIf="limitNotice" class="limit-banner mb-3">
+        <div class="limit-banner__icon">
+          <app-fontawesome name="clock" class="text-warning"></app-fontawesome>
+        </div>
+        <div class="limit-banner__body">
+          <div class="limit-banner__title">{{ limitMessage }}</div>
+          <div class="limit-banner__meta">
+            <span *ngIf="limitNotice.RetryAtUtc">Mở lại lúc {{ limitNotice.RetryAtUtc | date:'HH:mm dd/MM' }}</span>
+            <span *ngIf="limitNotice.Limit">Giới hạn {{ GetLimitTypeLabel(limitNotice.LimitType) }}: {{ limitNotice.Limit }}</span>
+            <span *ngIf="limitNotice.Used !== null && limitNotice.Used !== undefined">Đã dùng {{ limitNotice.Used }}</span>
+            <span *ngIf="limitNotice.MaxFileSizeMb">Tối đa {{ limitNotice.MaxFileSizeMb }} MB</span>
+          </div>
+        </div>
+        <a *ngIf="limitNotice.RequiresLogin && !isLoggedIn"
+           routerLink="/auth/login"
+           class="limit-banner__action">
+          Đăng nhập
+        </a>
+      </div>
+
+      <!-- Document type selector -->
+      <div class="d-flex align-items-center gap-2 mb-2 chat-input-area__top">
+        <span class="text-muted small fw-semibold">Định dạng đầu ra:</span>
+        <nz-radio-group [(ngModel)]="documentType" nzSize="small" class="chat-doc-type-group">
+          <label *ngFor="let opt of docTypeOptions" nz-radio [nzValue]="opt.value"
+                 class="doc-type-radio"
+                 [class.doc-type-radio--active]="documentType === opt.value"
+                 [style.--opt-color]="opt.color"
+                 [style.--opt-bg]="opt.bg">
+            <app-fontawesome [name]="opt.faIcon" class="me-1"
+                             [style.color]="opt.color"></app-fontawesome>
+            {{ opt.label }}
+          </label>
+        </nz-radio-group>
+      </div>
+
+      <!-- File picker + send -->
+      <div class="d-flex align-items-center gap-3 chat-input-area__bottom">
+        <div class="flex-grow-1 chat-input-area__picker">
+          <div class="file-pick-area d-flex align-items-center gap-2 border rounded px-3 py-2"
+               (click)="fileInput.click()">
+            <app-fontawesome name="file-upload" class="text-primary"></app-fontawesome>
+            <span *ngIf="!selectedFileName" class="text-muted">Chọn file .py cần tạo tài liệu...</span>
+            <span *ngIf="selectedFileName" class="fw-semibold text-primary">
+              <app-fontawesome name="file-code" class="me-1 text-warning"></app-fontawesome>
+              {{ selectedFileName }}
+            </span>
+          </div>
+          <input #fileInput type="file" accept=".py" style="display:none"
+                 (change)="OnFileSelected($event)" />
+        </div>
+
+        <button *ngIf="selectedFileName" nz-button nzType="default" nzSize="default"
+                class="chat-input-area__clear"
+                nz-tooltip="Bỏ chọn file" (click)="ClearFile()">
+          <app-fontawesome name="xmark"></app-fontawesome>
+        </button>
+
+        <button nz-button nzType="primary" nzSize="default"
+                class="chat-input-area__send"
+                [nzLoading]="isSending"
+                [disabled]="!selectedFile || isSending"
+                (click)="GenerateDocument()">
+          <app-fontawesome name="paper-plane" class="me-1"></app-fontawesome>Tạo tài liệu
+        </button>
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>
+
+<!-- Preview Modal -->
+<nz-modal
+  [(nzVisible)]="previewVisible"
+  [nzTitle]="previewTitle"
+  nzWidth="85vw"
+  [nzFooter]="null"
+  (nzOnCancel)="ClosePreview()">
+  <ng-container *nzModalContent>
+    <pre *ngIf="previewMarkdown; else filePreview"
+         class="preview-markdown">{{ previewMarkdown }}</pre>
+    <ng-template #filePreview>
+      <iframe *ngIf="previewUrl"
+              [src]="previewUrl"
+              class="preview-iframe"
+              frameborder="0"
+              allowfullscreen>
+      </iframe>
+    </ng-template>
+  </ng-container>
+</nz-modal>

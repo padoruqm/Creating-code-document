@@ -1,0 +1,210 @@
+<form class="form w-100"
+      novalidate="novalidate"
+      id="kt_login_signup_form"
+      [formGroup]="form"
+      (ngSubmit)="submit()">
+  <!--begin::Heading-->
+  <div class="text-center mb-5">
+    <h1 class="text-gray-900 fw-bolder mb-3">
+      ĐĂNG KÝ TÀI KHOẢN
+    </h1>
+    <div class="text-gray-600 fw-semibold fs-5">
+      DQSOFT
+    </div>
+  </div>
+  <!--end::Heading-->
+
+  <!-- begin::Alert error-->
+  <ng-container *ngIf="hasError">
+    <div class="mb-lg-5 alert alert-danger">
+      <div class="alert-text fw-bold">
+        Thông tin đăng ký không hợp lệ, vui lòng kiểm tra lại
+      </div>
+    </div>
+  </ng-container>
+  <!-- end::Alert error-->
+
+  <!--begin::Form group - Username-->
+  <div class="fv-row mb-3">
+    <label class="form-label fw-bolder text-gray-900 fs-7 mb-0">Tên đăng nhập</label>
+    <input class="form-control form-control-sm bg-transparent"
+           type="text"
+           name="username"
+           formControlName="username"
+           placeholder="Tên đăng nhập"
+           autocomplete="off"
+           [ngClass]="{
+             'is-invalid': form.controls['username'].invalid || GetErrors(Entity.Errors, 'UserName'),
+             'is-valid': form.controls['username'].valid && !GetErrors(Entity.Errors, 'UserName')
+           }" />
+    <ng-container [ngTemplateOutlet]="formError"
+                  [ngTemplateOutletContext]="{
+      validation: 'required',
+      message: 'Tên đăng nhập không được để trống',
+      control: form.controls['username']
+    }"></ng-container>
+    <ng-container [ngTemplateOutlet]="formError"
+                  [ngTemplateOutletContext]="{
+      validation: 'minlength',
+      message: 'Tên đăng nhập tối thiểu 3 ký tự',
+      control: form.controls['username']
+    }"></ng-container>
+    <div class="fv-plugins-message-container" *ngIf="GetErrors(Entity.Errors, 'UserName')">
+      <span role="alert">{{ GetErrors(Entity.Errors, 'UserName') }}</span>
+    </div>
+  </div>
+  <!--end::Form group-->
+
+  <!--begin::Form group - Email-->
+  <div class="fv-row mb-3">
+    <label class="form-label fw-bolder text-gray-900 fs-7 mb-0">Email</label>
+    <input class="form-control form-control-sm bg-transparent"
+           type="email"
+           placeholder="Email"
+           name="email"
+           formControlName="email"
+           autocomplete="off"
+           [ngClass]="{
+             'is-invalid': form.controls['email'].invalid || GetErrors(Entity.Errors, 'Email'),
+             'is-valid': form.controls['email'].valid && !GetErrors(Entity.Errors, 'Email')
+           }" />
+    <ng-container [ngTemplateOutlet]="formError"
+                  [ngTemplateOutletContext]="{
+      validation: 'required',
+      message: 'Email không được để trống',
+      control: form.controls['email']
+    }"></ng-container>
+    <ng-container [ngTemplateOutlet]="formError"
+                  [ngTemplateOutletContext]="{
+      validation: 'email',
+      message: 'Email không đúng định dạng',
+      control: form.controls['email']
+    }"></ng-container>
+    <div class="fv-plugins-message-container" *ngIf="GetErrors(Entity.Errors, 'Email')">
+      <span role="alert">{{ GetErrors(Entity.Errors, 'Email') }}</span>
+    </div>
+  </div>
+  <!--end::Form group-->
+
+  <!--begin::Form group - Password-->
+  <div class="fv-row mb-3">
+    <label class="form-label fw-bolder text-gray-900 fs-7 mb-0">Mật khẩu</label>
+    <input class="form-control form-control-sm bg-transparent"
+           type="password"
+           placeholder="Mật khẩu"
+           name="password"
+           formControlName="password"
+           autocomplete="off"
+           [ngClass]="{
+             'is-invalid': form.controls['password'].invalid || GetErrors(Entity.Errors, 'HashPassword'),
+             'is-valid': form.controls['password'].valid && !GetErrors(Entity.Errors, 'HashPassword')
+           }" />
+    <ng-container [ngTemplateOutlet]="formError"
+                  [ngTemplateOutletContext]="{
+      validation: 'required',
+      message: 'Mật khẩu không được để trống',
+      control: form.controls['password']
+    }"></ng-container>
+    <ng-container [ngTemplateOutlet]="formError"
+                  [ngTemplateOutletContext]="{
+      validation: 'pattern',
+      message: 'Mật khẩu phải tối thiểu 8 ký tự, không chứa khoảng trắng, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.',
+      control: form.controls['password']
+    }"></ng-container>
+    <div class="fv-plugins-message-container" *ngIf="GetErrors(Entity.Errors, 'HashPassword')">
+      <span role="alert">{{ GetErrors(Entity.Errors, 'HashPassword') }}</span>
+    </div>
+  </div>
+  <!--end::Form group-->
+
+  <!--begin::Form group - Confirm Password-->
+  <div class="fv-row mb-3">
+    <label class="form-label fw-bolder text-gray-900 fs-7 mb-0">Xác nhận mật khẩu</label>
+    <input class="form-control form-control-sm bg-transparent"
+           type="password"
+           placeholder="Xác nhận mật khẩu"
+           name="confirmPassword"
+           autocomplete="off"
+           formControlName="confirmPassword"
+           [ngClass]="{
+             'is-invalid': form.controls['confirmPassword'].invalid || GetErrors(Entity.Errors, 'ConfirmHashPassword'),
+             'is-valid': form.controls['confirmPassword'].valid && !GetErrors(Entity.Errors, 'ConfirmHashPassword')
+           }" />
+    <ng-container [ngTemplateOutlet]="formError"
+                  [ngTemplateOutletContext]="{
+      validation: 'required',
+      message: 'Xác nhận mật khẩu không được để trống',
+      control: form.controls['confirmPassword']
+    }"></ng-container>
+    <ng-container *ngIf="
+        form.controls['confirmPassword'].errors &&
+        form.controls['confirmPassword'].errors['ConfirmPassword'] &&
+        (form.controls['confirmPassword'].dirty || form.controls['confirmPassword'].touched)
+      ">
+      <div class="fv-plugins-message-container">
+        <span role="alert">Mật khẩu xác nhận không khớp</span>
+      </div>
+    </ng-container>
+    <div class="fv-plugins-message-container" *ngIf="GetErrors(Entity.Errors, 'ConfirmHashPassword')">
+      <span role="alert">{{ GetErrors(Entity.Errors, 'ConfirmHashPassword') }}</span>
+    </div>
+  </div>
+  <!--end::Form group-->
+
+  <!--begin::Form group - Agree-->
+  <div class="fv-row mb-8">
+    <label class="form-check form-check-inline">
+      <input id="kt_login_toc_agree"
+             type="checkbox"
+             formControlName="agree"
+             name="agree"
+             class="form-check-input" />
+      <span class="form-check-label fw-semibold text-gray-700 fs-base ms-1">
+        Tôi đồng ý với điều khoản sử dụng
+      </span>
+    </label>
+  </div>
+  <!--end::Form group-->
+
+  <!--begin::Submit-->
+  <div class="d-grid mb-10">
+    <button type="submit"
+            id="kt_sign_up_submit"
+            [disabled]="form.invalid || !form.controls['agree'].value"
+            class="btn btn-sm btn-primary">
+      <ng-container *ngIf="(isLoading$ | async) === false">
+        <span class="indicator-label">Đăng ký</span>
+      </ng-container>
+      <ng-container *ngIf="isLoading$ | async">
+        <span class="indicator-progress"
+              [style.display]="'block'">
+          Vui lòng chờ...
+          <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+        </span>
+      </ng-container>
+    </button>
+  </div>
+  <!--end::Submit-->
+
+  <!--begin::Sign in link-->
+  <div class="text-gray-500 text-center fw-semibold fs-7">
+    Đã có tài khoản?
+    <a routerLink="/auth/login"
+       class="link-primary fw-semibold">
+      Đăng nhập
+    </a>
+  </div>
+  <!--end::Sign in link-->
+
+</form>
+
+<ng-template #formError
+             let-control="control"
+             let-message="message"
+             let-validation="validation">
+  <ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+    <div class="fv-plugins-message-container">
+      <span role="alert">{{ message }}</span>
+    </div>
+  </ng-container>
+</ng-template>

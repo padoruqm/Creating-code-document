@@ -1,0 +1,42 @@
+<div class="bi-dashboard">
+  <div class="bi-dashboard__toolbar">
+    <div>
+      <div class="bi-dashboard__title">Dashboard BI</div>
+      <div class="bi-dashboard__subtitle">Apache Superset</div>
+    </div>
+
+    <a *ngIf="hasConfig && directUrl"
+       nz-button
+       nzType="default"
+       nzSize="small"
+       [href]="directUrl"
+       target="_blank"
+       rel="noopener">
+      <app-fontawesome name="up-right-from-square" class="me-1"></app-fontawesome>Mở Superset
+    </a>
+  </div>
+
+  <div *ngIf="!hasConfig" class="bi-dashboard__empty">
+    <div class="fw-semibold mb-1">Chưa cấu hình Superset</div>
+    <div class="text-muted">
+      Cập nhật `SupersetUrl` và `SupersetDashboardPath` hoặc `SupersetEmbeddedDashboardId` trong `assets/configuration.json`.
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="bi-dashboard__error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="useEmbeddedSdk" class="bi-dashboard__embed-wrap">
+    <div *ngIf="isLoading" class="bi-dashboard__loading">
+      <span class="spinner-border spinner-border-sm text-primary me-2"></span>Đang tải dashboard...
+    </div>
+    <div #embeddedDashboard class="bi-dashboard__embed"></div>
+  </div>
+
+  <iframe *ngIf="hasConfig && !useEmbeddedSdk"
+          class="bi-dashboard__frame"
+          [src]="dashboardUrl"
+          title="Apache Superset BI Dashboard">
+  </iframe>
+</div>

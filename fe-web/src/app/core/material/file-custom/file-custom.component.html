@@ -1,0 +1,40 @@
+<div class="validation-div">
+  <nz-upload nzAction="{{baseUrl}}api/system/File"
+             [nzAccept]="Accept"
+             [nzMultiple]="Multiple"
+             [nzHeaders]="{ 'Access-Control-Allow-Origin': '*' }"
+             (nzChange)="handleFile($event)"
+             [nzDownload]="handleDownload"
+             [nzShowButton]="true"
+             [nzFileList]="fileList"
+             [nzFileListRender]="fileLiIndexpl"
+             [disabled]="Disabled">
+    <button nz-button
+            nzType="primary" [disabled]="Disabled">
+      <i class="fa fa-upload me-2"
+         aria-hidden="true"></i>
+      {{LabelFile}}
+    </button>
+  </nz-upload>
+  <ng-template #fileLiIndexpl>
+    <nz-list nzBordered>
+      <nz-list-item *ngFor="let item of FileEntities">
+        <div class="contentFile">
+          <i class="fa fa-paperclip iFirst"
+             aria-hidden="true"></i>
+          <!-- <span class="textFile">[{{item.Data}}] {{ item.Name }}</span> -->
+          <span class="textFile">{{ item.Name }}</span>
+          <i class="fa fa-trash iLast" style="color: red"
+              [ngClass]="{ 'disabled-icon': Disabled }"
+             aria-hidden="true"
+             title="Xóa tệp"
+             (click)="Disabled ? null : handleRemove(item)"></i>
+          <i class="fa fa-download iLast" style="color: rgb(52, 148, 226);"
+             aria-hidden="true"
+             title="Download tệp"
+             (click)="handleDownload(item)"></i>
+        </div>
+      </nz-list-item>
+    </nz-list>
+  </ng-template>
+</div>

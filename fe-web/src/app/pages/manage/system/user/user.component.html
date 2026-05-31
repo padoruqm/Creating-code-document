@@ -1,0 +1,270 @@
+<div class="card">
+  <div class="card-body">
+    <div nz-row [nzGutter]="8">
+
+      <!-- Cây cơ cấu hệ thống -->
+      <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="8" [nzLg]="6" [nzXl]="5">
+        <label class="text-uppercase fw-bold" style="margin: 8px 0px; display:block;">Cơ cấu hệ thống</label>
+        <nz-tree
+          [nzData]="treeNodes"
+          [nzSelectedKeys]="selectedKeys"
+          [nzExpandedKeys]="expandedKeys"
+          (nzClick)="onTreeNodeClick($event)">
+        </nz-tree>
+      </div>
+
+      <!-- Danh sách người dùng -->
+      <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="16" [nzLg]="18" [nzXl]="19">
+        <div nz-row [nzGutter]="8" class="mb-2">
+          <div nz-col [nzXs]="24" [nzSm]="16" [nzMd]="18">
+            <div class="control-container">
+              <button nz-button nzType="primary" nzSize="small"
+                      nz-tooltip="Thêm tài khoản"
+                      (click)="showModal()">
+                <app-fontawesome name="plus"></app-fontawesome>
+              </button>
+
+              <button nz-button nzType="primary" nzSize="small"
+                      nz-tooltip="Khóa tài khoản"
+                      (click)="lock()">
+                <app-fontawesome name="user-lock"></app-fontawesome>
+              </button>
+
+              <button nz-button nzType="primary" nzSize="small"
+                      nz-tooltip="Mở khóa tài khoản"
+                      (click)="unlock()">
+                <app-fontawesome name="unlock"></app-fontawesome>
+              </button>
+            </div>
+          </div>
+          <div nz-col [nzXs]="24" [nzSm]="8" [nzMd]="6">
+            <nz-input-group [nzSuffix]="suffixIconSearch">
+              <input nz-input type="text"
+                     [(ngModel)]="search.Filter"
+                     (keydown.enter)="doSearch()"
+                     placeholder="Tìm kiếm" />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+              <span nz-icon nzType="search"></span>
+            </ng-template>
+          </div>
+        </div>
+
+        <nz-table #rowData
+                  nzBordered
+                  nzShowSizeChanger
+                  [nzData]="Entities"
+                  [nzTotal]="total"
+                  [nzPageSize]="pageSize"
+                  [nzPageIndex]="pageIndex"
+                  [nzFrontPagination]="false"
+                  [nzTableLayout]="'fixed'"
+                  [nzShowTotal]="rangeTemplate"
+                  (nzQueryParams)="onQueryParamsChange($event)"
+                  [nzScroll]="{ x: '900px', y: 'calc(100vh - 280px)' }">
+          <thead>
+            <tr>
+              <th nzWidth="40px" nzAlign="center">
+                <label nz-checkbox [(ngModel)]="checkAllEntities" (ngModelChange)="CheckAllEntities($event)"></label>
+              </th>
+              <th nzWidth="50px">TT</th>
+              <th nzWidth="140px">Tài khoản</th>
+              <th nzWidth="160px">Họ và tên</th>
+              <th nzWidth="180px">Email</th>
+              <th nzWidth="100px">Điện thoại</th>
+              <th nzWidth="100px">Quản trị</th>
+              <th nzWidth="110px">Trạng thái hoạt động</th>
+              <th nzWidth="110px">Trạng thái tài khoản</th>
+              <th nzWidth="120px">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of rowData.data; let i = index">
+              <td nzAlign="center">
+                <label nz-checkbox [(ngModel)]="data.IsChecked" (ngModelChange)="CheckItemEntity()"></label>
+              </td>
+              <td nzAlign="center">{{ pageSize * (pageIndex - 1) + i + 1 }}</td>
+              <td>{{ data.UserName }}</td>
+              <td>{{ data.FullName }}</td>
+              <td>{{ data.Email }}</td>
+              <td nzAlign="center">{{ data.PhoneNumber }}</td>
+              <td nzAlign="center">
+                <nz-tag [nzColor]="data.IsAdmin ? 'blue' : 'default'">
+                  {{ data.IsAdmin ? 'Quản trị' : 'Người dùng' }}
+                </nz-tag>
+              </td>
+              <td nzAlign="center">
+                <nz-tag [nzColor]="data.IsActive ? 'success' : 'error'">
+                  {{ data.IsActive ? 'Hoạt động' : 'Ngừng hoạt động' }}
+                </nz-tag>
+              </td>
+              <td nzAlign="center">
+                <nz-tag [nzColor]="data.IsLock ? 'error' : 'success'">
+                  {{ data.IsLock ? 'Đã khóa' : 'Bình thường' }}
+                </nz-tag>
+              </td>
+              <td nzAlign="center">
+                <nz-space [nzSize]="'small'">
+                  <button *nzSpaceItem nz-button nzType="primary" nzSize="small"
+                          nz-tooltip="Chỉnh sửa"
+                          class="me-1"
+                          (click)="showModal(data)">
+                    <app-fontawesome name="pen-to-square"></app-fontawesome>
+                  </button>
+                  <button *nzSpaceItem nz-button nzType="default" nzSize="small"
+                          nz-tooltip="Đặt mật khẩu mặc định"
+                          class="me-1 ant-btn-warning"
+                          (click)="handleResetPassword(data)">
+                    <app-fontawesome name="key"></app-fontawesome>
+                  </button>
+                  <button *nzSpaceItem nz-button nzDanger nzType="primary" nzSize="small"
+                          nz-tooltip="Xóa tài khoản"
+                          (click)="handleDelete(data)">
+                    <app-fontawesome name="trash"></app-fontawesome>
+                  </button>
+                </nz-space>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+
+        <ng-template #rangeTemplate let-range="range" let-total>
+          {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal thêm / cập nhật tài khoản -->
+<nz-modal [(nzVisible)]="IsVisibleUser"
+          [nzTitle]="titleModal"
+          [nzWidth]="'700px'"
+          [nzMaskClosable]="false"
+          (nzOnCancel)="IsVisibleUser = false">
+  <div *nzModalContent>
+
+    <div class="markdown">
+      <div class="code-box-title">Thông tin tài khoản</div>
+      <div nz-row [nzGutter]="8">
+        <div nz-col [nzSpan]="12">
+          <label>Tài khoản<span class="text-danger">(*)</span></label>
+          <input-custom [(ngModel)]="User.UserName"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'UserName')"
+                        [Placeholder]="'Tài khoản'"
+                        [Type]="'TEXT'"
+                        [disabled]="isEditMode">
+          </input-custom>
+        </div>
+        <div nz-col [nzSpan]="12">
+          <label>Họ và tên</label>
+          <input-custom [(ngModel)]="User.FullName"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'FullName')"
+                        [Placeholder]="'Họ và tên'"
+                        [Type]="'TEXT'">
+          </input-custom>
+        </div>
+        <div nz-col [nzSpan]="12">
+          <label>Email</label>
+          <input-custom [(ngModel)]="User.Email"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'Email')"
+                        [Placeholder]="'Email'"
+                        [Type]="'TEXT'">
+          </input-custom>
+        </div>
+        <div nz-col [nzSpan]="12">
+          <label>Điện thoại</label>
+          <input-custom [(ngModel)]="User.PhoneNumber"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'PhoneNumber')"
+                        [Placeholder]="'Điện thoại'"
+                        [Type]="'TEXT'">
+          </input-custom>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="8">
+        <div nz-col [nzSpan]="12">
+          <label>Thuộc quản trị</label>
+          <checkbox-custom
+            [(ngModel)]="User.IsAdmin"
+            [TextLabel]="User.IsAdmin ? 'Có' : 'Không'"
+            (changeModel)="User.IsAdmin = $event"
+          />
+        </div>
+        <div nz-col [nzSpan]="12">
+          <label>Đang hoạt động</label>
+          <checkbox-custom
+            [(ngModel)]="User.IsActive"
+            [TextLabel]="User.IsActive ? 'Có' : 'Không'"
+            (changeModel)="User.IsActive = $event"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="markdown mt-2">
+      <div class="code-box-title">Mật khẩu</div>
+
+      <!-- Chế độ chỉnh sửa: chưa bấm đổi mật khẩu -->
+      <ng-container *ngIf="isEditMode && !isEditingPassword">
+        <div class="d-flex align-items-center gap-2 mt-1">
+          <span class="text-muted" style="font-size: 13px;">Mật khẩu hiện tại không thay đổi.</span>
+          <button nz-button nzType="default" nzSize="small"
+                  (click)="isEditingPassword = true; User.PasswordBasedOn = 2;">
+            <app-fontawesome name="lock me-1"></app-fontawesome>Đổi mật khẩu
+          </button>
+        </div>
+      </ng-container>
+
+      <!-- Chế độ tạo mới hoặc đang đổi mật khẩu -->
+      <ng-container *ngIf="!isEditMode || isEditingPassword">
+        <div nz-row [nzGutter]="8">
+          <div nz-col [nzSpan]="24">
+            <label>Mật khẩu theo</label>
+            <nz-radio-group class="w-100" [(ngModel)]="User.PasswordBasedOn">
+              <label nz-radio [nzValue]="2">Mặc định ({{ defaultPassword }})</label>
+              <label nz-radio [nzValue]="0">Tùy chỉnh</label>
+            </nz-radio-group>
+          </div>
+        </div>
+        <div nz-row [nzGutter]="8" *ngIf="User.PasswordBasedOn === 0" class="mt-1">
+          <div nz-col [nzSpan]="12">
+            <label>Mật khẩu mới<span class="text-danger">(*)</span></label>
+            <input-custom [(ngModel)]="User.NewPassword"
+                          [ErrorEntity]="GetErrors(Entity.Errors, 'NewPassword')"
+                          [Placeholder]="'Mật khẩu mới'"
+                          [Type]="'PASSWORD'">
+            </input-custom>
+          </div>
+          <div nz-col [nzSpan]="12">
+            <label>Xác nhận mật khẩu<span class="text-danger">(*)</span></label>
+            <input-custom [(ngModel)]="User.ConfirmPassword"
+                          [ErrorEntity]="GetErrors(Entity.Errors, 'ConfirmPassword')"
+                          [Placeholder]="'Xác nhận mật khẩu'"
+                          [Type]="'PASSWORD'">
+            </input-custom>
+          </div>
+        </div>
+        <div *ngIf="isEditMode && isEditingPassword" class="mt-1">
+          <button nz-button nzType="default" nzDanger nzSize="small"
+                  (click)="isEditingPassword = false; User.PasswordBasedOn = 2;">
+            <app-fontawesome name="xmark me-1"></app-fontawesome>Hủy đổi mật khẩu
+          </button>
+        </div>
+      </ng-container>
+    </div>
+
+
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" nzSize="small"
+            nz-tooltip="Lưu"
+            (click)="handleSave()">
+      <app-fontawesome name="floppy-disk me-2"></app-fontawesome>Lưu
+    </button>
+    <button nz-button nzType="primary" nzDanger nzSize="small"
+            nz-tooltip="Đóng"
+            (click)="IsVisibleUser = false">
+      <app-fontawesome name="xmark me-2"></app-fontawesome>Đóng
+    </button>
+  </div>
+</nz-modal>

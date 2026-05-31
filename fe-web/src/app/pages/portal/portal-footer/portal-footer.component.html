@@ -1,0 +1,123 @@
+<footer class="portal-footer">
+  <div class="container-fluid footer-container">
+    <div class="footer-shell">
+      <div class="footer-highlight">
+        <div>
+          <span class="footer-pill">Trusted AI Workflow</span>
+          <h3 class="footer-highlight-title">
+            Xây dựng tài liệu kỹ thuật nhanh hơn với trải nghiệm sáng, rõ và chuyên nghiệp hơn.
+          </h3>
+        </div>
+        <button class="footer-cta" type="button" (click)="navigate('/home-chat')">Khám phá nền tảng</button>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-brand-card">
+          <div class="footer-brand-head">
+            <img src="assets/media/logos/logo_custom_trimmed.png" alt="Logo" height="46" class="me-2" />
+            <div class="footer-brand-copy">
+              <span class="footer-brand-label">AI Documentation Platform</span>
+              <span class="footer-logo-text">CreateDocumentGenerateAI</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Hệ thống tự động tạo tài liệu kỹ thuật cho mã nguồn bằng trí tuệ nhân tạo, giúp đội ngũ phát triển làm
+            việc nhanh và nhất quán hơn.
+          </p>
+        </div>
+
+        <div class="footer-links-panel">
+          <div class="footer-links-group">
+            <h6 class="footer-heading">Điều hướng</h6>
+            <ul class="footer-links">
+              <li>
+                <span class="footer-list-icon">
+                  <app-fontawesome name="house" color="#2563eb"></app-fontawesome>
+                </span>
+                <a routerLink="/portal">Trang chủ</a>
+              </li>
+              <li>
+                <span class="footer-list-icon">
+                  <app-fontawesome name="circle-info" color="#8b5cf6"></app-fontawesome>
+                </span>
+                <a routerLink="/portal/about">Giới thiệu</a>
+              </li>
+              <li>
+                <span class="footer-list-icon">
+                  <app-fontawesome name="newspaper" color="#f97316"></app-fontawesome>
+                </span>
+                <a routerLink="/portal/news">Tin tức</a>
+              </li>
+              <li>
+                <span class="footer-list-icon">
+                  <app-fontawesome name="address-book" color="#16a34a"></app-fontawesome>
+                </span>
+                <a routerLink="/portal/contact">Liên hệ</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-links-group">
+            <h6 class="footer-heading">Tính năng</h6>
+            <ul class="footer-links">
+              <li><a href="#">Tạo tài liệu AI</a></li>
+              <li><a href="#">Phân tích mã nguồn</a></li>
+              <li><a href="#">Quản lý dự án</a></li>
+              <li><a href="#">AI Chat hỗ trợ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links-group">
+            <h6 class="footer-heading">Liên hệ</h6>
+            <ul class="footer-links footer-links-contact">
+              <li>
+                <span class="footer-list-icon">
+                  <app-fontawesome name="building" color="#2563eb"></app-fontawesome>
+                </span>
+                <span class="footer-list-text">{{ config.Name || 'Công ty CP DQSoft' }}</span>
+              </li>
+              <li>
+                <span class="footer-list-icon">
+                  <app-fontawesome name="location-dot" color="#f97316"></app-fontawesome>
+                </span>
+                <span class="footer-list-text">{{ config.Address || '334 Thanh Xuân, TP.Hà Nội' }}</span>
+              </li>
+              <li>
+                <span class="footer-list-icon">
+                  <app-fontawesome name="envelope" color="#16a34a"></app-fontawesome>
+                </span>
+                <span class="footer-list-text">{{ config.Email || 'support@aidocgen.vn' }}</span>
+              </li>
+            </ul>
+
+            <div class="social-links social-links-contact">
+              <a [href]="config.Facebook || '#'" class="social-btn social-btn-facebook" target="_blank" title="Facebook">
+                <app-fontawesome
+                  name="square-facebook"
+                  type="brands"
+                  color="#1877F2"
+                  style="font-size: 0.9rem"
+                ></app-fontawesome>
+              </a>
+              <a [href]="config.Tiktok || '#'" class="social-btn social-btn-tiktok" target="_blank" title="TikTok">
+                <app-fontawesome name="tiktok" type="brands" color="#111111" style="font-size: 0.9rem"></app-fontawesome>
+              </a>
+              <a [href]="config.YouTube || '#'" class="social-btn social-btn-youtube" target="_blank" title="YouTube">
+                <app-fontawesome name="youtube" type="brands" color="#FF0000" style="font-size: 0.9rem"></app-fontawesome>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+      <div class="footer-bottom">
+        <span>© {{ currentYear }} {{ config.Corporation || 'AI DocGen' }}. Bảo lưu mọi quyền.</span>
+        <div class="footer-bottom-links">
+          <a routerLink="/portal/privacy-policy">Chính sách bảo mật</a>
+          <a routerLink="/portal/terms-of-use">Điều khoản sử dụng</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

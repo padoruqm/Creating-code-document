@@ -1,0 +1,182 @@
+<div class="card">
+  <div class="card-body">
+    <div nz-row
+         [nzGutter]="8">
+      <div nz-col
+           [nzSpan]="18">
+        <div class="control-container">
+          <button nz-button
+                  nzType="primary"
+                  nzSize="small"
+                  nz-tooltip="Thêm mới"
+                  (click)="showEntity(null,typeModalFormType.ADD)">
+            <app-fontawesome name="plus"></app-fontawesome>
+          </button>
+          <!-- <button nz-button
+                  nzType="primary"
+                  nzSize="small"
+                  nz-tooltip="Xuất excel"
+                  (click)="ExportExcel()"
+                  class="ant-btn-excel">
+            <app-fontawesome name="file-export"></app-fontawesome>
+          </button> -->
+        </div>
+      </div>
+      <div nz-col
+           [nzSpan]="6">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input nz-input
+                 type="text"
+                 [(ngModel)]="search.Filter"
+                 (keydown.enter)="Search(search, false)"
+                 placeholder="Tìm kiếm" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <span nz-icon
+                nzType="search"></span>
+        </ng-template>
+      </div>
+    </div>
+    <nz-table #rowData
+              nzShowSizeChanger
+              nzBordered
+              [nzData]="Entities"
+              [nzTotal]="total"
+              [nzPageIndex]="pageIndex"
+              [nzPageSize]="pageSize"
+              [nzShowTotal]="rangeTemplate"
+              [nzFrontPagination]="false"
+              [nzTableLayout]="'fixed'"
+              [nzScroll]="scrollTable"
+              (nzQueryParams)="onQueryParamsChange($event, search)">
+      <thead>
+        <tr>
+          <!-- <th nzWidth="30px">
+            <checkbox-custom [(ngModel)]="checkAllEntities"
+                             (changeModel)="CheckAllEntities($event);">
+            </checkbox-custom>
+          </th> -->
+          <th nzWidth="50px">TT</th>
+          <th nzWidth="120px">Mã</th>
+          <th nzWidth="200px">Tên cấu hình hệ thống</th>
+          <th nzWidth="250px">Giá trị</th>
+          <th nzWidth="300px">Mô tả</th>
+          <th nzWidth="95px">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData.data; let i = index">
+          <!-- <td nzAlign="center">
+            <checkbox-custom [(ngModel)]="data.IsChecked"
+                             (changeModel)="data.IsChecked=$event;CheckItemEntity()">
+            </checkbox-custom>
+          </td> -->
+          <td nzAlign="center">{{ pageSize * (pageIndex-1) + i + 1 }}</td>
+          <td>{{ data?.Code }}</td>
+          <td>{{ data?.Name }}</td>
+          <td>{{ data?.Value }}</td>
+          <td>{{ data?.Description }}</td>
+          <td nzAlign="center">
+            <nz-space size="small">
+              <button *nzSpaceItem
+                      nz-button
+                      nzType="primary"
+                      nzSize="small"
+                      nz-tooltip="Chỉnh sửa"
+                      (click)="showEntity(data,typeModalFormType.EDIT)">
+                <app-fontawesome name="pen-to-square"></app-fontawesome>
+              </button>
+              <button *nzSpaceItem
+                      nz-button
+                      nzDanger
+                      nzType="primary"
+                      nzSize="small"
+                      nz-tooltip="Xóa"
+                      (click)="Delete(data.Id)">
+                <app-fontawesome name="trash"></app-fontawesome>
+              </button>
+            </nz-space>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #rangeTemplate
+                 let-range="range"
+                 let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+    </ng-template>
+  </div>
+  <nz-modal [(nzVisible)]="viewModal"
+            [nzTitle]="titleModal"
+            [nzWidth]="'800px'"
+            (nzOnCancel)="Cancel()">
+    <div *nzModalContent>
+
+      <div nz-row
+           [nzGutter]="8">
+        <div nz-col
+             [nzSpan]="12">
+          <label>Mã<span class="text-danger">(*)</span></label>
+          <input-custom [(ngModel)]="Entity.Code"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'Code')"
+                        [Placeholder]="'Mã'"
+                        [Type]="'TEXT'">
+          </input-custom>
+        </div>
+        <div nz-col
+             [nzSpan]="12">
+          <label>Tên cấu hình hệ thống<span class="text-danger">(*)</span></label>
+          <input-custom [(ngModel)]="Entity.Name"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'Name')"
+                        [Placeholder]="'Tên cấu hình hệ thống'"
+                        [Type]="'TEXT'">
+          </input-custom>
+        </div>
+      </div>
+
+      <div nz-row
+           [nzGutter]="8">
+        <div nz-col
+             [nzSpan]="24">
+          <label>Giá trị</label>
+          <input-custom [(ngModel)]="Entity.Value"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'Value')"
+                        Placeholder="Giá trị"
+                        [Type]="'TEXT'">
+          </input-custom>
+        </div>
+      </div>
+
+      <div nz-row
+           [nzGutter]="8">
+        <div nz-col
+             [nzSpan]="24">
+          <label>Mô tả</label>
+          <input-custom [(ngModel)]="Entity.Description"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'Description')"
+                        Placeholder="Mô tả"
+                        [Type]="'TEXTAREA'">
+          </input-custom>
+        </div>
+      </div>
+
+    </div>
+    <div *nzModalFooter>
+      <button nz-button
+              nzType="primary"
+              nzSize="small"
+              nz-tooltip="Lưu"
+              (click)="Save(search,true)">
+        <app-fontawesome name="floppy-disk me-2"></app-fontawesome>Lưu
+      </button>
+      <button nz-button
+              nzType="primary"
+              nzSize="small"
+              nzDanger
+              nz-tooltip="Đóng"
+              (click)="Cancel()">
+        <app-fontawesome name="xmark me-2"></app-fontawesome>Đóng
+      </button>
+    </div>
+  </nz-modal>
+</div>

@@ -1,0 +1,190 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Header: bỏ padding 2 bên để navbar/marquee chạm sát sidebar */
+#kt_app_header_container.app-container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Bù padding cho sidebar toggle + logo không bị sát lề */
+#kt_app_header_container .app-sidebar-collapse-d-flex,
+#kt_app_header_container .d-flex.align-items-center.d-lg-none {
+  padding-left: 16px;
+}
+
+/* Header wrapper cũng không có padding trái thừa */
+#kt_app_header_wrapper {
+  padding-left: 0 !important;
+}
+@import "./assets/sass/style.scss";
+@import './assets/sass/plugins.scss';
+@import "./assets/sass/style.angular.scss";
+// Keenicons - High quality and pixel perfect font icons available in 3 styles, duotone, outline and solid for Metronic elements
+@import "./assets/plugins/keenicons/duotone/style.css";
+@import "./assets/plugins/keenicons/outline/style.css";
+@import "./assets/plugins/keenicons/solid/style.css";
+// Fontawesome
+@import "./assets/plugins/fontawesome/css/all.min.css";
+// NG-ZORRO
+@import "./assets/scss/ng-zorro-antd.scss";
+@import "./assets/scss/ant-btn-custom.scss";
+//
+@import '~quill/dist/quill.bubble.css';
+@import '~quill/dist/quill.snow.css';
+
+.markdown {
+  line-height: 2;
+  position: relative;
+  width: 100%;
+  font-size: 13px;
+  border-radius: 0 0 2px 2px;
+  transition: background-color .4s;
+  border: 1px solid #d9d9d9;
+  margin: 15px 0px;
+  padding: 15px 5px 5px 5px;
+}
+
+.markdown-top {
+  line-height: 2;
+  position: relative;
+  width: 100%;
+  font-size: 13px;
+  border-radius: 0 0 2px 2px;
+  transition: background-color .4s;
+  border-top: 1px solid #d9d9d9;
+  margin: 15px 0px;
+  padding: 15px 5px 5px 5px;
+}
+
+.code-box-title {
+  position: absolute;
+  top: -14px;
+  margin-left: 16px;
+  padding: 1px 8px;
+  color: #026aa7;
+  background: #fff;
+  border-radius: 2px 2px 0 0;
+  transition: background-color .4s;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.code-box-title-button {
+  position: absolute;
+  top: -14px;
+  right: 0px;
+  text-align: end;
+  padding: 2px;
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  border-radius: 2px 2px 0 0;
+  transition: background-color .4s;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.markdown-child>.code-box-title {
+  margin-left: 5px;
+  color: rgba(0, 0, 0, .85);
+}
+
+.control-container {
+  button {
+    margin-top: 6px !important;
+    margin-right: 10px;
+    margin-bottom: 2px !important;
+
+    app-fontawesome {
+      vertical-align: middle;
+    }
+  }
+}
+
+.ant-modal-header {
+  padding: 10px 24px !important;
+}
+
+.ant-modal-close-x {
+  height: 43px !important;
+  line-height: 43px !important;
+}
+
+.ant-modal-body {
+  padding: 10px 24px !important;
+  padding-bottom: 0px !important;
+}
+
+.ant-modal-confirm-body-wrapper {
+  padding: 15px 24px !important;
+}
+
+.progress-modal {
+  height: 3px;
+  width: 100%;
+}
+
+.card-title {
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.card-title>i {
+  font-size: 13px !important;
+  padding-right: 10px;
+}
+
+.container-modal {
+  width: 100%;
+}
+
+.ant-row {
+  padding: 0px 0px 5px 0px !important;
+}
+
+.ant-row label {
+  // margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--bs-gray-800);
+}
+
+.ant-table-footer,
+.ant-table-thead>tr>th {
+  background: #026aa7 !important;
+  text-align: center !important;
+  color: #ffffff !important;
+}
+.ant-table-tbody>tr {
+  >td {
+    border-bottom: 1px solid #6ac3fb !important;
+    border-right: 1px solid #6ac3fb !important;
+  }
+}
+.ant-table-thead {
+  position: sticky !important;
+  top: 0px !important;
+  z-index: 1 !important;
+}
+
+.form-group {
+  margin-bottom: 10px !important;
+  padding: 0 45px !important;
+}
+
+.content {
+  padding-bottom: 0px !important;
+}
+
+.tdaction {
+  text-align: center;
+}
+
+.tdaction>button {
+  margin-right: 5px;
+}
+
+// .card .card-header {
+//   min-height: 45px !important;
+//   border-bottom: 1px solid #c2c2c2 !important;
+// }

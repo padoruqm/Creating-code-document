@@ -1,0 +1,37 @@
+quill-editor {
+    width: 100%;
+}
+.error_border-color{
+    border: 1px solid #f5222d;
+}
+
+:host ::ng-deep .ql-toolbar.ql-snow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+:host ::ng-deep .ql-toolbar.ql-snow .ql-formats {
+    margin-right: 8px;
+}
+
+:host ::ng-deep .ql-editor {
+    min-height: 160px;
+}
+
+:host ::ng-deep .ql-editor table {
+    border-collapse: collapse;
+    margin: 8px 0;
+    table-layout: fixed;
+    width: 100%;
+}
+
+:host ::ng-deep .ql-editor td {
+    border: 1px solid #d9d9d9;
+    min-width: 48px;
+    padding: 6px 8px;
+}
+
+.quill-custom-button {
+    color: #444;
+}

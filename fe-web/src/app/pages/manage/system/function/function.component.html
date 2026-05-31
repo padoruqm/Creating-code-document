@@ -1,0 +1,286 @@
+<div class="card">
+  <div class="card-body">
+    <div nz-row [nzGutter]="8">
+      <div nz-col [nzSpan]="18">
+        <div class="control-container">
+          <button nz-button nzType="primary" nzSize="small" nz-tooltip="Thêm mới"
+                  (click)="showEntity(null, typeModalFormType.ADD)">
+            <!-- <i class="fa-solid fa-plus"></i> -->
+            <app-fontawesome name="plus"></app-fontawesome>
+          </button>
+        </div>
+      </div>
+      <div nz-col [nzSpan]="6">
+        <nz-input-group [nzSuffix]="suffixIconSearch">
+          <input nz-input type="text" [(ngModel)]="search.Filter"
+                 (keydown.enter)="Search(search, false)" placeholder="Tìm kiếm" />
+        </nz-input-group>
+        <ng-template #suffixIconSearch>
+          <span nz-icon nzType="search"></span>
+        </ng-template>
+      </div>
+    </div>
+
+    <nz-table #rowData
+              nzShowSizeChanger
+              nzBordered
+              [nzData]="Entities"
+              [nzTotal]="total"
+              [nzPageSize]="pageSize"
+              [nzPageIndex]="pageIndex"
+              [nzShowTotal]="rangeTemplate"
+              [nzTableLayout]="'fixed'"
+              [nzFrontPagination]="false"
+              [nzScroll]="scrollTable"
+              (nzQueryParams)="onQueryParamsChange($event, search)">
+      <thead>
+        <tr>
+          <th nzWidth="40px" nzLeft nzAlign="center">
+            <checkbox-custom [(ngModel)]="checkAllEntities" (changeModel)="CheckAllEntities($event)">
+            </checkbox-custom>
+          </th>
+          <th nzWidth="50px">TT</th>
+          <th nzWidth="120px">Mã</th>
+          <th nzWidth="250px">Tên</th>
+          <th nzWidth="300px">Mô tả</th>
+          <th nzWidth="110px" nzAlign="center">Trạng thái</th>
+          <th nzWidth="95px" nzAlign="center">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowData.data; let i = index">
+          <td nzLeft nzAlign="center">
+            <checkbox-custom [(ngModel)]="data.IsChecked" (changeModel)="data.IsChecked=$event;CheckItemEntity()">
+            </checkbox-custom>
+          </td>
+          <td nzAlign="center">{{ pageSize * (pageIndex - 1) + i + 1 }}</td>
+          <td>{{ data?.Code }}</td>
+          <td>{{ data?.Name }}</td>
+          <td>{{ data?.Description }}</td>
+          <td nzAlign="center">
+            <nz-tag [nzColor]="data?.IsActive ? 'processing' : 'default'">
+              {{ data?.IsActive ? 'Kích hoạt' : 'Vô hiệu' }}
+            </nz-tag>
+          </td>
+          <td nzAlign="center">
+            <nz-space size="small">
+              <button *nzSpaceItem
+                      nz-button 
+                      nzType="primary" 
+                      nzSize="small"
+                      nz-tooltip="Chỉnh sửa"
+                      (click)="showEntity(data, typeModalFormType.EDIT)">
+                <!-- <i class="fa-solid fa-pen"></i> -->
+                <app-fontawesome name="pen-to-square"></app-fontawesome>
+              </button>
+              <button *nzSpaceItem
+                      nz-button nzDanger 
+                      nzType="primary" 
+                      nzSize="small"
+                      nz-tooltip="Xóa"
+                      (click)="Delete(data?.Id, search)">
+                <!-- <i class="fa-solid fa-trash"></i> -->
+                <app-fontawesome name="trash"></app-fontawesome>
+              </button>
+            </nz-space>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #rangeTemplate let-range="range" let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+    </ng-template>
+  </div>
+
+  <!-- Modal thêm mới / cập nhật -->
+  <nz-modal [(nzVisible)]="viewModal"
+            [nzTitle]="titleModal"
+            [nzWidth]="'700px'"
+            [nzMaskClosable]="false"
+            (nzOnCancel)="Cancel()">
+    <div *nzModalContent>
+      <div nz-row [nzGutter]="[8,8]">
+        <div nz-col [nzSpan]="12">
+          <label>Mã<span class="text-danger">(*)</span></label>
+          <input-custom [(ngModel)]="Entity.Code"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'Code')"
+                        [Placeholder]="'Mã'" [Type]="'TEXT'" />
+        </div>
+        <div nz-col [nzSpan]="12">
+          <label>Tên<span class="text-danger">(*)</span></label>
+          <input-custom [(ngModel)]="Entity.Name"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'Name')"
+                        [Placeholder]="'Tên'" [Type]="'TEXT'" />
+        </div>
+        <div nz-col [nzSpan]="12">
+          <label>Trạng thái</label>
+          <checkbox-custom [(ngModel)]="Entity.IsActive"
+                           [TextLabel]="Entity.IsActive ? 'Kích hoạt' : 'Vô hiệu'"
+                           (changeModel)="Entity.IsActive = $event" />
+        </div>
+        <div nz-col [nzSpan]="24">
+          <label>Mô tả</label>
+          <input-custom [(ngModel)]="Entity.Description"
+                        [ErrorEntity]="GetErrors(Entity.Errors, 'Description')"
+                        [Placeholder]="'Mô tả'" [Type]="'TEXTAREA'" />
+        </div>
+      </div>
+    </div>
+    <div *nzModalFooter>
+      <button *ngIf="Entity.Id" nz-button nzType="default" nzSize="small"
+              nz-tooltip="Gán thao tác" (click)="SearchFunctionOperation(searchFunctionOperation)">
+        <!-- <i class="fa-solid fa-gear-code me-1"></i>Gán thao tác -->
+        <app-fontawesome name="gear-code" class="me-1"></app-fontawesome>Gán thao tác
+      </button>
+      <button *ngIf="Entity.Id" nz-button nzType="default" nzSize="small"
+              nz-tooltip="Gán quyền" (click)="SearchPermissionFunction(searchPermissionFunction)">
+        <!-- <i class="fa-solid fa-route-interstate me-1"></i>Gán quyền -->
+        <app-fontawesome name="route-interstate" class="me-1"></app-fontawesome>Gán quyền
+      </button>
+      <button nz-button nzType="primary" nzSize="small"
+              nz-tooltip="Lưu" (click)="Save(search, true, false)">
+        <!-- <i class="fa-solid fa-floppy-disk me-1"></i>Lưu -->
+        <app-fontawesome name="floppy-disk" class="me-1"></app-fontawesome>Lưu
+      </button>
+      <button nz-button nzType="primary" nzSize="small" nzDanger
+              nz-tooltip="Đóng" (click)="Cancel()">
+        <!-- <i class="fa-solid fa-xmark me-1"></i>Đóng -->
+        <app-fontawesome name="xmark" class="me-1"></app-fontawesome>Đóng
+      </button>
+    </div>
+  </nz-modal>
+</div>
+
+<!-- Modal Gán thao tác -->
+<nz-modal [(nzVisible)]="IsVisibleOperation"
+          [nzTitle]="'Gán thao tác'"
+          [nzWidth]="'940px'"
+          [nzMaskClosable]="false"
+          (nzOnCancel)="IsVisibleOperation=false">
+  <div *nzModalContent>
+    <div class="mb-3">
+      <nz-input-group [nzSuffix]="suffixIconOperationSearch">
+        <input nz-input type="text" [(ngModel)]="operationSearchValue" placeholder="Tìm mã, tên, API hoặc phương thức" />
+      </nz-input-group>
+      <ng-template #suffixIconOperationSearch>
+        <span nz-icon nzType="search"></span>
+      </ng-template>
+    </div>
+    <nz-table #rowDataFunctionOperation
+              nzShowSizeChanger
+              nzBordered
+              [nzData]="filteredOperations"
+              [nzPageSize]="filteredOperations.length"
+              [nzShowTotal]="rangeTemplateFunctionOperation"
+              [nzTableLayout]="'fixed'"
+              [nzScroll]="{ x: '880px', y: '400px' }"
+              [nzFrontPagination]="false">
+      <thead>
+        <tr>
+          <th nzWidth="50px" nzLeft nzAlign="center"
+              [nzShowCheckbox]="true"
+              [nzChecked]="IsAllOperationChecked"
+              (nzCheckedChange)="CheckAllOperation($event)"></th>
+          <th nzWidth="50px">TT</th>
+          <th nzWidth="120px">Mã</th>
+          <th nzWidth="240px">Tên</th>
+          <th nzWidth="320px">Link api</th>
+          <th nzWidth="100px">Phương thức</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowDataFunctionOperation.data; let i = index">
+          <td nzLeft nzAlign="center"
+              [nzShowCheckbox]="true"
+              [nzChecked]="data.IsChecked"
+              (nzCheckedChange)="data.IsChecked=$event; CheckItemOperation()">
+          </td>
+          <td nzAlign="center">{{ i + 1 }}</td>
+          <td [innerHTML]="data?.Code | highlight: operationSearchValue"></td>
+          <td [innerHTML]="data?.Name | highlight: operationSearchValue"></td>
+          <td [innerHTML]="data?.Api | highlight: operationSearchValue"></td>
+          <td nzAlign="center" [innerHTML]="data?.Method | highlight: operationSearchValue"></td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #rangeTemplateFunctionOperation let-range="range" let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+    </ng-template>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" nzSize="small" nz-tooltip="Lưu" (click)="SaveFunctionOperation()">
+      <!-- <i class="fa-solid fa-floppy-disk me-2"></i>Lưu -->
+      <app-fontawesome name="floppy-disk" class="me-2"></app-fontawesome>Lưu
+    </button>
+    <button nz-button nzType="primary" nzSize="small" nzDanger
+            nz-tooltip="Đóng" (click)="IsVisibleOperation=false">
+      <!-- <i class="fa-solid fa-xmark me-2"></i>Đóng -->
+      <app-fontawesome name="xmark" class="me-2"></app-fontawesome>Đóng
+    </button>
+  </div>
+</nz-modal>
+
+<!-- Modal Gán quyền -->
+<nz-modal [(nzVisible)]="IsVisiblePermission"
+          [nzTitle]="'Gán quyền'"
+          [nzWidth]="'700px'"
+          [nzMaskClosable]="false"
+          (nzOnCancel)="IsVisiblePermission=false">
+  <div *nzModalContent>
+    <div class="mb-3">
+      <nz-input-group [nzSuffix]="suffixIconPermissionSearch">
+        <input nz-input type="text" [(ngModel)]="permissionSearchValue" placeholder="Tìm mã hoặc tên quyền" />
+      </nz-input-group>
+      <ng-template #suffixIconPermissionSearch>
+        <span nz-icon nzType="search"></span>
+      </ng-template>
+    </div>
+    <nz-table #rowDataPermissionFunction
+              nzShowSizeChanger
+              nzBordered
+              [nzData]="filteredPermissions"
+              [nzPageSize]="filteredPermissions.length"
+              [nzShowTotal]="rangeTemplatePermissionFunction"
+              [nzTableLayout]="'fixed'"
+              [nzScroll]="{ y: '400px' }"
+              [nzFrontPagination]="false">
+      <thead>
+        <tr>
+          <th nzWidth="50px" nzLeft nzAlign="center"
+              [nzShowCheckbox]="true"
+              [nzChecked]="IsAllPermissionChecked"
+              (nzCheckedChange)="CheckAllPermission($event)"></th>
+          <th nzWidth="50px">TT</th>
+          <th>Mã</th>
+          <th>Tên</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of rowDataPermissionFunction.data; let i = index">
+          <td nzLeft nzAlign="center"
+              [nzShowCheckbox]="true"
+              [nzChecked]="data.IsChecked"
+              (nzCheckedChange)="data.IsChecked=$event; CheckItemPermission()">
+          </td>
+          <td nzAlign="center">{{ i + 1 }}</td>
+          <td [innerHTML]="data?.Code | highlight: permissionSearchValue"></td>
+          <td [innerHTML]="data?.Name | highlight: permissionSearchValue"></td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #rangeTemplatePermissionFunction let-range="range" let-total>
+      {{ range[0] }}-{{ range[1] }} trên {{ total }} bản ghi
+    </ng-template>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" nzSize="small" nz-tooltip="Lưu" (click)="SavePermissionFunction()">
+      <!-- <i class="fa-solid fa-floppy-disk me-2"></i>Lưu -->
+      <app-fontawesome name="floppy-disk" class="me-2"></app-fontawesome>Lưu
+    </button>
+    <button nz-button nzType="primary" nzSize="small" nzDanger
+            nz-tooltip="Đóng" (click)="IsVisiblePermission=false">
+      <!-- <i class="fa-solid fa-xmark me-2"></i>Đóng -->
+      <app-fontawesome name="xmark" class="me-2"></app-fontawesome>Đóng
+    </button>
+  </div>
+</nz-modal>

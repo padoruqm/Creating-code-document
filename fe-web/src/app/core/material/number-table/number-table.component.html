@@ -1,0 +1,27 @@
+<div class="validation-div">
+       <input #inputNumberRef
+              nz-input
+              type="text"
+              class="text-left"
+              [attr.placeholder]="placeholder"
+              [(ngModel)]="Model"
+              [attr.id]="Id"
+              (changeModel)="onChange(Model)"
+              (keyup)="Keyup(Model,$event)"
+              (blur)="onBlur(Model)"
+              (focus)="onFocus(Model)"
+              [ngClass]="{'error_border-color': ErrorEntity !== null, 'text-right': !left}"
+              [disabled]="Disabled" />
+       <span style="color:rgba(220, 53, 69, 0.8)"
+             *ngIf="ErrorEntity&&!isCell">{{ErrorEntity}}</span>
+</div>
+<div class="validation-div"
+     *ngIf="isEdit&&Model"
+     (click)="enableEdit()">
+       {{Model}}
+</div>
+<div class="validation-placeholder"
+     *ngIf="isEdit&&!Model"
+     (click)="enableEdit()">
+       {{Model}}
+</div>

@@ -1,0 +1,62 @@
+// Trên màn hình lớn: 2 cột bằng chiều cao nhau
+@media (min-width: 992px) {
+  .equal-height-row {
+    align-items: stretch;
+
+    > [nz-col] > .card {
+      height: 100%;
+    }
+  }
+}
+
+.report-row {
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: var(--bs-light);
+  }
+
+  &.selected {
+    background: var(--bs-primary-light, #e8f4ff);
+
+    td {
+      color: var(--bs-primary);
+    }
+  }
+}
+
+nz-table {
+  ::ng-deep .ant-table-thead > tr > th {
+    background: #fafafa;
+    font-weight: 600;
+  }
+}
+
+.card-header {
+  border-bottom: 1px solid var(--bs-border-color, #e5e5e5);
+}
+
+.summary-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  .summary-toolbar {
+    margin-bottom: 0 !important;
+  }
+
+  .summary-toolbar-actions-col {
+    margin-bottom: 2px;
+  }
+
+  .summary-toolbar-actions {
+    width: 100%;
+  }
+
+  :host ::ng-deep .summary-toolbar-actions .ant-space {
+    row-gap: 6px;
+  }
+}

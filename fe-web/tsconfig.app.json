@@ -1,0 +1,24 @@
+/* Cấu hình cho build ứng dụng (ng build) */
+{
+  "compilerOptions": {
+    /* Output riêng cho app */
+    "outDir": "./dist/out-tsc/app",
+    /* KHÔNG load @types/jasmine, @types/jest vào production bundle */
+    "types": []
+  },
+  /* Loại trừ file test khỏi production build */
+  "exclude": [
+    "src/**/*.spec.ts", // Unit test files
+    "src/test.ts" // Test entry (nếu còn)
+  ],
+  /* Kế thừa từ tsconfig.json */
+  "extends": "./tsconfig.json",
+  /* File entry point */
+  "files": [
+    "src/main.ts" // File khởi động ứng dụng
+  ],
+  /* Include các file cần thiết */
+  "include": [
+    "src/**/*.d.ts" // Type definitions
+  ]
+}

@@ -1,0 +1,41 @@
+.user-action-link {
+  border-radius: 0.75rem;
+  margin: 0 0.25rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.user-action-link__icon,
+.user-action-link__text {
+  transition: color 0.2s ease;
+}
+
+.user-action-link--password .user-action-link__icon {
+  color: var(--bs-primary);
+}
+
+.user-action-link--password .user-action-link__text {
+  color: var(--bs-gray-800);
+}
+
+.user-action-link--password:hover {
+  background-color: rgba(var(--bs-primary-rgb), 0.12);
+}
+
+.user-action-link--password:hover .user-action-link__icon,
+.user-action-link--password:hover .user-action-link__text {
+  color: var(--bs-primary);
+}
+
+.user-action-link--logout .user-action-link__icon,
+.user-action-link--logout .user-action-link__text {
+  color: var(--bs-danger);
+}
+
+.user-action-link--logout:hover {
+  background-color: rgba(var(--bs-danger-rgb), 0.12);
+}
+
+.user-action-link--logout:hover .user-action-link__icon,
+.user-action-link--logout:hover .user-action-link__text {
+  color: var(--bs-danger);
+}

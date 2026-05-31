@@ -1,0 +1,30 @@
+<div class="validation-div">
+  <div class="ckeditor-wrapper">
+    <ng-container *ngIf="isLayoutReady">
+      <div class="main-container">
+        <div class="editor-container editor-container_classic-editor
+                      editor-container_include-block-toolbar
+                      editor-container_include-fullscreen">
+          <div class="editor-container__editor-wrapper">
+            <div class="editor-container__editor">
+              <ckeditor [editor]="Editor"
+                        [config]="ck5Config"
+                        [disabled]="isDisabled"
+                        [(ngModel)]="value"
+                        (ready)="onCk5Ready($event)"
+                        (change)="onCk5Change($event)">
+              </ckeditor>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+    <div class="read-only-badge"
+         *ngIf="readOnly">
+      <span nz-icon
+            nzType="lock"></span> Chỉ xem
+    </div>
+  </div>
+  <span *ngIf="errorEntity&&!isCell"
+        style="color:rgba(220,53,69,.8);font-size:12px;display:block">{{errorEntity}}</span>
+</div>

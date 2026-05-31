@@ -1,0 +1,270 @@
+<div class="contact-settings-page container-xxl py-6">
+  <section class="contact-settings-hero mb-6">
+    <div class="contact-settings-hero__copy">
+      <div class="contact-settings-hero__eyebrow">
+        <app-fontawesome name="headset" type="solid" class="text-primary"></app-fontawesome>
+        <span>Hỗ trợ</span>
+      </div>
+      <h2 class="contact-settings-hero__title">Liên hệ & Góp ý</h2>
+      <p class="contact-settings-hero__subtitle">
+        Gửi câu hỏi, phản hồi hoặc yêu cầu hỗ trợ tới đội ngũ phụ trách. Thông tin được xử lý nhanh hơn khi bạn chọn
+        đúng chủ đề và mô tả rõ nhu cầu.
+      </p>
+    </div>
+
+      <div class="contact-settings-hero__stats">
+      <div class="hero-stat">
+        <span class="hero-stat__icon bg-light-primary">
+          <app-fontawesome name="clock" type="solid" class="text-primary"></app-fontawesome>
+        </span>
+        <div>
+          <span class="hero-stat__label">Phản hồi</span>
+          <strong>1 - 2 ngày làm việc</strong>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat__icon bg-light-info">
+          <app-fontawesome name="envelope" type="solid" class="text-info"></app-fontawesome>
+        </span>
+        <div>
+          <span class="hero-stat__label">Email hỗ trợ</span>
+          <strong>{{ supportEmail }}</strong>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat__icon bg-light-success">
+          <app-fontawesome name="badge-check" type="solid" class="text-success"></app-fontawesome>
+        </span>
+        <div>
+          <span class="hero-stat__label">Trạng thái</span>
+          <strong>Tiếp nhận trong giờ hành chính</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="row g-5">
+    <div class="col-12 col-xl-8">
+      <div class="contact-main-stack">
+      <div class="contact-card contact-card--success" *ngIf="isSubmitted">
+        <div class="contact-card__body success-state">
+          <div class="success-state__icon">
+            <app-fontawesome name="circle-check" type="solid" class="text-success"></app-fontawesome>
+          </div>
+          <h4>Gửi thành công</h4>
+          <p>Cảm ơn bạn đã liên hệ. Yêu cầu của bạn đã được ghi nhận và sẽ được phản hồi sớm nhất.</p>
+          <button class="btn btn-primary fw-semibold px-5" (click)="sendAnother()">
+            <app-fontawesome name="pen-to-square" type="solid" class="me-2"></app-fontawesome>
+            Gửi phản hồi khác
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-card" *ngIf="!isSubmitted">
+        <div class="contact-card__head">
+          <div>
+            <div class="contact-card__kicker">Biểu mẫu</div>
+            <h5 class="contact-card__title">Thông tin liên hệ</h5>
+            <p class="contact-card__subtitle">Điền đầy đủ thông tin để đội ngũ hỗ trợ xử lý yêu cầu chính xác hơn.</p>
+          </div>
+        </div>
+
+        <div class="contact-card__body">
+          <div class="row g-4">
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold required">Họ và tên</label>
+              <div class="contact-input" [class.is-invalid]="entity.Errors?.FullName">
+                <span class="contact-input__icon bg-light-primary">
+                  <app-fontawesome name="user" type="solid" class="text-primary fs-6"></app-fontawesome>
+                </span>
+                <input
+                  type="text"
+                  class="contact-input__field"
+                  placeholder="Nhập họ và tên"
+                  [(ngModel)]="entity.FullName"
+                />
+              </div>
+              <div class="invalid-feedback d-block" *ngIf="entity.Errors?.FullName">
+                {{ entity.Errors.FullName }}
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold required">Email</label>
+              <div class="contact-input" [class.is-invalid]="entity.Errors?.Email">
+                <span class="contact-input__icon bg-light-info">
+                  <app-fontawesome name="envelope" type="solid" class="text-info fs-6"></app-fontawesome>
+                </span>
+                <input
+                  type="email"
+                  class="contact-input__field"
+                  placeholder="Nhập địa chỉ email"
+                  [(ngModel)]="entity.Email"
+                />
+              </div>
+              <div class="invalid-feedback d-block" *ngIf="entity.Errors?.Email">
+                {{ entity.Errors.Email }}
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Số điện thoại</label>
+              <div class="contact-input">
+                <span class="contact-input__icon bg-light-warning">
+                  <app-fontawesome name="phone" type="solid" class="text-warning fs-6"></app-fontawesome>
+                </span>
+                <input
+                  type="tel"
+                  class="contact-input__field"
+                  placeholder="Nhập số điện thoại"
+                  [(ngModel)]="entity.PhoneNumber"
+                />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold required">Chủ đề</label>
+              <div class="contact-input contact-input--select" [class.is-invalid]="entity.Errors?.Topic">
+                <span class="contact-input__icon bg-light-success">
+                  <app-fontawesome name="tag" type="solid" class="text-success fs-6"></app-fontawesome>
+                </span>
+                <nz-select
+                  class="contact-input__field contact-input__field--select contact-topic-select"
+                  [(ngModel)]="entity.Topic"
+                  [nzAllowClear]="true"
+                  nzPlaceHolder="-- Chọn chủ đề --"
+                >
+                  <nz-option *ngFor="let t of listTopics" [nzValue]="t.Id" [nzLabel]="t.Name"></nz-option>
+                </nz-select>
+              </div>
+              <div class="invalid-feedback d-block" *ngIf="entity.Errors?.Topic">
+                {{ entity.Errors.Topic }}
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold required">Nội dung</label>
+              <div class="contact-input contact-input--textarea" [class.is-invalid]="entity.Errors?.Content">
+                <span class="contact-input__icon bg-light-danger">
+                  <app-fontawesome name="comment-dots" type="solid" class="text-danger fs-6"></app-fontawesome>
+                </span>
+                <textarea
+                  class="contact-input__field contact-input__field--textarea"
+                  rows="6"
+                  placeholder="Mô tả chi tiết câu hỏi hoặc vấn đề bạn gặp phải..."
+                  [(ngModel)]="entity.Content"
+                ></textarea>
+              </div>
+              <div class="invalid-feedback d-block" *ngIf="entity.Errors?.Content">
+                {{ entity.Errors.Content }}
+              </div>
+              <div class="form-text text-muted">Tối thiểu 20 ký tự để đội ngũ hỗ trợ nắm rõ yêu cầu.</div>
+            </div>
+
+            <div class="col-12">
+              <div class="contact-card__actions">
+                <button class="btn btn-light fw-semibold px-5" type="button" (click)="resetForm()">
+                  Xóa nội dung
+                </button>
+                <button class="btn btn-primary fw-semibold px-5" type="button" (click)="submit()" [disabled]="isLoading">
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                  <app-fontawesome *ngIf="!isLoading" name="paper-plane" type="solid" class="me-2"></app-fontawesome>
+                  Gửi liên hệ
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card__body">
+          <div class="contact-side-title">Bản đồ hỗ trợ</div>
+          <div class="contact-map">
+            <iframe
+              [src]="mapSrc"
+              title="Bản đồ công ty"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <div class="contact-side-stack">
+        <div class="contact-card">
+          <div class="contact-card__body">
+            <div class="contact-side-title">Thông tin hỗ trợ</div>
+
+            <div class="support-item">
+              <span class="support-item__icon bg-light-primary">
+                <app-fontawesome name="clock" type="solid" class="text-primary fs-5"></app-fontawesome>
+              </span>
+              <div>
+                <div class="support-item__title">Giờ làm việc</div>
+                <div class="support-item__text">Thứ 2 - Thứ 6: 8:00 - 17:30</div>
+                <div class="support-item__text">Thứ 7: 8:00 - 12:00</div>
+              </div>
+            </div>
+
+            <div class="support-item">
+              <span class="support-item__icon bg-light-info">
+                <app-fontawesome name="envelope" type="solid" class="text-info fs-5"></app-fontawesome>
+              </span>
+              <div>
+                <div class="support-item__title">Email hỗ trợ</div>
+                <a [href]="'mailto:' + supportEmail" class="support-item__link">{{ supportEmail }}</a>
+              </div>
+            </div>
+
+            <div class="support-item">
+              <span class="support-item__icon bg-light-warning">
+                <app-fontawesome name="location-dot" type="solid" class="text-warning fs-5"></app-fontawesome>
+              </span>
+              <div>
+                <div class="support-item__title">Địa chỉ</div>
+                <div class="support-item__text">{{ supportAddress }}</div>
+              </div>
+            </div>
+
+            <div class="support-item">
+              <span class="support-item__icon bg-light-success">
+                <app-fontawesome name="comment-dots" type="solid" class="text-success fs-5"></app-fontawesome>
+              </span>
+              <div>
+                <div class="support-item__title">Thời gian phản hồi</div>
+                <div class="support-item__text">Thường trong vòng 1 - 2 ngày làm việc</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card__body">
+            <div class="contact-side-title">Chúng tôi hỗ trợ</div>
+            <div class="topic-list">
+              <div *ngFor="let t of listTopics" class="topic-pill">
+                <app-fontawesome name="circle-check" type="solid" class="text-success fs-7"></app-fontawesome>
+                <span>{{ t.Name }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card contact-card--hint">
+          <div class="contact-card__body">
+            <div class="contact-side-title">Gợi ý gửi nhanh</div>
+            <ul class="contact-hint-list">
+              <li>Nêu rõ lỗi hoặc nhu cầu gặp phải</li>
+              <li>Đính kèm thông tin bối cảnh khi cần</li>
+              <li>Chọn đúng chủ đề để được xử lý nhanh hơn</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
